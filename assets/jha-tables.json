@@ -1,0 +1,33 @@
+{
+  "_comment": "Verified formulas for JHA (Profile A, literal-push). Values recovered from bp2_out bytecode; see references/jha-verified-map.md. cell = [w, h] used for the overlap assertion.",
+  "tables": [
+    {
+      "name": "episode_rects",
+      "count": 16, "cell": [520, 56],
+      "cols": 2,
+      "x0": 80, "xstep": 600,
+      "y0": 114, "ystep": 68
+    },
+    {
+      "name": "slot_rects",
+      "count": 10, "cell": [221, 259],
+      "cols": 5,
+      "x0": 51, "xstep": 239,
+      "y0": 113, "ystep": 267
+    },
+    {
+      "name": "gallery_bgm_page1",
+      "count": 20, "cell": [484, 43],
+      "cols": 2,
+      "x0": 59, "xstep": 490,
+      "y0": 107, "ystep": 56
+    },
+    {
+      "name": "gallery_bgm_page2",
+      "count": 8, "cell": [484, 43],
+      "cols": 2,
+      "x0": 59, "xstep": 490,
+      "y0": 107, "ystep": 56
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Local Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local editors, secrets and temporary files
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+*.tmp
+.kb-*
+Thumbs.db
+.DS_Store

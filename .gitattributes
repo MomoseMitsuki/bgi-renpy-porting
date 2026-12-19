@@ -1,0 +1,2 @@
+# Keep fixture line endings, source hashes and generated HTML byte-identical on checkout.
+* -text

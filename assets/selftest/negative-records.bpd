@@ -1,0 +1,35 @@
+	push_word(0x9000);
+	push_string("sysgrp.arc");
+	push_string("SGCnfgSys010100");
+	grp1_surface_load_from_resource();
+	push_word(0x9001);
+	push_string("sysgrp.arc");
+	push_string("SGTitle800200");
+	grp1_surface_load_from_resource();
+	push_word(0x9002);
+	push_string("sysgrp.arc");
+	push_string("SGAmbiguous0000");
+	grp1_surface_load_from_resource();
+
+	store_rel_typed_imm(0x24, 0x2, 0x9000);
+	store_rel_typed_imm(0x20, 0x2, 14);
+	store_rel_typed_imm(0x1c, 0x2, 15);
+	push_base_offset(0x24);
+	push_word(0xc4);
+	memcpy();
+
+	store_rel_typed_imm(0x24, 0x2, 0x9001);
+	store_rel_typed_imm(0x20, 0x2, 2056);
+	store_rel_typed_imm(0x1c, 0x2, 2057);
+	push_base_offset(0x24);
+	push_word(0xc4);
+	memcpy();
+
+	store_rel_typed_imm(0x24, 0x2, 0x9002);
+	store_rel_typed_imm(0x20, 0x2, 100);
+	store_rel_typed_imm(0x1c, 0x2, 200);
+	store_rel_typed_imm(0x18, 0x2, 300);
+	store_rel_typed_imm(0x14, 0x2, 400);
+	push_base_offset(0x24);
+	push_word(0xc4);
+	memcpy();

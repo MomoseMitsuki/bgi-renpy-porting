@@ -1,0 +1,141 @@
+[
+  {
+    "id": "gakuou",
+    "title": "学王",
+    "engine": "1.535.1",
+    "version_source": "project.toml#5",
+    "version_note": "文件版本 1.535.1，工具 profile 为 1.535",
+    "root": "D:/学王 项目移植",
+    "game": "学王_renpy/game",
+    "adapter": "aot",
+    "prefix": "ga",
+    "dispatch": [
+      "src/gakuou_commands_graphics.py",
+      "src/gakuou_commands_system.py",
+      "src/gakuou_commands_message.py",
+      "src/gakuou_commands_audio.py",
+      "src/gakuou_commands_scene.py",
+      "src/gakuou_runtime.py"
+    ],
+    "expected": 166
+  },
+  {
+    "id": "phi",
+    "title": "命运线上的φ",
+    "engine": "1.599",
+    "version_source": "project.toml#4",
+    "version_note": "本作工程与原声明",
+    "root": "E:/命运线上的φ",
+    "game": "UnmeisenjouNoPhi/game",
+    "adapter": "aot",
+    "prefix": "phi",
+    "dispatch": [
+      "UnmeisenjouNoPhi/game/phi_graphics.py",
+      "UnmeisenjouNoPhi/game/phi_runtime.py"
+    ],
+    "original": "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script",
+    "expected": 239
+  },
+  {
+    "id": "arcana",
+    "title": "炼爱秘仪",
+    "engine": "1.667",
+    "version_source": "D:/galgame tools/BGI_Tools/openbgi-main/docs/versions.md#56",
+    "version_note": "OpenBGI 版本表 arcana.exe，未据此推断其他作品",
+    "root": "E:/移植项目/炼爱秘仪",
+    "game": "ArcanaAlchemia/game",
+    "adapter": "handlers",
+    "scripts": [
+      "*.rpy"
+    ],
+    "templates": [
+      "tools/project",
+      "tools/reference_runtime"
+    ],
+    "calls": [
+      "*.rpy",
+      "chapters/**/*.rpy",
+      "macros/**/*.rpy"
+    ],
+    "exports": "reports/phase2_script_conversion/function_comparison.json"
+  },
+  {
+    "id": "jha1",
+    "title": "宝石心学院 一代",
+    "engine": null,
+    "version_note": "未在当前工程确认原版 EXE 版本，按工程与源码摘要区分",
+    "root": "E:/移植项目/宝石心学院/JHA_Renpy",
+    "game": "game",
+    "adapter": "named",
+    "scripts": [
+      "BGI_Func.rpy"
+    ],
+    "calls": [
+      "*.rpy",
+      "script/**/*.rpy"
+    ],
+    "exclude": [
+      "jha2_manual_*",
+      "*tests.rpy",
+      "*feedback_tests.rpy"
+    ]
+  },
+  {
+    "id": "jha2",
+    "title": "宝石心学院 二代",
+    "engine": null,
+    "version_note": "未在当前工程确认原版 EXE 版本，按工程与源码摘要区分",
+    "root": "E:/移植项目/宝石心学院/JHA_Renpy-jha2",
+    "game": "game",
+    "adapter": "named",
+    "scripts": [
+      "script/sysgrp/BGI_Func.rpy"
+    ],
+    "calls": [
+      "*.rpy",
+      "script/**/*.rpy"
+    ],
+    "exclude": [
+      "jha2_manual_*",
+      "*tests.rpy",
+      "*feedback_tests.rpy"
+    ]
+  },
+  {
+    "id": "grace",
+    "title": "奇异恩典",
+    "engine": "1.672.1",
+    "version_note": "本机 AmazingGraceML.exe 版本字符串为 1.672.1。工程用 1.687 解析 BP，检索时以 EXE 版本区分作品。",
+    "version_exe": "奇异恩典 -What color is your attribute-/奇异恩典 -What color is your attribute-/AmazingGraceML.exe",
+    "bp_engine": "1.687",
+    "bp_source": "tools/disasm.py#43",
+    "root": "E:/移植项目/奇异恩典",
+    "game": "AmazingGraceML/game",
+    "adapter": "grace",
+    "scripts": [
+      "00play.rpy",
+      "runtime/*.rpy"
+    ],
+    "calls": [
+      "chapters/*.rpy"
+    ]
+  },
+  {
+    "id": "moka",
+    "title": "魔卡魅恋",
+    "engine": "1.656.3",
+    "version_note": "本机 magicha.exe 版本字符串为 1.656.3。工程用 1.573 解析 BP，检索时以 EXE 版本区分作品。",
+    "version_exe": "magicha/magicha.exe",
+    "bp_engine": "1.573",
+    "bp_source": "port.config.json#4",
+    "root": "D:/moka",
+    "game": "MagicalCharming/game",
+    "adapter": "moka",
+    "scripts": [
+      "bgi_*.rpy"
+    ],
+    "calls": [
+      "local_story/*.rpy"
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>BGI 移植知识库 · Ren'Py</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#182a34;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #4f9aee;outline-offset:3px}header{background:#112e37;color:#fff;padding:26px max(5vw,18px) 28px}.wrap{max-width:1320px;margin:auto}.top,.line,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top,.bar{justify-content:space-between}.over{font:bold 12px/1.3 Consolas,monospace;color:#88dcca;letter-spacing:2px}h1{margin:3px 0 18px;letter-spacing:.7px;font-size:29px;line-height:1.4}small,.quiet{color:#526574;font-size:13px}.stat{color:#c6dedc;font-size:14px}.search{display:flex;align-items:center;gap:9px;background:white;border-radius:9px;padding:6px 9px 6px 14px;color:#22414e}.search input{border:none;background:none;flex:1;min-width:0;font-size:16px;padding:5px 2px}.search button,button{background:#f0f5f5;border:1px solid #dce5e6;border-radius:6px;padding:5px 10px;font-size:13px}.quick{margin-top:12px}.quick button{color:#dbecee;background:#203e48;border-color:#3a5963}.quick button:hover,.quick button.active{background:#326859}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:start;gap:24px;margin:22px max(5vw,18px) 48px}.filters{background:white;border-radius:12px;border:1px solid #dee5e8;padding:18px;position:sticky;top:12px}.filters label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}select,.filters input[type=number]{width:100%;border:1px solid #ccd8da;background:#fff;border-radius:6px;padding:7px;font-size:14px}.filters input[type=checkbox]{accent-color:#007765;vertical-align:middle;margin:0 6px 0 0}.filters .checks{font-weight:400}.filters small{display:block;margin-top:15px}main{min-width:0}.bar{margin:0 0 12px}.bar strong{font-size:18px}.card{border:1px solid #dbe4e6;border-radius:12px;background:white;padding:18px 21px;margin:0 0 13px;overflow-wrap:anywhere}.head{font-size:18px;line-height:1.4;font-weight:650}.key{font-family:Consolas,"Microsoft YaHei",monospace;font-size:19px;font-weight:bold;color:#103c53}.mono,code{font-family:Consolas,"Microsoft YaHei",monospace}code{font-size:13px}.pill,.badge{font-size:12px;padding:3px 8px;border-radius:5px;color:#325871;background:#edf3f8}.badge{color:#0b6b59;background:#e3f5ed}.warn{background:#fcf0da;color:#884816}.line{gap:7px}.body{margin:10px 0 8px}.caution{margin:8px 0;color:#834718;border-left:3px solid #d69a52;padding:6px 10px;background:#fff8ef}.fields{font-size:14px;overflow-wrap:anywhere;margin:9px 0;padding:9px 11px;background:#f4f7f8;border-radius:6px}.fields b{font-weight:500;color:#536677;margin-right:9px}.src{display:flex;align-items:baseline;gap:7px;font-size:13px;flex-wrap:wrap}.src a{color:#08685f;text-decoration:underline;text-decoration-color:#b8d8d0;text-underline-offset:3px}.src button,.ref{color:#08685f;font-size:12px;padding:1px 6px;background:white;border-color:#c8dcdb}.src button:hover,.ref:hover{background:#e4f4ef}summary{cursor:pointer;font-size:13px;font-weight:600;color:#386373;padding:7px 0 0}details[open] summary{margin-bottom:7px}details{margin-top:12px;border-top:1px solid #e8edef}details p{margin:7px 0;font-size:14px}.chain{border-left:2px solid #b5d8ce;padding-left:10px;margin:8px 0}.page{display:flex;gap:12px;align-items:center;justify-content:center}button:disabled{cursor:default;opacity:.5}button:hover{background:#dceae7}.notes{font-size:13px;margin:0 0 14px;color:#536677}.num{font-variant-numeric:tabular-nums;font-weight:600;color:#075b55}#state{min-height:16px}.fail{color:#963c20}.spacer{flex:1}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:14px}.filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:5px 13px;padding:12px}.filters .bar,.filters small{grid-column:1/-1;margin:0}.filters label{margin-top:3px}.card{padding:15px}h1{font-size:24px}.top{gap:0}.stat{margin-bottom:10px}.over{margin-bottom:3px}}
+@media(max-width:470px){.layout{margin:12px}.head{font-size:16px}.key{font-size:17px}.search input{font-size:14px}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div><div class="over">BGI / REN'PY &nbsp; · &nbsp; LOCAL INDEX</div><h1>移植命令与函数知识库</h1></div><div class="stat" id="stats"></div></div>
+<div class="search"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" aria-label="搜索知识库" placeholder="命令编号、函数名、中文用途或源文件名"><button id="clear">清空</button></div>
+<div class="quick line"><span class="stat">常用对照</span><button>f_2c2</button><button>f_138</button><button>_BS</button><button>_PlaySE</button><button>_Wait</button><button>f_MoveBustshotEx</button><button>滑切</button></div>
+</div></header>
+<div class="wrap"><div class="layout">
+<aside class="filters">
+<div class="bar"><strong>筛选</strong><button id="reset">重置</button></div>
+<div><label for="project">移植工程</label><select id="project"><option value="">全部工程</option></select></div>
+<div><label for="engine">BGI 版本</label><select id="engine"><option value="">全部版本</option></select></div>
+<div><label for="kind">入口类型</label><select id="kind"><option value="">全部实现与控制流</option></select></div>
+<div><label for="arity">参数个数</label><input id="arity" type="number" min="0" placeholder="任意"></div>
+<div><label for="diff">差异与证据</label><select id="diff"><option value="">全部记录</option><option>人工差异</option><option>参数数不同</option><option>解包字段不同</option><option>历史复查</option><option>标注需复核</option><option>多次注册</option><option>有实现限制</option></select></div>
+<div><label class="checks"><input type="checkbox" id="exact">精确名称或别名</label><label class="checks"><input type="checkbox" id="other">含原导出、空入口与分隔项</label></div>
+<small>支持 0x02C2 和 f_2c2。空格可组合关键词。按 / 聚焦搜索，Esc 清空查询。</small>
+</aside>
+<main>
+<div class="bar" id="anchor"><strong id="count" role="status"></strong><span class="quiet" id="state"></span></div>
+<p class="notes">同名和同编号用于寻找候选。参数个数取声明或静态观测，调用数按源码位置统计。单看调用线索无法确定实际执行路径。</p>
+<div id="results"></div>
+<div class="page"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</main>
+</div></div>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {rows,projects,kinds}=JSON.parse($('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const hidden=r=>['export','separator','empty'].includes(r.kind);
+const unknown='版本未确认';
+const norm=s=>{s=s.toLowerCase().trim();return /^0x[\da-f]{1,4}$/.test(s)?'f_'+parseInt(s,16).toString(16).padStart(3,'0'):s};
+const sorted=Object.keys(projects);
+function options(id,entries){for(const [v,label] of entries)$(id).add(new Option(label,v))}
+options('project',sorted.map(k=>[k,projects[k].title]));
+options('engine',[...new Set(sorted.map(k=>projects[k].engine||unknown))].sort().map(e=>[e,e]));
+options('kind',Object.entries(kinds));
+$('stats').textContent=sorted.length+' 个工程  /  '+rows.filter(r=>!hidden(r)).length.toLocaleString()+' 条参考记录  /  离线快照';
+const index=rows.map(r=>({r,keys:[r.key,...r.aliases,...r.match].map(norm),text:JSON.stringify(r).toLowerCase()}));
+let page=0, hits=[], step=15;
+const priority=['f_2c2','f_138','f_MoveBustshotEx','_MoveBS','_Wait','framework._BS','_BS','f_140','f_0e6'];
+function run(){
+ const q=norm($('q').value), parts=q.split(/\s+/), k=$('kind').value, a=$('arity').value, d=$('diff').value;
+ hits=[];
+ for(const entry of index){
+  const {r,keys,text}=entry;
+  if(k?r.kind!==k:!$('other').checked&&hidden(r))continue;
+  if($('project').value&&r.project!==$('project').value||$('engine').value&&$('engine').value!==(r.engine||unknown)||a!==''&&!r.sizes.includes(Number(a)))continue;
+  if(d==='有实现限制'?!r.warning:d==='多次注册'?!(r.chain?.length>1):d&&!r.differences.includes(d))continue;
+  let rank=0;
+  if(q&&!keys.includes(q)&&!(q.startsWith('f_')&&r.match.includes(q.slice(2)))){
+    if($('exact').checked)continue;
+    if(keys.some(s=>s.includes(q)))rank=1;
+    else if(parts.every(s=>text.includes(s)))rank=2;
+    else continue;
+  }
+  const n=priority.indexOf(r.key);
+  hits.push({r,rank:rank*100+(hidden(r)?40:0)+(q?0:n<0?20:n)});
+ }
+ hits.sort((a,b)=>a.rank-b.rank||a.r.key.localeCompare(b.r.key)||a.r.project.localeCompare(b.r.project));
+ page=0;paint();
+}
+function ref(p,desc,s){
+ const h=s.lastIndexOf('#'), file=s.slice(0,h),line=s.slice(h+1);
+ const full=(/^(?:[A-Za-z]:[\\/]|\/)/.test(file)?file:p.root+'/'+file).replace(/\\/g,'/');
+ const url='file:///'+full.replace(/^\/+/,'').split('/').map((v,i)=>i===0&&/^[a-z]:$/i.test(v)?v:encodeURIComponent(v)).join('/');
+ const where=full+':'+line;
+ return '<div class="src"><span class="quiet">'+esc(desc)+'</span><a target="_blank" rel="noopener" href="'+esc(url)+'" title="'+esc(where)+'"><code>'+esc(file+':'+line)+'</code></a><button data-copy="'+esc(where)+'">复制位置</button></div>';
+}
+const chip=(s,cls='pill')=>'<span class="'+cls+'">'+esc(s)+'</span>';
+const info=(name,txt)=>txt?'<p><span class="quiet">'+esc(name)+'</span> &nbsp;'+esc(txt)+'</p>':'';
+function card(r){
+ const p=projects[r.project], fields=r.signature||r.unpack?.[0]||'';
+ let detail=info('版本依据',p.version_note)+info('工程快照',p.date+'  ·  '+p.revision);
+ if(p.version_source)detail+=ref(p,'版本',p.version_source);
+ if(p.version_exe)detail+=info('EXE 版本字符串',p.version_exe+'  ·  UTF-16LE @ '+p.metrics.version_offset);
+ if(p.bp_source)detail+=ref(p,'BP 解析配置 '+p.bp_engine,p.bp_source);
+ detail+=info('转换前后',r.conversion)+info('合同依据',r.contract_note)+info('工程记录的边界',r.constraints);
+ detail+=info('原声明',r.declaration)+info('BP',r.bp_label);
+ if(r.unpack?.length)detail+=info('解包线索',r.unpack.join(' / '));
+ if(!hidden(r))detail+=r.calls==null?info('静态调用',r.basis):info(r.basis||'静态直接调用',r.calls+' 处'+Object.entries(r.observed).map(([n,c])=>'  ·  '+n+' 项 × '+c).join(''));
+ for(const [n,src] of Object.entries(r.examples||{}))detail+=ref(p,'样本 '+n,src);
+ if(r.internal){detail+=info('包装层列表参数',Object.entries(r.internal).map(([n,c])=>n+' 项 × '+c).join('，'));detail+=ref(p,'内部样本',r.internal_example)}
+ if(r.modes?.length)detail+=info('参数观测',r.modes.map(([i,d,v])=>'#'+i+' 动态 '+d+' 处 / 字面值 '+v+' 种').join('，'));
+ detail+=info('写入线索',r.writes?.join('、'))+info('历史复查',r.review)+info('历史判断',r.assessment);
+ for(const [label,s] of r.evidence)detail+=ref(p,label,s);
+ if(r.trace.length)detail+='<p class="quiet">调用线索，点击继续查找</p><div class="line">'+r.trace.map(n=>'<button class="ref" data-find="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>';
+ if(r.chain){detail+='<p>注册顺序 · 最后一层为当前静态入口</p>';for(const v of r.chain)detail+='<div class="chain"><b>init '+v.init+'　'+esc(v.handler)+'</b>'+ref(p,'注册',v.register)+ref(p,'实现',v.source)+(v.template?ref(p,'同文模板',v.template):'')+info('工厂参数',v.binding?JSON.stringify(v.binding):'')+'</div>'}
+ detail+=info('相关词',r.tags.join(' · '));
+ return '<article class="card"><div class="line"><span class="key">'+esc(r.key)+'</span>'+chip(r.sizes.length?r.sizes.join(' / ')+' 项':'参数见详情','badge')+'<span class="spacer"></span><b>'+esc(r.title)+'</b>'+chip(r.engine?'BGI '+r.engine:unknown)+'</div>'+
+ '<div class="line quiet">'+esc([r.status,...r.aliases].join(' · '))+(p.bp_engine?chip('BP 解析 '+p.bp_engine):'')+r.differences.map(n=>chip(n,'warn')).join('')+'</div>'+
+ (r.pending?'<div class="caution">来源发生变化，请复核旧标注。</div>':'')+
+ '<div class="body">'+(r.static_only?'静态线索　':r.topic_only?'用途　':'')+esc(r.effect)+'</div>'+
+ (r.contrast?'<div class="caution">'+esc(r.contrast)+'</div>':'')+
+ (r.warning?'<div class="caution">'+esc(r.warning)+'</div>':'')+
+ (fields?'<div class="fields"><b>'+esc(r.signature?r.signature_basis||'字段':'解包线索')+'</b><code>'+esc(fields)+'</code></div>':'')+
+ ref(p,hidden(r)?'来源':'实现',r.source)+'<details><summary>查看调用、依据与源码位置'+(r.chain?.length>1?' · '+r.chain.length+' 次注册':'')+'</summary>'+detail+'</details></article>';
+}
+function paint(){
+ const total=hits.length, start=page*step, group=hits.slice(start,start+step);
+ $('count').textContent=total.toLocaleString()+' 条结果 · '+new Set(hits.map(h=>h.r.project)).size+' 个工程';
+ $('state').textContent=total?'显示 '+(start+1)+'–'+(start+group.length):'';
+ $('results').innerHTML=group.map(h=>card(h.r)).join('')||'<div class="card">没有匹配项。可关闭精确匹配，或重置筛选后再查。</div>';
+ $('page').textContent=total?(page+1)+' / '+Math.ceil(total/step):'';
+ $('prev').disabled=page===0;$('next').disabled=start+step>=total;
+}
+function reset(){for(const id of ['project','kind','engine','diff','arity','q'])$(id).value='';$('exact').checked=$('other').checked=false}
+function jump(s,exact){reset();$('q').value=s;$('exact').checked=exact;run();window.scrollTo(0,0)}
+$('reset').onclick=()=>jump('',false);$('clear').onclick=()=>{$('q').value='';run();$('q').focus()};
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>jump(b.textContent,b.textContent!=='滑切'));
+for(const id of ['q','project','engine','kind','arity','diff','other','exact'])$(id).addEventListener('input',run);
+$('results').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.find)jump(b.dataset.find,false);
+ if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制';setTimeout(()=>b.textContent='复制位置',1200)}
+ catch{window.prompt('复制源码位置',b.dataset.copy)}}
+};
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=n;paint();$('anchor').scrollIntoView()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('q').focus()}if(e.key==='Escape')$('clear').click()});
+run();
+</script>
+</body>
+</html>

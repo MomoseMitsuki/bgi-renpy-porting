@@ -1,0 +1,135 @@
+	add_base_imm(16);
+	push_word(0xed0);
+	push_string("sysgrp.arc");
+	push_string("SGTest000000");
+	grp1_surface_load_from_resource();
+	push_word(0x100);
+	push_string("sysgrp.arc");
+	push_string("SGTest010000");
+	grp1_surface_load_from_resource();
+	push_word(0x101);
+	push_string("sysgrp.arc");
+	push_string("SGTest010001");
+	grp1_surface_load_from_resource();
+	push_string("SGTest020000");
+	pushx(0x5, [0x200, 0x100, 100, 200, 30, 40]);
+	grp1_surface_create_and_blit();
+	push_string("SGTest900100");
+	push_string("SGTest900101");
+	push_string("SGTest900102");
+	copystack(0x2, 0x3);
+	push_word(0x300);
+	push_string("sysgrp.arc");
+	pushx(0x1, [3, 32]);
+	load_base_typed(0x8004);
+	call();
+	pushx(0x1, [0x230, 3]);
+	push_string("sysgrp.arc");
+	push_string("SGShort00%02d00");
+	pushx(0x3, [0, 1, 4, 0]);
+load_base_typed(0x8004);
+call();
+
+L00100:
+	push_base_offset(0x40);
+	push_string("SGRun%02d00");
+	sprintf();
+	push_string("sysgrp.arc");
+	push_base_offset(0x40);
+	sys1_resolve_resource_entry_path();
+	jc(0x9, L00140);
+	push_word(0xed0);
+	push_string("sysgrp.arc");
+	push_base_offset(0x40);
+	grp1_surface_load_from_resource();
+
+L00140:
+	store_rel_add_value(0x8090, 0x2, 1);
+	load_base_typed(0x8090);
+	cmp_imm_jc(0x82, L00100, 5);
+
+	push_base_offset(0x500);
+	push_string("SGLoop000000");
+	push_string("SGLoop000001");
+	copystack(0x2, 0x2);
+	push_word(0xed0);
+
+L00300:
+	load_base_scaled_add(0x8500, 4);
+	load(0x2);
+	userscript_41();
+	push_word(0x500);
+	push_word(0xed0);
+	push_word(10);
+	push_word(20);
+	push_word(30);
+	push_word(40);
+	grp1_surface_create_and_blit();
+	push_word(0x501);
+	push_word(0xed0);
+	push_word(50);
+	push_word(60);
+	push_word(70);
+	push_word(80);
+	grp1_surface_create_and_blit();
+	push_byte(0x2);
+	jcmp(0x82, L00300);
+
+	push_base_offset(0x600);
+	push_string("SGVec000000");
+	push_string("SGVec000001");
+	push_string("SGVec000002");
+	copystack(0x2, 0x3);
+	store_rel_typed_imm(0x700, 0x2, 0);
+
+L00400:
+	load_indexed_typed(0x8700, 0x2, 4);
+	userscript_41();
+	pushx(0x4, [0xed0, 110, 210, 30, 40]);
+	grp1_surface_create_and_blit();
+cmp_imm_jc(0x82, L00400, 3);
+
+; Runtime batch family: the helper receives a format and [start,step,count].
+pushx(0x1, [0x400, 1]);
+push_string("sysgrp.arc");
+push_string("SGBatch%02d");
+pushx(0x2, [3, 2, 2]);
+call_base_rel(L02872);
+
+; JHA2-style nested runtime family: sprintf + concat, with a resource-id
+; block advanced by the inner family size on every outer iteration.
+store_rel_typed_imm(0x408, 0x2, 900);
+store_rel_typed_imm(0x404, 0x2, 0);
+L00500:
+load_base_typed_add(0x8404, 1);
+push_base_offset(0x60);
+push_string("SGNested%02d");
+sprintf();
+push_base_offset(0x60);
+push_base_offset(0x60);
+push_string("%02d");
+concat();
+load_base_typed(0x8408);
+push_byte(0x1);
+push_string("sysgrp.arc");
+push_base_offset(0x60);
+pushx(0x2, [0, 1, 2]);
+call_base_rel(L02872);
+push_base_offset(0x408);
+store_rel_add_value(0x8408, 0x2, 2);
+push_base_offset(0x404);
+store_rel_add_value(0x8404, 0x2, 1);
+load_base_typed(0x8404);
+cmp_imm_jc(0x82, L00500, 3);
+
+L00200:
+	store_rel_typed_imm(0x104, 0x2, 0x101);
+	store_rel_typed_imm(0x100, 0x2, 1);
+	store_rel_typed_imm(0xfc, 0x2, 300);
+	store_rel_typed_imm(0xf8, 0x2, 400);
+	load_base_typed(0x8004);
+	push_base_offset(0x104);
+	push_word(0xc4);
+	memcpy();
+	add_base_imm(-16);
+	ret();
