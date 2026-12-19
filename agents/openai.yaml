@@ -1,4 +1,4 @@
 interface:
   display_name: "BGI 移植与原版界面还原"
-  short_description: "移植 BGI 到 Ren'Py，先查知识库，自动补录新命令与版本差异"
-  default_prompt: "请用 $bgi-renpy-porting 先查知识库并核对本作源码，按当前任务移植剧情或原版界面，自动补录新命令和参数或效果差异，说明实际验证范围。"
+  short_description: "仅用于已确认的 BGI 到 Ren'Py 移植，查库并补录命令差异"
+  default_prompt: "请先只读核实当前原作使用 BGI 且移植目标是 Ren'Py，确认两项后再用 $bgi-renpy-porting 查库、核对本作源码、完成当前移植任务并补录命令差异。任一不符或未确认时停用此技能。"

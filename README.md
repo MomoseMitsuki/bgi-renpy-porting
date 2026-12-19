@@ -8,6 +8,8 @@
 
 ## 快速开始
 
+**在项目中启用技能前，必须确认原作使用 BGI（Buriko / Ethornell），且移植目标是 Ren'Py。** 例如，其他引擎移植到 Ren'Py 的工程同样有 `.rpy` 文件。即使目录里有 BGI 参考工程或技能调用说明，也要按[当前作品的证据](SKILL.md)判断。任一条件不符或未确认时停用技能，不执行 BGI 工具或自动查库、回写。
+
 ### 只查知识库
 
 下载或克隆仓库后，在本机用浏览器打开 [assets/bgi-kb/index.html](assets/bgi-kb/index.html)。页面自带索引，无需启动服务或安装 Ren'Py。GitHub 文件页用于查看源码，交互检索请在下载后使用。
@@ -27,10 +29,11 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 
 已有同名目录时先检查现有文件，尤其是本机补录的知识库条目。若已从本仓库克隆，可先在技能目录运行 `git status`，保存本地修改后再运行 `git pull --ff-only`。
 
-在目标游戏工程开启新的 Codex 会话，直接调用技能。例如，先做一次只读评估。
+在目标游戏工程开启新的 Codex 会话，可以先做一次只读评估。
 
 ```text
-请用 $bgi-renpy-porting 评估当前工程。先确认原作版本、中文输入和补丁优先级，
+请先只读核实本作是否从 BGI 移植到 Ren'Py。任一条件不符或未确认时停用此技能。
+两项确认后用 $bgi-renpy-porting 评估当前工程。先确认原作版本、中文输入和补丁优先级，
 再查知识库，对照实际脚本列出缺失命令、同名函数差异和需要验证的交互。
 本轮只做分析，不改工程文件。
 ```
@@ -38,8 +41,10 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 要让后续会话自动使用这套流程，可将下面的约定写入**目标项目**的 `AGENTS.md`。
 
 ```markdown
-每次开始或继续 BGI 移植任务时，必须先调用 $bgi-renpy-porting 并阅读其 SKILL.md。
-先查 BGI 知识库，再按本作调用点和最终消费者核实。将新命令、函数和已证实的
+每次开始或继续移植任务，先只读确认原作使用 BGI，且移植目标是 Ren'Py。
+任一项不符或未确认时，停用本技能，不启动 BGI 查库和回写流程。
+两项均确认后，必须调用 $bgi-renpy-porting 并阅读其 SKILL.md。
+按技能先查 BGI 知识库，再按本作调用点和最终消费者核实。将新命令、函数和已证实的
 参数或效果差异按作品版本补录，交接前完成增量重建、来源校验和跨版本回查。
 ```
 
