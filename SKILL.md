@@ -26,9 +26,11 @@ description: "用于 BGI / Buriko / Ethornell 游戏移植到 Ren'Py 和离线 A
 | 找参考工程、判断同名函数能否复用、接手旧工程 | [工程源码索引与复用方法](references/projects.md) |
 | 全量剧情与库脚本、中文混合编码、参数清单、控制流、预约和等待 | [统一转换与运行层](references/runtime.md) · [调用核对脚本](scripts/audit_emission.py) |
 | 界面还原、查素材名、图集裁切、坐标、点击区、BP 崩溃栈 | [UI 取证工具与命令](references/ui-geometry.md) |
-| 标题、对话框、设置、历史、存读档、回想、流程图、特殊选择或移动端手势 | [界面与玩法联调](references/interaction.md) |
+| 标题、对话框、设置、字体选择、历史记录、存读档、回想、流程图、特殊选择或移动端手势 | [界面与玩法联调](references/interaction.md) |
 | mask 闪全身、差分误放大、合层、Ruby、语音串音、提示、鉴赏 BGM、开场与 ED | [故障手册](references/guide.md) 第 1–7、10–12 节。历史案例见[炼爱秘仪](references/verified-examples.md)和[蔚蓝之海的新娘](references/bride-lessons.md) |
 | 实跑故障、原生档复验、桌面和触摸测试、APK 构建与核包 | [复现与发布](references/verification.md) · [项目检查表](assets/project-checklist.md) |
+
+**历史记录和字体选择必查滚动步长。** 分别核实本作两个列表的 `step` 和吸附时机。需要逐条或逐行停靠时，检查 `force_step` 或等效逻辑。即使方向按钮正常，也要测滚轮、拖动滑块和触屏拖动列表，故意在两行之间松手，确认最终落点。见[滚动步长与验收](references/interaction.md#历史记录与字体选择的滚动步长)。
 
 ## 贯穿各阶段的判断
 
