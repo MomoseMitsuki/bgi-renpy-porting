@@ -62,6 +62,13 @@ def config(kb):
         require(re.fullmatch("[a-z][a-z0-9_-]*", k) and k not in result, f"项目 id 无效或重复 {k}")
         require(p["adapter"] in ADAPTERS and Path(p["root"]).is_absolute(), k)
         require(p.get("version_source") or p.get("version_exe") or not p.get("engine"), f"{k} 引擎版本缺来源")
+        if "openbgi" in p:
+            ref = p["openbgi"]
+            require(p.get("version_source") and p.get("engine") and not p.get("version_exe")
+                    and isinstance(ref,dict) and ref.get("executable") and ref.get("product")
+                    and re.fullmatch(r"https://github\.com/Cytlan/openbgi/blob/[0-9a-f]{40}/"
+                                     r"docs/(?:dev/)?versions\.md#L[1-9]\d*",ref.get("url") or ""),
+                    f"{k} 需要 OpenBGI 样本、版本表位置及固定提交链接")
         require(bool(p.get("bp_engine")) == bool(p.get("bp_source")), f"{k} BP 版本或来源缺失")
         result[k] = p
     return result
@@ -178,6 +185,44 @@ def references(it):
                 yield record[key]
 
 
+def read_version(index):
+    p = index.p
+    vs, ln = resolve(p["version_source"],index.root)
+    lines = index.read(vs).splitlines()
+    require(1 <= ln <= len(lines), f"{p['id']} 版本来源行号无效")
+    line = lines[ln-1]
+    ref = p.get("openbgi")
+    if ref:
+        # Compare the build column exactly. Several builds can share one profile.
+        cells = [v.strip().strip("`") for v in line.strip().strip("|").split("|")]
+        require(len(cells)>=5 and cells[:2]==[ref["executable"],ref["product"]]
+                and cells[3]==p["engine"] and (not ref.get("compat") or cells[4]==ref["compat"]),
+                f"{p['id']} OpenBGI 样本或构建不匹配")
+    else:
+        require(p["engine"] in line,f"{p['id']} 版本来源变化")
+
+
+def attach_openbgi(kb, p, old):
+    """Add a version citation to an unchanged snapshot without re-reading game files."""
+    validate(old)
+    before = old["profile"]
+    fields = {"engine","version_note","version_source","openbgi"}
+    unversioned = not any(before.get(k) for k in ("engine","version_source","version_exe","openbgi"))
+    require(p.get("openbgi") and (unversioned or before == p),
+            "仅能给无版本的快照补充 OpenBGI 样本，已有版本请核对后完整重建")
+    require({k:v for k,v in before.items() if k not in fields} ==
+            {k:v for k,v in p.items() if k not in fields}
+            and old["inputs"]==inputs(kb,before), "配置、标注或命令已变化，请完整重建")
+    index = Snapshot(p)
+    read_version(index)
+    files = old["files"].copy()
+    for name,sha in index.files.items():
+        require(name not in files or files[name]==sha, f"旧来源已变化，请完整重建 {name}")
+        files[name] = sha
+    return dict(old,profile=p,files=files,revision=digest(compact(files).encode())[:12],
+                inputs=inputs(kb,p))
+
+
 def collect(kb, p, old):
     index = Snapshot(p)
     if p["adapter"]=="manual":
@@ -223,8 +268,7 @@ def collect(kb, p, old):
     require(not unused, f"标注指向已消失的入口 {sorted(unused)}")
     require(items, "空索引")
     if p.get("version_source"):
-        vs, ln = resolve(p["version_source"],index.root)
-        require(p["engine"] in index.read(vs).splitlines()[ln-1],f"{p['id']} 版本来源变化")
+        read_version(index)
     if p.get("version_exe"):
         exe = index.root / p["version_exe"]
         blob = exe.read_bytes()
@@ -298,6 +342,8 @@ def catalog(snapshots):
                        sizes=sizes(obj),differences=[])
             if p.get("bp_engine"):
                 row.update(bp_engine=p["bp_engine"],bp_source=p["bp_source"])
+            if p.get("openbgi"):
+                row.update(version_origin="OpenBGI",openbgi=p["openbgi"])
             rows.append(row)
             if row["kind"] not in HIDDEN:
                 for name in row["match"]:
@@ -366,6 +412,12 @@ def describe(row,root,detail):
     status = row["status"]
     names = " · ".join(row["aliases"])
     print(f"\n[{row['project']} {row['engine'] or '版本未确认'}] {row['key']} {names}  ·  {n} 项  ·  {status}")
+    if row.get("openbgi"):
+        ref = row["openbgi"]
+        print(f"  版本来源 OpenBGI 样本 {ref['executable']}，本作 EXE 未核验")
+        if detail:
+            print(f"  产品 {ref['product']}  配置 {ref.get('profile','未登记')}  兼容 {ref.get('compat','未登记')}")
+            print("  "+ref["url"])
     if row.get("bp_engine"):
         print("  BP 解析配置 "+row["bp_engine"]+"  "+loc(root,row["bp_source"]))
     if row.get("pending"):
@@ -418,6 +470,8 @@ def summary(snapshot):
     m = snapshot["metrics"]
     print(f"{p['id']:<10} {p['title']}  {p['engine'] or '版本未确认'}  {snapshot['revision']}  "
           f"默认 {m['references']}  " + "  ".join(f"{KINDS[k]} {n}" for k,n in m["kinds"].items()))
+    if p.get("openbgi"):
+        print(f"  版本来源 OpenBGI 样本 {p['openbgi']['executable']}，本作 EXE 未核验")
 
 
 def run(args, kb=KB):
@@ -426,20 +480,27 @@ def run(args, kb=KB):
     targets = selected if isinstance(selected,list) else [selected] if selected else []
     require(all(k in profiles for k in targets), f"未知项目 {selected}")
     rebuilding = args.task=="build"
+    version_only = getattr(args,"openbgi_only",False)
+    require(not version_only or (rebuilding and len(targets)==1), "--openbgi-only 需要指定一个 --project")
     check = args.task=="check"
     all_docs, updates = [], {}
     for k,p in profiles.items():
         file = kb/"snapshots"/(k+".json")
         chosen = not targets or k in targets
         if rebuilding and chosen:
-            s = collect(kb,p,load(file) if file.exists() else {})
-            validate(s,True)
+            if version_only:
+                require(file.is_file(), "补充版本需要已有命令快照")
+                s = attach_openbgi(kb,p,load(file))
+                print("仅校验 OpenBGI 版本表，保留原命令快照及源文件摘要，未重查游戏源码")
+            else:
+                s = collect(kb,p,load(file) if file.exists() else {})
+            validate(s,not version_only)
             updates[file] = compact(s)+"\n"
         else:
             require(file.is_file(), f"需要先 build --project {k}")
             s = load(file)
             if check or rebuilding or args.task=="render":
-                require(inputs(kb,p)==s["inputs"], f"{k} 的配置或标注已改变，需要重新 build")
+                require(p==s["profile"] and inputs(kb,p)==s["inputs"], f"{k} 的配置或标注已改变，需要重新 build")
                 validate(s,chosen and check and args.sources)
         require(s["profile"]["id"]==k, "快照与项目不符")
         all_docs.append(s)
@@ -481,6 +542,8 @@ def main():
         p = sub.add_parser(action)
         if action!="render":
             p.add_argument("--project",action="append" if action=="build" else "store")
+        if action=="build":
+            p.add_argument("--openbgi-only",action="store_true",help="仅为已有的无版本快照补充 OpenBGI 版本依据")
         if action=="search":
             p.add_argument("term",nargs="?",default="")
             p.add_argument("--kind",choices=KINDS)

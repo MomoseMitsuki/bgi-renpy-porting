@@ -33,6 +33,14 @@ class ExistingRecords(unittest.TestCase):
         self.assertEqual(self.sizes("0x02C2"),{"phi":[10],"gakuou":[8]})
         self.assertEqual(self.sizes("f_2c2"), self.sizes("0x02C2"))
 
+    def test_snow_openbgi_filter(self):
+        rows = catalog([d for d in self.docs if d["profile"]["id"]=="snow"])
+        hit, = query(rows,"_Selection",version="1.659.2",exact=True)
+        self.assertEqual((hit["version_origin"],hit["openbgi"]["executable"]),("OpenBGI","madokino.exe"))
+        self.assertEqual(hit["sizes"],[13])
+        for other in ("1.659","1.72","1.0.0"):
+            self.assertFalse(query(rows,version=other))
+
     def test_versioned_macro(self):
         self.assertEqual(self.sizes("_BS"),{"arcana":[28],"phi":[25],"gakuou":[16]})
         self.assertEqual(self.sizes("_MBS"),{"arcana":[22],"phi":[20],"gakuou":[8]})
@@ -216,6 +224,69 @@ class Incremental(unittest.TestCase):
         self.assertEqual(load(self.kb/"snapshots/beta_v2.json")["items"],snapshots[-1]["items"])
         self.assertEqual(old.read_bytes(),before)
         self.assertIn("改为相减",(self.kb/"index.html").read_text("utf8"))
+
+    def openbgi_fixture(self):
+        table = self.base/"versions.md"
+        atomic(table,"| example.exe | Example | 2000-01-02 | 1.659.2 | 1.72 | VS |\n")
+        ref = dict(executable="example.exe",product="Example",compat="1.72",profile="1.659",
+                   url="https://github.com/Cytlan/openbgi/blob/"+"a"*40+"/docs/dev/versions.md#L1")
+        return dict(self.p,engine="1.659.2",version_source=table.as_posix()+"#1",openbgi=ref)
+
+    def version_update(self,p):
+        atomic(self.kb/"profiles.json",compact([p]))
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(argparse.Namespace(task="build",project=["alpha"],openbgi_only=True),self.kb)
+
+    def test_openbgi_preserves_unavailable_sources(self):
+        p=self.openbgi_fixture()
+        path=self.kb/"snapshots/alpha.json"
+        old=load(path)
+        self.root.rename(self.base/"offline")
+        self.version_update(p)
+        new=load(path)
+        for field in ("date","items","metrics"):
+            self.assertEqual(new[field],old[field])
+        files = new["files"].copy()
+        files.pop(p["version_source"].rsplit("#",1)[0])
+        self.assertEqual(files,old["files"])
+        validate(new)
+        with self.assertRaises(ValueError):
+            validate(new,True)
+        self.version_update(p)
+        self.assertEqual(load(path),new)
+        self.assertEqual((self.kb/"index.html").read_bytes(),document(self.kb,[new]).encode())
+
+    def test_openbgi_rejects_wrong_evidence(self):
+        p=self.openbgi_fixture()
+        path=self.kb/"snapshots/alpha.json"
+        before=path.read_bytes()
+        for bad in (dict(p,engine="1.659"),dict(p,engine="1.72"),
+                    dict(p,openbgi=dict(p["openbgi"],product="Other")),
+                    dict(p,openbgi=dict(p["openbgi"],executable="other.exe")),
+                    dict(p,openbgi=dict(p["openbgi"],url="https://example.org")),
+                    dict(p,version_source=p["version_source"].replace("#1","#0")),
+                    dict(p,root=str(self.base))):
+            with self.subTest(profile=bad), self.assertRaises(ValueError):
+                self.version_update(bad)
+        atomic(self.kb/"annotations.json",compact({}))
+        with self.assertRaises(ValueError):
+            self.version_update(p)
+        self.assertEqual(path.read_bytes(),before)
+
+    def test_openbgi_full_rebuild_and_source_drift(self):
+        p=self.openbgi_fixture()
+        self.version_update(p)
+        path=self.kb/"snapshots/alpha.json"
+        new=load(path)
+        self.refresh("alpha")
+        self.assertEqual(new,load(path))
+        validate(new,True)
+        atomic(self.base/"versions.md","| wrong.exe | Other | 2000-01-02 | 1.659.2 | 1.72 | VS |\n")
+        with self.assertRaises(ValueError):
+            validate(new,True)
+        with self.assertRaises(ValueError):
+            self.refresh("alpha")
+        self.assertEqual(new,load(path))
 
     def test_drift(self):
         path=self.kb/"snapshots/alpha.json"

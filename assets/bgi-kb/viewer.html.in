@@ -86,6 +86,11 @@ const info=(name,txt)=>txt?'<p><span class="quiet">'+esc(name)+'</span> &nbsp;'+
 function card(r){
  const p=projects[r.project], fields=r.signature||r.unpack?.[0]||'';
  let detail=info('版本依据',p.version_note)+info('工程快照',p.date+'  ·  '+p.revision);
+ if(p.openbgi){
+  const v=p.openbgi;
+  detail+=info('OpenBGI 样本',v.executable+' · '+v.product)+info('OpenBGI 配置',v.profile)+info('兼容值',v.compat);
+  detail+='<p><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">查看 OpenBGI 版本表原行 ↗</a></p>';
+ }
  if(p.version_source)detail+=ref(p,'版本',p.version_source);
  if(p.version_exe)detail+=info('EXE 版本字符串',p.version_exe+'  ·  UTF-16LE @ '+p.metrics.version_offset);
  if(p.bp_source)detail+=ref(p,'BP 解析配置 '+p.bp_engine,p.bp_source);
@@ -101,7 +106,7 @@ function card(r){
  if(r.trace.length)detail+='<p class="quiet">调用线索，点击继续查找</p><div class="line">'+r.trace.map(n=>'<button class="ref" data-find="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>';
  if(r.chain){detail+='<p>注册顺序 · 最后一层为当前静态入口</p>';for(const v of r.chain)detail+='<div class="chain"><b>init '+v.init+'　'+esc(v.handler)+'</b>'+ref(p,'注册',v.register)+ref(p,'实现',v.source)+(v.template?ref(p,'同文模板',v.template):'')+info('工厂参数',v.binding?JSON.stringify(v.binding):'')+'</div>'}
  detail+=info('相关词',r.tags.join(' · '));
- return '<article class="card"><div class="line"><span class="key">'+esc(r.key)+'</span>'+chip(r.sizes.length?r.sizes.join(' / ')+' 项':'参数见详情','badge')+'<span class="spacer"></span><b>'+esc(r.title)+'</b>'+chip(r.engine?'BGI '+r.engine:unknown)+'</div>'+
+ return '<article class="card"><div class="line"><span class="key">'+esc(r.key)+'</span>'+chip(r.sizes.length?r.sizes.join(' / ')+' 项':'参数见详情','badge')+'<span class="spacer"></span><b>'+esc(r.title)+'</b>'+chip(r.engine?'BGI '+r.engine+(p.openbgi?' · OpenBGI 样本':''):unknown)+'</div>'+
  '<div class="line quiet">'+esc([r.status,...r.aliases].join(' · '))+(p.bp_engine?chip('BP 解析 '+p.bp_engine):'')+r.differences.map(n=>chip(n,'warn')).join('')+'</div>'+
  (r.pending?'<div class="caution">来源发生变化，请复核旧标注。</div>':'')+
  '<div class="body">'+(r.static_only?'静态线索　':r.topic_only?'用途　':'')+esc(r.effect)+'</div>'+

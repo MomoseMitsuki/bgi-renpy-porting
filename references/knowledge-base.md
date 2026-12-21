@@ -43,9 +43,27 @@ python -B -X utf8 scripts/bgi_kb.py search 0x240 --version 1.656.3 --exact
 ```
 
 - 编号与函数名分别查。例如比较 `f_140` 和 `f_PrintMessage`，再追到各自调用方。`--exact` 匹配编号、完整符号、命名空间末段、登记别名或模块限定名，忽略大小写。中文、源码名和多个空格分隔的词用普通查询。`--limit 0` 显示全部。`--version 1.599` 用已确认的版本字符串筛选。
-- 每作的 `id`、版本依据、工程根和适配方式在 [profiles.json](../assets/bgi-kb/profiles.json)。BGI 版本、工具 profile、游戏版本和移植代码摘要含义不同。没有原 EXE 证据时保留空值，按工程和摘要追踪。`jha1` 与 `jha2` 分开检索。
+- 每作的 `id`、版本依据、工程根和适配方式在 [profiles.json](../assets/bgi-kb/profiles.json)。缺原版 EXE 时先查 [OpenBGI](toolchain.md#没有原版-exe-时先查-openbgi)，无可靠匹配时保留空值，按工程和摘要追踪。`jha1` 与 `jha2` 分开检索。
 - 先对照参数顺序、单位、可选字段、返回和指针写回。再查队列提交范围、等待、输入、回滚、读档和解锁。记录一条目标作品正例和一条会揭露差异的反例。缺少支持的模式继续报出来源。只有本作真实结果能证明该模式可用。
 - 快照中没有源文件正文、素材和整条对话。查询会显示本机路径。用外部工具分享前检查路径和笔记内容。不把知识库、测试文件或其他作品实现打包进游戏。
+
+## 记录 OpenBGI 版本依据
+
+优先用本作原版 EXE。未取得时，按[版本核对流程](toolchain.md#没有原版-exe-时先查-openbgi)匹配样本。查阅[工程配置](../assets/bgi-kb/profiles.json)中的 `snow` 实例。
+
+- `engine` 填版本表同一行的完整构建号。`version_source` 指向本机版本表的 `路径#行号`。若只查到线上表，在项目允许的证据目录保存该提交的原表。不同提交的行号可能不同。
+- `openbgi.executable`、`product` 和 `compat` 与对应行逐列核对。`profile` 取自同一产品的 OpenBGI 运行配置，未查到就省略。`url` 填上游版本表的固定提交链接和 `#L行号`，手动核对上游与本机目标行。`version_note` 说明来源、版本限制和验证范围。只有直接核过本作原件才使用 `version_exe`。
+- 选用 `--version` 或网页版本筛选时使用完整构建号。检索结果标明 OpenBGI 样本。只知道配置号、兼容值或 Ren'Py 版号时，`engine` 仍为 `null`，在备注写明已查范围。
+
+有完整源码时按正常流程重建并校验。若只有**已有无版本快照**和版本表，可以单独补版本。以下操作要求命令、标注、工程根与其他配置均未变化。在 `profiles.json` 填好上述依据后运行，`snow` 仅作示例。
+
+```powershell
+python -B -X utf8 scripts/bgi_kb.py build --project snow --openbgi-only
+python -B -X utf8 scripts/bgi_kb.py check --project snow
+python -B -X utf8 scripts/bgi_kb.py search _Selection --version 1.659.2 --exact --detail
+```
+
+该模式核对本机版本表的程序名、产品名、构建号及已填的兼容值，保留原命令、日期和来源摘要，更新快照与网页。它不会联网验证链接或重查移植源码。记录未核实项，恢复源码后运行完整 `build --project` 和 `check --project … --sources`。取得本作 EXE 后复核样本，将版本依据改为本机证据，保留历史引用，移除样本标记后完整重建。
 
 ## 如何读证据
 
@@ -64,7 +82,7 @@ python -B -X utf8 scripts/bgi_kb.py search 0x240 --version 1.656.3 --exact
 | `grace` 奇异恩典 | 1.672.1 | `tools/disasm.py` 选用 1.687 | 68 项运行层处理与 33 项转换逻辑 |
 | `moka` 魔卡魅恋 | 1.656.3 | `port.config.json` 选用 1.573 | 372 个库函数、190 项处理与 8 项初始化或控制流 |
 
-这两个工程用 `version_exe` 指向本机文件，只读核验 UTF-16LE 版本字符串并记录偏移和文件摘要。`bp_engine` 和 `bp_source` 单独保存解析配置。`--version` 和网页版本筛选使用 EXE 版本。普通全文搜索可查 BP 解析配置。快照只需保留版本依据，索引不包含 EXE 内容。
+这两个工程用 `version_exe` 指向本机文件，只读核验 UTF-16LE 版本字符串并记录偏移和文件摘要。`bp_engine` 和 `bp_source` 单独保存解析配置。这两作的 `--version` 和网页版本筛选使用本机 EXE 版本。普通全文搜索可查 BP 解析配置。快照只需保留版本依据，索引不包含 EXE 内容。
 
 - **奇异恩典**　以 `game/chapters` 下实际生成的章节为准，逐章对比 36 份中间事件与 80,585 条 `grace` 语句的命令顺序，再对照 `reports/story_audit.json` 检查次数和长度。以首跳目标界定正文，单独解析尾部 `f_0f7` 入口表。817 处选择、跳转或标志等中间事件另计。`f_PrintMessage` 的 6 项中间事件被重组为 4 项运行参数。`SelectPaintingEx` 的 25 项只代表当前观测。图鉴生成另核对 138 条注册记录。转换器、库调用和最终执行可能描述同一段代码，不将各层次数相加。
 - **魔卡魅恋**　按 `tools/local_story.py` 的入口改名规则比对 275 份脚本的安装摘要。82,269 条 `bgi` 语句涉及 151 个名称。另列可定位的内嵌表达式、具名执行器和库标签调用，未反推动态调用次数。注册表静态展开 520 条合同，对应 171 种操作。合并同一入口的合同、执行分支和 265 个框架转发标签，单独保留 5 个仅见于表达式的名称、52 个独立库或初始化入口以及 3 条控制流规则。10 项关闭的诊断、2 个纯返回标签和 72 个分隔标签默认隐藏。`COMMAND_GAPS` 的内容随条目显示，部分段落同时描述适用范围和未完成项。

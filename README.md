@@ -24,7 +24,7 @@
 
 ### 在 Codex 中使用
 
-以下命令适用于 Windows PowerShell。首次安装时，使用有仓库访问权限的 GitHub 账号克隆到本机技能目录。
+以下命令适用于 Windows PowerShell。首次安装时可直接克隆公开仓库，无需登录 GitHub。
 
 ```powershell
 $skill = Join-Path $HOME '.codex\skills\bgi-renpy-porting'
@@ -50,6 +50,7 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 每次开始或继续移植任务，先只读确认原作使用 BGI，且移植目标是 Ren'Py。
 任一项不符或未确认时，停用本技能，不启动 BGI 查库和回写流程。
 两项均确认后，必须调用 $bgi-renpy-porting 并阅读其 SKILL.md。
+缺少本作原版 EXE 时，先查 OpenBGI 版本表。记录完整构建号、样本来源及未核实项，无法匹配则留空。
 按技能先查 BGI 知识库，再按本作调用点和最终消费者核实。将新命令、函数和已证实的
 参数或效果差异按作品版本补录，交接前完成增量重建、来源校验和跨版本回查。
 所有 UI 数据必须逐项取自本作当前版本生效的各个逆向脚本。记录调用点、取值依据和
@@ -71,13 +72,19 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 | 魔卡魅恋 | `moka` | 1.656.3 | 570 |
 | 恋想关系（PC 汉化版） | `rensou_16101_cn` | 1.610.1 | 417 |
 | Animal☆Panic | `animalpanic` | 未确认 | 218 |
-| 雪境迷途遇仙踪 | `snow` | 未确认 | 113 |
+| 雪境迷途遇仙踪 | `snow` | [1.659.2](https://github.com/Cytlan/openbgi/blob/e6e9e24790d72ed3c4162092062f7425e82223ab/docs/dev/versions.md#L36)（OpenBGI 样本） | 113 |
 
 以上为 2026-12-21 的快照。`stats` 显示本地最新计数。默认检索隐藏原导出、分隔项和空入口，运行验证范围以每条记录的证据为准。
 
 《恋想关系》、Animal☆Panic 和《雪境迷途遇仙踪》采用[手工录入](assets/bgi-kb/manual/)。查看调用次数时请读条目正文和证据，自动计数栏为 0 也可能已有静态调用样本。后两作依据移植源码静态核对，未实跑，移植版号不能用作原版 BGI 版本。
 
-**区分 EXE 版本和 BP 解析配置。** 奇异恩典的 BP 解析配置为 `1.687`，魔卡魅恋为 `1.573`。`--version` 按确认的引擎版本筛选。遇到差异时，先核实本作的参数顺序、单位、默认值、返回值、写回目标和等待行为。
+### 缺少原版 EXE 时怎么查版本
+
+优先核对本作原版 EXE。没有原件时，技能会先查 [OpenBGI 游戏清单](https://github.com/Cytlan/openbgi#games)和[引擎版本表](https://github.com/Cytlan/openbgi/blob/main/docs/dev/versions.md)，通过原名、产品名和程序名核对作品。匹配后记录完整构建号和来源，多个候选无法区分时留空。拿到对应发行版的 EXE 后再复核。详见[查版本](references/toolchain.md#没有原版-exe-时先查-openbgi)和[补录依据](references/knowledge-base.md#记录-openbgi-版本依据)。
+
+以《雪境迷途遇仙踪》为例，OpenBGI 收录的 `madokino.exe` 引擎构建为 **1.659.2**，[运行配置](https://github.com/Cytlan/openbgi/blob/e6e9e24790d72ed3c4162092062f7425e82223ab/src/core/version.c#L217)为 `1.659`，兼容值为 `1.72`。命令行和离线页按 `1.659.2` 筛选，并标明 OpenBGI 样本。当前尚未核对这份中文移植对应的 EXE。
+
+BP 解析配置单独记录。例如《奇异恩典》用 `1.687` 解析 BP，《魔卡魅恋》用 `1.573`。移植前仍须检查本作的参数顺序、单位、默认值、返回值、写回目标和等待行为。
 
 ### 命令行检索
 
@@ -96,7 +103,7 @@ python -B -X utf8 scripts/bgi_kb.py search _StopSE --exact --diff
 # 分别查看立绘参数、延迟音效和选项写回
 python -B -X utf8 scripts/bgi_kb.py search _BS --project rensou_16101_cn --exact --detail
 python -B -X utf8 scripts/bgi_kb.py search 0x18e --project animalpanic --exact --detail
-python -B -X utf8 scripts/bgi_kb.py search _Selection --project snow --exact --detail
+python -B -X utf8 scripts/bgi_kb.py search _Selection --project snow --version 1.659.2 --exact --detail
 
 # 查特定工程，或将检索结果交给其他脚本
 python -B -X utf8 scripts/bgi_kb.py search SelectPaintingEx --project grace --exact
@@ -157,4 +164,4 @@ python -B -X utf8 scripts/selftest.py
 
 根据工程需要另行准备 [BGI Toolkit](https://github.com/Lite0812/bgi_toolkit)、[OpenBGI](https://github.com/Cytlan/openbgi)、[Bgi_asdis](https://github.com/KlparetlR/Bgi_asdis)、[GARbro](https://github.com/morkt/GARbro) 和 [Ren'Py](https://github.com/renpy/renpy)。具体用途与版本选择见[工具分册](references/toolchain.md)。
 
-仓库包含技能说明、参考笔记、脚本、测试样例和知识库快照。原游戏、完整移植工程、游戏素材、SDK 与 APK 需另行准备。索引保留本机工程路径、源码位置和文件摘要，对外分享前请复查这些信息。
+仓库包含技能说明、参考笔记、脚本、测试样例和知识库快照。原游戏、完整移植工程、游戏素材、SDK 与 APK 需另行准备。公开索引保留生成时的工程路径、源码位置和文件摘要。提交新快照前请复查路径与内容，避免加入个人信息、凭据或游戏原件。

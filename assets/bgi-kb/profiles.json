@@ -160,8 +160,16 @@
   {
     "id": "snow",
     "title": "雪境迷途遇仙踪",
-    "engine": null,
-    "version_note": "未附原版 EXE，BGI 版本未确认。Ren'Py 移植版 1.0.0。参数、调用点及效果均来自该版源码静态核对，未实跑。",
+    "engine": "1.659.2",
+    "version_source": "D:/galgame tools/BGI_Tools/openbgi-main/docs/versions.md#54",
+    "openbgi": {
+      "executable": "madokino.exe",
+      "product": "MadoiShirokinoKamikakushi",
+      "profile": "1.659",
+      "compat": "1.72",
+      "url": "https://github.com/Cytlan/openbgi/blob/e6e9e24790d72ed3c4162092062f7425e82223ab/docs/dev/versions.md#L36"
+    },
+    "version_note": "来源为 OpenBGI 收录的 madokino.exe 样本（2020-11-04）。未取得本移植对应的原版 EXE，中文版构建待核实。命令参数与效果来自 Ren'Py 移植版 1.0.0 的静态核对，未实跑。",
     "root": "D:/BaiduNetdiskDownload/新建文件夹/雪境迷途遇仙踪 renpy源码",
     "game": "game",
     "adapter": "manual"

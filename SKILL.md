@@ -20,6 +20,8 @@ description: "仅用于已确认从 BGI（Buriko / Ethornell）移植到 Ren'Py 
 
 ## 移植时先查库，发现新命令或差异就补录
 
+**缺少原版 EXE 时，先查 [OpenBGI 版本表](references/toolchain.md#没有原版-exe-时先查-openbgi)。** 用原名、产品名或可执行文件名核对作品和发行版。明确对应的样本按 `Engine version (build)` 录入，注明 OpenBGI 来源及本作 EXE 未核实。配置号、兼容值和移植版号分开记录。只找到相似作品、候选冲突或没有对应样本时，版本留空。取得本作 EXE 后重新核对。
+
 新作、接续移植和修复已有实现时，主动执行[知识库查询与维护](references/knowledge-base.md)。这是移植工作的一部分，无需用户另行提醒或逐条确认。
 
 1. **先查再实现。** 新作开始先从技能根目录运行 `python -B -X utf8 scripts/bgi_kb.py stats` 并查相关案例。取得命令清单后，在选取参考实现或修改每批命令前，按编号、函数名、别名和包装层分别跨作品检索。用本作的调用点和最终消费者核实命中项。
