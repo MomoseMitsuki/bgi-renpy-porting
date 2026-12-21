@@ -13,6 +13,7 @@
     "f_12c": {
       "effect": "查询快进输入触发，进入后端 input_trigger。",
       "contrast": "对照 φ 的常量返回。不能把上一句点击当作这个值。",
+      "reviewed": "2026-12-21T15:28+08:00",
       "links": [
         [
           "工程取证",
@@ -46,7 +47,20 @@
     },
     "framework._BS": {
       "effect": "立绘包装，16 个形参。实际调用见本作生成脚本。",
-      "contrast": "φ 为 25 项，炼爱秘仪为 28 项。不能按同名直接替换。"
+      "contrast": "φ 为 25 项，炼爱秘仪为 28 项。不能按同名直接替换。",
+      "warning": "学王的伦伦、思川、潘泽利特调用第 11、12 项 (-1,-1) 由 __DrawBS 转交 f_2c1 的第 12、13 项，表示自动基点。保留 A07 居中及左侧站位和 A02 原坐标 (0,-140)。"
+    },
+    "f_2c1": {
+      "effect": "扩展立绘绘制。bsctrl L045d6 在请求自动原点时先读取位图基点，基点缺失则使用 (宽 >> 1, 高 >> 2)。",
+      "signature": "槽, 图, 图类型, X, Y, Z, 移动, 起点X, 起点Y, 起点Z, 位置曲线, 原点X, 原点Y, 角度, 绘制方式, 透明度, 优先级, 毫秒, 提交",
+      "contrast": "自动原点 (-1,-1) 且 CBG +0x1a 为零。伦伦 1024×1607 取 (512,401)，思川取 (250,113)，潘泽利特取 (250,107)。f_2c0 的 MG006 与投影层指定 (0,0)，保留原坐标。",
+      "warning": "校验位图头的基点标志，不能仅凭 PNG 原点为零推断。已实跑 A07 触摸模拟、原位读档和 A02、D07 立绘切换，未验证 Android 设备。",
+      "links": [
+        ["本作立绘基点", "docs/COMMAND_CONTRACTS.md#34"],
+        ["渲染与旧档", "src/gakuou_graphics.py#17"],
+        ["原版消费者", "build/disassembly/sysprg/bsctrl._bp.bpd#8855"]
+      ],
+      "reviewed": "2026-12-21"
     },
     "f_138": {
       "effect": "挂起快进。",
@@ -118,15 +132,67 @@
     }
   },
   "phi": {
+    "f_45d": {
+      "reviewed": "2026-12-20",
+      "signature": "本地工作变量起始号、点击槽号",
+      "effect": "读取点击槽并连续写入 6 个 LW（状态、颜色、横坐标、纵坐标、经过时间、按下计数）。读取后消费本次点击标志。本作 0240 和两处 0270 在抬起判定中从 LW60 开始读，槽号依次为 0、0、1（Ken、Ryo、Shi）。",
+      "warning": "触屏松手后可能紧跟无接触的指针复位。如果在点击采样前用该坐标覆盖松手位置，会把未移动的点击判成拖动。保留待采样的松手位置，实际按住拖动、失焦取消、鼠标移动仍按原条件处理。桌面触屏模拟已验证，Android 真机待测。",
+      "links": [
+        ["Ken 0240", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Slash.bsc#4949"],
+        ["Ryo 0270", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Slash.bsc#5892"],
+        ["Shi 0270", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Slash.bsc#5553"],
+        ["点击采样", "UnmeisenjouNoPhi/game/phi_gestures.py#205"],
+        ["触屏松手位置", "UnmeisenjouNoPhi/game/phi_gesture_live.py#103"],
+        ["回归测试", "tests/test_gesture_active.py#138"]
+      ]
+    },
+    "custom.phi_SetNagisaNameFromBSR": {
+      "signature": "称呼编号（默认 0），本地字符串槽号（默认 0）",
+      "effect": "第一项小于 1 时读 GW19。把实际编号写回 GW19，并将 _GetDB(0,1,编号,0) 的结果写入第二项指定的本地字符串槽。C_Tan19 写 1，C_Tan18a_01 写 2。",
+      "warning": "GW19 与 GF19 独立。原作 jump_tan24 不初始化称呼，空进度会请求未登记的 0:1:0:0。桌面同档普通点击和底栏快进均复现。按正常路线进入 C_Tan24 时应先经历写入称呼的剧情。原引擎缺键时的写回规则仍待核实。",
+      "links": [
+        ["本作实现", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Custom.bsc#427"],
+        ["称呼 1（C_Tan19.txt 第 29 行）", "UnmeisenjouNoPhi/game/generated/c_tan19.rpy#36"],
+        ["称呼 2（C_Tan18a_01.txt 第 22 行）", "UnmeisenjouNoPhi/game/generated/c_tan18a_01.rpy#26"],
+        ["原入口（jump_tan24.txt 第 3 行）", "UnmeisenjouNoPhi/game/generated/jump_tan24.rpy#14"],
+        ["本作登记值", "UnmeisenjouNoPhi/game/registered_strings.json#16"],
+        ["实际调用", "UnmeisenjouNoPhi/game/generated/c_tan24.rpy#66"]
+      ]
+    },
     "f_2c2": {
+      "reviewed": "2026-12-20",
       "effect": "移动立绘。10 项，单独校验移动曲线与旋转曲线。",
-      "contrast": "第 7、8 项控制两种曲线。当前实现会拒绝该入口的非空替换图名等未支持模式。",
+      "contrast": "第 7、8 项控制两种曲线。当前实现会拒绝该入口的非空替换图名等未支持模式。同槽淡入期间的点头调用来自扩展入口 f_2c3，未推广给本入口。",
       "signature": "槽位, 图名, X, Y, Z, 角度, 移动曲线, 旋转曲线, 毫秒, 等待"
     },
     "f_2c3": {
+      "reviewed": "2026-12-20",
       "effect": "扩展立绘移动，解包 13 项，支持路径位移、透明度与移动和旋转控制。",
       "contrast": "宝石两作的同名处理函数解包 14 项，另有延迟参数。",
+      "warning": "C_Tan15 :693 后的点头不换图。若槽位已由原地淡入的新人物占用，旧人物仍在原地淡出，预约保留当前画面，提交时等待两边有限控制及旧表情结束，从新人物最终姿态移动。不能把该规则套给带新图名、循环运动或擦除的调用。",
+      "links": [
+        ["点头调用", "UnmeisenjouNoPhi/game/generated/c_tan15.rpy#1088"],
+        ["点头宏的移动实参", "UnmeisenjouNoPhi/game/generated/macro_chara.rpy#58"],
+        ["扩展移动实参", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Framework.bsc#1020"],
+        ["原作提交前等待", "build/disassembly/sysprg/scrgrp5._bp.bpd#577"],
+        ["换人后移动", "UnmeisenjouNoPhi/game/phi_graphics.py#1514"],
+        ["点头和归位回归", "tests/test_character_motion.py#326"]
+      ],
       "signature": "槽位, 图名, 图像形式, X, Y, Z, 弯曲量, 角度, 透明度, 移动, 旋转, 毫秒, 等待"
+    },
+    "f_2c6": {
+      "effect": "替换立绘。_CLBS_P 与 _BS_P 复用槽位时，旧人物淡出期间可能还有上一轮表情混合。提交新表情前等待新人物的有限动作、旧人物淡出和旧表情混合全部结束，从当前人物的最终图层开始混合。",
+      "contrast": "本作固定 4 项。宝石一代同名入口收 5 项。这里等待标志为 0 时只预约，随后由 ExecutePlannedControl 提交，不能在预约时先改变在场人物。",
+      "signature": "槽位, 位图名, 过渡毫秒, 等待",
+      "warning": "D_Tan13a_03 的普通快进和 SDK 极速跳过已在桌面验证。仅适用于可确定结束时间的位图，不推广到循环运动、运动中擦除或多段换图。未验安卓实机。",
+      "links": [
+        ["原作包装", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Framework.bsc#1539"],
+        ["提交前按槽位等待", "build/disassembly/sysprg/scrgrp5._bp.bpd#577"],
+        ["换表情调用", "UnmeisenjouNoPhi/game/generated/d_tan13a_03.rpy#150"],
+        ["同槽过渡结束时间", "UnmeisenjouNoPhi/game/phi_graphics.py#112"],
+        ["提交时刻", "UnmeisenjouNoPhi/game/phi_graphics.py#1023"],
+        ["同槽淡出与旧表情重叠回归", "tests/test_character.py#310"]
+      ]
     },
     "f_0e6": {
       "effect": "写入全局标志、持久化，随即刷新 TIPS 显示与未读状态。",
@@ -145,9 +211,38 @@
       "contrast": "即使原声明名为 IsSkippingActive，本作也不能据名直接返回快进状态。"
     },
     "f_140": {
+      "reviewed": "2026-12-20",
       "effect": "显示正文，按第 5 项决定是否等待。",
       "contrast": "只接受第 3、4 项为 0、1，第 5 项为 0 或 1。与学王的续接字段不同。",
+      "warning": "移植版底栏为普通快进。另测 SDK 极速跳过时，连续对白和定时暂停均可绕过交互，长段会触发循环检测。每隔约 500 ms 让一条等待型对白走普通快进处理输入，尊重中途取消。该间隔为移植策略。",
+      "links": [
+        ["Ren'Py 对白交互", "UnmeisenjouNoPhi/game/10_runtime.rpy#526"],
+        ["极速跳过取消回归", "tests/test_settings.py#143"]
+      ],
       "signature": "正文, 姓名, 0, 1, 等待"
+    },
+    "f_1a4": {
+      "signature": "音效声道 0–7",
+      "effect": "等待指定音效声道结束。原作 _WaitForStopOfSE 包装把负声道展开为逐声道调用，第二项 bClick 在包装内未消费。原生命令只接收声道。",
+      "warning": "Ren'Py 的 is_playing 包括排队音频。SDK 极速跳过会让 hard pause 立即返回。等待时临时用普通快进处理真实交互，保留用户取消。C_Ken15 :219 后的开门音效已做桌面同档冷读复验。",
+      "links": [
+        ["原作包装", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Framework.bsc#6790"],
+        ["原生等待", "build/disassembly/sysprg/scrsnd._bp.bpd#2091"],
+        ["开门音效及等待", "UnmeisenjouNoPhi/game/generated/c_ken15.rpy#334"],
+        ["Ren'Py 声道等待", "UnmeisenjouNoPhi/game/10_runtime.rpy#629"],
+        ["空声道及取消", "tests/test_system_voice.py#43"]
+      ]
+    },
+    "f_1ac": {
+      "signature": "语音声道 0–7",
+      "effect": "等待指定语音声道结束。_WaitForStopOfVoice 包装与音效等待一样会展开负声道，bClick 未消费。原生分派按语音声道查询。",
+      "warning": "和 f_1a4 共用等待逻辑。SDK 极速跳过时必须让音频和输入得到处理。语音分支验证到主机测试，SDK 同档故障样本是音效声道。",
+      "links": [
+        ["原作包装", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Framework.bsc#6847"],
+        ["原生等待", "build/disassembly/sysprg/scrsnd._bp.bpd#2899"],
+        ["Ren'Py 声道等待", "UnmeisenjouNoPhi/game/10_runtime.rpy#629"],
+        ["语音与音效等待测试", "tests/test_system_voice.py#27"]
+      ]
     },
     "f_181": {
       "effect": "分段 BGM，双空名停止，同曲改变音量时保留位置，处理曲目解锁。",
@@ -197,7 +292,11 @@
     },
     "framework._PlaySE": {
       "effect": "7 项，支持声道、平衡、重复与延迟播放。",
-      "contrast": "末两项为 dly 和 spc，保留原声明中的默认值。"
+      "contrast": "第 6 项为首次播放延迟，第 7 项为重复间隔。C_Ken15 的末三项为 1、0、500，只响一次且无启动延迟。学王包装仅 6 项。",
+      "links": [
+        ["原作参数", "D:/galgame tools/BGI_Tools/UnmeisenjouNoPhi 使用素材/Script/Framework.bsc#6670"],
+        ["开门音效", "UnmeisenjouNoPhi/game/generated/c_ken15.rpy#334"]
+      ]
     },
     "framework.__getMovingState": {
       "effect": "根据目标和初始坐标判断移动状态，注意初始坐标指针的写回。"
@@ -597,22 +696,45 @@
   },
   "grace": {
     "_Wait": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "只读取第 1 项毫秒值。负值等待输入，非负值换算成秒，暂停可被打断。",
       "signature": "milliseconds, arg1（未传给 ag_wait）",
       "contrast": "魔卡魅恋的 _Wait 只有 1 项，另设 _WaitReturnValued 写回结果。"
     },
     "f_PrintMessage": {
-      "effect": "中间事件含 6 项。生成时替换中文正文、转换注音标签，并将章节、消息号、说话人和正文交给 ag_say。",
+      "reviewed": "2026-12-20T20:21+08:00",
+      "effect": "中间事件含 6 项。生成时替换中文正文、转换注音标签，并将章节、消息号、说话人和正文交给 ag_say。移植版以 150 毫秒系统特效淡入淡出对话框和姓名框。同名连续发言保持，转旁白撤下姓名。关闭语音中显示信息时，仅可听语音隐藏正文，点按显示本句，听完自动推进。",
       "signature": "chapter, number, who, text",
       "contrast": "4 项属于本作 grace 语句。魔卡魅恋的 5 项调用使用 3 个前导常量。",
       "links": [
         [
           "事件组装",
           "tools/story.py#78"
+        ],
+        [
+          "原版窗口切换",
+          "disassembly/scrmsg._bp.txt#2302"
+        ],
+        [
+          "窗口转场",
+          "AmazingGraceML/game/ui/screens.rpy#150"
+        ],
+        [
+          "颜色规则",
+          "AmazingGraceML/game/ui/settings.rpy#286"
+        ],
+        [
+          "转场与历史计数",
+          "tools/settings_live.rpy#159"
+        ],
+        [
+          "已读颜色、自动快进与选项前后自动模式",
+          "tools/settings_live.rpy#393"
         ]
       ]
     },
     "_SetSceneName": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "将原事件的场景索引换成标题并补入当前章节，运行时同时保存场景名和脚本名。",
       "signature": "scene_title, chapter",
       "contrast": "转换前只有 1 项。"
@@ -624,284 +746,456 @@
       "links": [
         [
           "重复与间隔",
-          "AmazingGraceML/game/00play.rpy#93"
+          "AmazingGraceML/game/00play.rpy#96"
         ],
         [
           "取走延迟",
-          "AmazingGraceML/game/00play.rpy#64"
+          "AmazingGraceML/game/00play.rpy#67"
+        ]
+      ],
+      "reviewed": "2026-12-20T20:16+08:00"
+    },
+    "_PlayBGM": {
+      "effect": "选择音乐通道并解锁曲目，音量除以 128，按第 6 项淡入并循环播放。系统提示开启时，依据 scrsnd 的 19 首曲名表显示 100 至 118 号图。新曲名替换旧曲名，存读档提示可另占一行。读档按 scrdrv 的同一张表恢复曲名。提示应独立于场景转场。Ren’Py 8.5.3 的主混音器静音需同步实际增益为零并保留先前音量。",
+      "signature": "slot, name, arg2, arg3, volume, fade_ms",
+      "contrast": "本作第 5 项是音量。魔卡魅恋用第 5 项选择单流或前奏与主体。",
+      "warning": "本作 931 处剧情调用中 929 处在提示表内，BGM800 和 BGM401 各一次，均无曲名提示。音乐鉴赏顺序不能用于查提示图。第二章 BGM003 紧接 3 秒 mask009，若提示随转场遮罩会完全错过显示时间。",
+      "links": [
+        [
+          "原版曲名表",
+          "disassembly/scrsnd._bp.txt#2793"
+        ],
+        [
+          "读档恢复",
+          "disassembly/scrdrv._bp.txt#2458"
+        ],
+        [
+          "提示分行",
+          "disassembly/infotlpmngr._bp.txt#1344"
+        ],
+        [
+          "转场样本",
+          "AmazingGraceML/game/chapters/ep02.rpy#4183"
+        ],
+        [
+          "曲名映射",
+          "AmazingGraceML/game/ui/settings.rpy#421"
+        ],
+        [
+          "转场与读档测试",
+          "tools/gui_steps.rpy#28"
+        ],
+        [
+          "返回选项与读档的提示分派",
+          "disassembly/title._bp.txt#2898"
+        ],
+        [
+          "历史跳转",
+          "disassembly/scrdrv._bp.txt#368"
+        ],
+        [
+          "恢复目标后更新操作与曲名，避免回滚重放过期提示",
+          "tools/gui_feedback.rpy#1"
+        ],
+        [
+          "转场中常驻模式与曲名同屏，回想叠加自动模式",
+          "tools/gui_feedback.rpy#114"
+        ],
+        [
+          "主音量同步",
+          "AmazingGraceML/game/ui/settings.rpy#460"
+        ]
+      ],
+      "reviewed": "2026-12-20T20:16+08:00"
+    },
+    "_PlayVoice": {
+      "reviewed": "2026-12-20T20:21+08:00",
+      "effect": "第 2 项为资源，第 3 项音量除以 128。移植版在快进、主音量或语音静音、角色关闭、音量为零时不发声，也不触发语音压低音乐、隐藏台词和自动等待。无后续台词的插入音同样受角色设置约束。",
+      "signature": "arg0, name, volume, arg3",
+      "contrast": "该分支固定使用 agvoice。魔卡魅恋的 3 项转发命令要求槽号为 0。",
+      "links": [
+        [
+          "原版语音分组",
+          "disassembly/scrsnd._bp.txt#3458"
+        ],
+        [
+          "待播语音",
+          "AmazingGraceML/game/00play.rpy#106"
+        ],
+        [
+          "实际输出与静音回退",
+          "tools/settings_live.rpy#19"
+        ],
+        [
+          "对白显示与角色静音",
+          "tools/settings_live.rpy#122"
+        ],
+        [
+          "换句停播、压低音乐与等待",
+          "tools/settings_live.rpy#371"
         ]
       ]
     },
-    "_PlayBGM": {
-      "effect": "选择音乐通道、解锁曲目并显示提示，音量按 128 归一化。按第 6 项淡入并循环播放。",
-      "signature": "slot, name, arg2, arg3, volume, fade_ms",
-      "contrast": "本作第 5 项是音量。魔卡魅恋用第 5 项选择单流或前奏与主体。"
-    },
-    "_PlayVoice": {
-      "effect": "从第 2 项取语音资源，按第 3 项调音量。快进时停掉当前语音，否则播放待发语音。",
-      "signature": "arg0, name, volume, arg3",
-      "contrast": "该分支固定使用 agvoice。魔卡魅恋的 3 项转发命令要求槽号为 0。"
-    },
     "_ChangeVolumeOfBGM": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "在指定时间内将音乐通道音量调整为目标值除以 128。",
       "signature": "slot, volume, milliseconds"
     },
     "_StopBGM": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "按音乐槽找到通道并立即停止。",
       "signature": "slot"
     },
     "_FadeBGM": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "按第 2 项淡出指定音乐槽，第 3 项为假时额外等待一半淡出时长。",
       "signature": "slot, milliseconds, flag"
     },
     "_StopSE": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "按槽停止 se 通道。",
       "signature": "slot"
     },
     "_FadeSE": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "在指定毫秒内淡出 se 通道。",
       "signature": "slot, milliseconds"
     },
     "_WaitToFinishVoice": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "等待 agvoice 通道完成。分派未将两个实参传给等待函数。",
       "signature": "arg0, arg1"
     },
     "_WaitToFinishSE": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "按第 1 项选择 se 通道，等待整个播放列表结束。",
       "signature": "slot, arg1"
     },
     "snd_::f_190": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "将指定环境声在 ambient 通道循环播放，按第 3、4 项设置音量和淡入。",
       "signature": "arg0, name, volume, fade_ms",
       "contrast": "魔卡魅恋同编号使用 SSE 音轨和槽参数。"
     },
     "snd_::f_195": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "在 ambient 通道停止环境声，淡出时间取第 2 项。",
       "signature": "arg0, fade_ms, arg2"
     },
     "f_PlayMovie": {
-      "effect": "登记影片解锁。按选项决定播放，期间暂停活跃音轨，结束时恢复原来正在播放的通道。",
-      "signature": "name, arg1（未传给 ag_movie）"
+      "effect": "用脚本原名登记影片解锁。剧情按特效和影片选项决定播放，鉴赏手动回放可单独进入。播放期间隐藏状态与曲名提示，暂停活跃音轨，结束时只恢复原来正在播放的通道。",
+      "signature": "name, arg1（本作三处均为 2，未传给 ag_movie）",
+      "links": [
+        [
+          "剧情 OP",
+          "AmazingGraceML/game/chapters/ep01_3.rpy#3918"
+        ],
+        [
+          "鉴赏回放",
+          "AmazingGraceML/game/ui/gallery.rpy#88"
+        ],
+        [
+          "保留 amegure_op.mpg 解锁键，两个入口共用中日特效歌词 WebM",
+          "tools/media.py#56"
+        ],
+        [
+          "完整播放与音轨恢复",
+          "tools/gui_feedback.rpy#192"
+        ]
+      ],
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_SetDelayCount": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "设置一次性延迟，后续消费者取走并清零。",
       "signature": "delay_ms"
     },
     "_ClearDelayCount": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "清除一次性延迟。",
       "signature": "()"
     },
     "grp_::f_2dd": {
       "effect": "与 _SetDelayCount 一样写入 ag_delay。",
-      "signature": "delay_ms"
+      "signature": "delay_ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_Font": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "用前两项设置字号和粗体状态，当前分支没有读取第 3 项。",
       "signature": "size, bold, arg2"
     },
     "msg_::f_15d": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "写入本作的消息类型 ag_type。",
       "signature": "message_type"
     },
     "sys_::f_120": {
+      "reviewed": "2026-12-20T20:16+08:00",
       "effect": "同步设置快进和暂停打断开关。关闭时主动停止快进。",
       "signature": "enabled"
     },
     "sys_::f_122": {
-      "effect": "把第 1 项保存在 ag_effects 的同名键下。当前分派只证明状态写入。",
+      "reviewed": "2026-12-20T20:16+08:00",
+      "effect": "将第 1 项写入 ag_effects。ag_file_action 在生成读取与快速读取操作时读取它，零值禁用。现有剧情的 19 次调用均为 1。",
       "signature": "value"
     },
     "sys_::f_123": {
-      "effect": "把第 1 项保存在 ag_effects 的同名键下。后续效果需要继续核对读取方。",
+      "reviewed": "2026-12-20T20:16+08:00",
+      "effect": "将第 1 项写入 ag_effects。ag_file_action 在生成储存与快速储存操作时读取它，零值禁用。现有剧情的 19 次调用均为 1。",
       "signature": "value"
     },
     "_DrawBG": {
       "effect": "替换背景，按第 4、5 项取显示偏移，负值居中。保留角色，提交队列后过渡。",
       "signature": "name, mask, style, x, y, arg5, ms, arg7",
-      "contrast": "本作 8 项。魔卡魅恋的 14 项版本把时长放在第 2 项。"
+      "contrast": "本作 8 项。魔卡魅恋的 14 项版本把时长放在第 2 项。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DrawScene": {
-      "effect": "清理角色、运动、雪和覆盖精灵，保留独立叠色与画面滤镜。第 5、6 项为背景偏移，第 8 项是时长。",
+      "effect": "清理角色、运动、雪和覆盖精灵，保留独立叠色与画面滤镜。第 5、6 项为背景偏移，第 8 项是时长。移植版在可打断时按画面特效设置跳过过渡，仍提交新场景与解锁。",
       "signature": "name, mask, style, mode, x, y, arg6, ms, arg8",
       "contrast": "与魔卡魅恋 7 项版本不同。也不能照搬本作 _DrawBG 的偏移下标。",
       "links": [
         [
           "跨项目复查",
           "reports/runtime_reuse.md#13"
+        ],
+        [
+          "画面开关",
+          "AmazingGraceML/game/runtime/visual.rpy#93"
+        ],
+        [
+          "粒子与场景回归",
+          "tools/settings_live.rpy#297"
         ]
       ],
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-20T20:21+08:00"
     },
     "_FadeBG": {
       "effect": "移除背景并按遮罩、样式和倒数第 2 项时长做过渡，保留普通槽。",
-      "signature": "mask, style, ms, arg3"
+      "signature": "mask, style, ms, arg3",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_FadeScene": {
       "effect": "清理场景内对象和背景，取最后一项作为过渡时长。",
       "signature": "mask, style, ms",
-      "contrast": "魔卡魅恋也有 3 项，但其遮罩在第 2 项。"
+      "contrast": "魔卡魅恋也有 3 项，但其遮罩在第 2 项。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DrawBS": {
-      "effect": "将立绘与一次性延迟一起排队。支持起点、坐标继承、透明度、顺序和换图。第 19 项为假时立即提交并等待。",
+      "effect": "将立绘与一次性延迟一起排队。支持起点、坐标继承、透明度、顺序和换图。第 19 项为假时立即提交并等待。移植适配将可打断的角色局部动画接到小特效，关掉时仍提交最终姿态与解锁。",
       "signature": "slot, image, arg2, arg3, x, y, z, use_start, ix, iy, iz, ax, ay, arg13, arg14, transparency, order, ms, scheduled, arg19",
-      "contrast": "本作 _DrawSPR 是 19 项，转换后会补末项。魔卡魅恋的 _BS 是角色层 18 项接口。"
+      "contrast": "本作 _DrawSPR 是 19 项，转换后会补末项。魔卡魅恋的 _BS 是角色层 18 项接口。",
+      "reviewed": "2026-12-20T20:16+08:00",
+      "links": [
+        [
+          "立绘批处理",
+          "AmazingGraceML/game/runtime/visual.rpy#268"
+        ]
+      ]
     },
     "_MoveBS": {
       "effect": "更新角色目标坐标、弧度和图片，透明度为 -1 时保留旧值。读取第 10 项预约标志。",
-      "signature": "slot, image, x, y, z, bow, arg6, transparency, ms, scheduled, arg10"
+      "signature": "slot, image, x, y, z, bow, arg6, transparency, ms, scheduled, arg10",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_ShiftBS": {
       "effect": "在已有槽上更新坐标、图片与顺序，顺序为 -1 时沿用旧值。",
-      "signature": "slot, image, x, y, z, arg5, order, ms, scheduled"
+      "signature": "slot, image, x, y, z, arg5, order, ms, scheduled",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_FadeBS": {
       "effect": "从已有姿态移动到目标坐标并将透明通道淡至 0。",
-      "signature": "slot, arg1, arg2, x, y, z, arg6, ms, scheduled"
+      "signature": "slot, arg1, arg2, x, y, z, arg6, ms, scheduled",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DrawSPR": {
       "effect": "槽号加 10 后按 _DrawBS 处理，并在末尾补 0，沿用第 19 项预约标志。",
-      "contrast": "入口是 19 项，内部转为 20 项。"
+      "contrast": "入口是 19 项，内部转为 20 项。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_MoveSPR": {
       "effect": "槽号加 10 并在末尾补 0，再复用 _MoveBS 的移动路径。",
-      "contrast": "入口是 10 项，内部转为 11 项。"
+      "contrast": "入口是 10 项，内部转为 11 项。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_FadeSPR": {
-      "effect": "槽号加 10，沿用 _FadeBS 的淡出与预约语义。"
+      "effect": "槽号加 10，沿用 _FadeBS 的淡出与预约语义。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_ExecuteScheduledControl": {
       "effect": "提交已排队的图像控制。第 1 项转为布尔值，决定是否阻塞等待。",
-      "signature": "wait"
+      "signature": "wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_WaitToFinishBGControlling": {
       "effect": "等背景控制的剩余时间。第 1 项控制能否打断暂停。",
-      "signature": "interruptible"
+      "signature": "interruptible",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_ScrollBG": {
       "effect": "按前两项计算目标偏移并限制在图像边界内，第 5、6 项给出时长与等待标志。",
-      "signature": "x, y, arg2, arg3, ms, wait, arg6"
+      "signature": "x, y, arg2, arg3, ms, wait, arg6",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_EnlargeBG": {
       "effect": "以第 1、2 项为中心，按第 3 项的 256 基准缩放视区。时长和等待取第 8、9 项。",
-      "signature": "cx, cy, scale256, arg3, arg4, arg5, arg6, ms, wait, arg9"
+      "signature": "cx, cy, scale256, arg3, arg4, arg5, arg6, ms, wait, arg9",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_260": {
       "effect": "设置背景原点。第 1 项为假时恢复居中哨兵。",
-      "signature": "enabled, x, y"
+      "signature": "enabled, x, y",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_240": {
       "effect": "读取已保存的背景原点，补入固定遮罩与样式后转给 8 项 _DrawBG。",
       "signature": "name, ms, arg2",
-      "contrast": "同为 3 项，魔卡魅恋走固定背景适配器，不能沿用本作的 ag_effects 原点状态。"
+      "contrast": "同为 3 项，魔卡魅恋走固定背景适配器，不能沿用本作的 ag_effects 原点状态。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_24c": {
       "effect": "前四项直接作为目标视区，最后两项为时长与等待标志。",
-      "signature": "x, y, width, height, arg4, arg5, arg6, arg7, ms, wait"
+      "signature": "x, y, width, height, arg4, arg5, arg6, arg7, ms, wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_Flash": {
       "effect": "由强度、次数和时长构造闪屏变化。快进或关闭场景特效时跳过。",
-      "signature": "kind, color, strength, count, ms"
+      "signature": "kind, color, strength, count, ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DrawFilm": {
       "effect": "绘制叠色层。类型 2 且颜色非零时取 RGB 通道做染色，其他分支按 256 基准取透明度。",
-      "signature": "kind, color, strength, count, ms, arg5"
+      "signature": "kind, color, strength, count, ms, arg5",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DrawFilmSx": {
       "effect": "补入固定前四项，转入普通叠色层逻辑，时长取原第 2 项。",
-      "signature": "arg0, ms, arg2"
+      "signature": "arg0, ms, arg2",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_FadeFilm": {
       "effect": "清理染色和 film 显示层，执行指定时长的过渡。",
-      "signature": "ms"
+      "signature": "ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_GritScreen": {
       "effect": "用第 1 项更新颗粒滤镜强度，末项控制过渡。",
-      "signature": "grit, arg1, ms"
+      "signature": "grit, arg1, ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DisableEffecer": {
       "effect": "按原拼写识别，移除 grit 颗粒滤镜。",
-      "signature": "ms"
+      "signature": "ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_EnableGradation": {
       "effect": "本作映射为模糊滤镜，第 2 项写入 blur。",
-      "signature": "arg0, blur, ms"
+      "signature": "arg0, blur, ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_DisableGradation": {
       "effect": "移除 blur 模糊滤镜并更新画面。",
-      "signature": "ms"
+      "signature": "ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_Quake": {
       "effect": "从级别、方向和衰减生成全画面震动，不阻塞。",
-      "signature": "level, vector, decay"
+      "signature": "level, vector, decay",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_ShakeBG": {
       "effect": "只震动背景，强度按级别加 1 后乘 2，当前分支读取前三项。",
-      "signature": "level, vector, decay, arg3"
+      "signature": "level, vector, decay, arg3",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_QuakeEx": {
       "effect": "全画面震动。按速度、强度重新计算次数与幅度，末项决定是否等待。",
-      "signature": "speed, strength, attenuation, vector, count, wait"
+      "signature": "speed, strength, attenuation, vector, count, wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "_StopQuakingEx": {
       "effect": "停止全画面震动，按时长渐停并按需等待。",
-      "signature": "ms, wait"
+      "signature": "ms, wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_234": {
       "effect": "在背景层建立震动，不使用 _QuakeEx 的全画面强度和次数换算。",
-      "signature": "speed, strength, attenuation, vector, count, wait"
+      "signature": "speed, strength, attenuation, vector, count, wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_235": {
       "effect": "在背景层渐停或立即取消震动。",
-      "signature": "ms, wait"
+      "signature": "ms, wait",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_301": {
       "effect": "按槽播放覆盖影片。扩展名换为 WebM，按循环、混合、透明度、层级和时长显示。",
-      "contrast": "混合值 0、1、3 分别落到普通、加色和乘色。"
+      "contrast": "混合值 0、1、3 分别落到普通、加色和乘色。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "f_DrawSprite": {
-      "effect": "保存覆盖精灵参数，按画面中心与锚点计算位置，取第 14、15 项作为层级和时长。"
+      "effect": "保存覆盖精灵参数，按画面中心与锚点计算位置，取第 14、15 项作为层级和时长。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "f_FadeSprite": {
       "effect": "移除同槽影片和精灵，清理已保存的覆盖项。",
-      "signature": "slot, ms, arg2"
+      "signature": "slot, ms, arg2",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_23c": {
       "effect": "取回已有精灵，用剩余四项驱动波动着色器。",
-      "signature": "slot, arg1, arg2, arg3, arg4"
+      "signature": "slot, arg1, arg2, arg3, arg4",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c0": {
-      "effect": "启动雪粒子计时，记录预热值并刷新组。",
-      "signature": "warmup, ms"
+      "effect": "启动雪粒子计时，记录预热值并刷新组。移植适配将全屏雪粒子接到大特效，关闭时保留发射器时间轴。原作此处直接查询大特效的证据不足。",
+      "signature": "warmup, ms",
+      "reviewed": "2026-12-20T20:16+08:00",
+      "links": [
+        [
+          "雪粒子绘制",
+          "AmazingGraceML/game/runtime/particles.rpy#70"
+        ]
+      ]
     },
     "grp_::f_3c1": {
       "effect": "清理雪粒子组并隐藏旧显示层，有旧状态时按时长过渡。",
-      "signature": "ms"
+      "signature": "ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c2": {
-      "effect": "清理旧雪层，以 6 项相机参数、空组表和随机种子初始化粒子。"
+      "effect": "清理旧雪层，以 6 项相机参数、空组表和随机种子初始化粒子。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c4": {
       "effect": "更新雪粒子透明度，已启动时按末项过渡。",
-      "signature": "transparency, ms"
+      "signature": "transparency, ms",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c5": {
       "effect": "更新雪粒子绘制顺序。",
-      "signature": "order, arg1"
+      "signature": "order, arg1",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c8": {
       "effect": "按第 1 项组号保存整组 28 项雪粒子参数。",
-      "contrast": "与 30 项的 f_3ca 共用前 28 项。"
+      "contrast": "与 30 项的 f_3ca 共用前 28 项。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3c9": {
       "effect": "按粒子组号登记生成间隔。",
-      "signature": "group, interval"
+      "signature": "group, interval",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "grp_::f_3ca": {
       "effect": "保存前 28 项作为雪粒子组参数，启动后按末项时间过渡。",
-      "contrast": "本作当前分支未读第 29 项，不能按 f_3c8 的 28 项截断调用。"
+      "contrast": "本作当前分支未读第 29 项，不能按 f_3c8 的 28 项截断调用。",
+      "reviewed": "2026-12-20T20:16+08:00"
     },
     "SelectPaintingEx": {
       "effect": "把画作名、译文键和标志组成选项列表，画作名转小写。通过 ag_select 的绘画页返回选择值。",
+      "reviewed": "2026-12-20T20:16+08:00",
       "signature": "count, (painting, text_key, flag) × count",
       "contrast": "4 处事件均为 25 项。这是当前脚本的形状，长度由数量决定。",
       "tags": [
@@ -912,11 +1206,13 @@
     },
     "SelectEx2": {
       "effect": "保留每项标志并替换选项译文，画面返回值写入 ag_choice。",
+      "reviewed": "2026-12-20T20:16+08:00",
       "signature": "arg0, count, (text_key, flag) × count",
       "contrast": "当前有效事件为 18 项，按计数取成对字段。"
     },
     "_SelectEx": {
       "effect": "取末尾选项数组逐项查译文，标志使用 0，不带画作名。",
+      "reviewed": "2026-12-20T20:16+08:00",
       "signature": "arg0, arg1, arg2, text_keys[]",
       "contrast": "与 SelectEx2 的交错字段顺序不同。"
     },
@@ -939,18 +1235,43 @@
       "effect": "本作只接受工作区索引 0，用 ag_choice 存放选择结果。",
       "signature": "index（固定为 0）",
       "contrast": "魔卡魅恋使用本地工作区索引读取，不能假定总是选择结果。"
+    },
+    "f_SetGlobalFlag": {
+      "reviewed": "2026-12-20T20:21+08:00",
+      "signature": "index, value",
+      "effect": "编译为 persistent.progress 的持久写入。角色个别设置依次读取 201 至 209、211、212，跳过 210。序章首次发言前已置位 211、212、205，按标记开放修女、其他男性及其他女性。",
+      "links": [
+        [
+          "角色开放表",
+          "disassembly/cnfgwnd._bp.txt#4425"
+        ],
+        [
+          "序章进度",
+          "AmazingGraceML/game/chapters/ep01_1.rpy#8"
+        ],
+        [
+          "角色页",
+          "AmazingGraceML/game/ui/settings.rpy#199"
+        ],
+        [
+          "解锁与颜色测试",
+          "tools/settings_live.rpy#68"
+        ]
+      ]
     }
   },
   "moka": {
     "_Wait": {
       "effect": "将单项时长交给可恢复的剧情等待标签。若有时间键等待或场景命令占用，拒绝覆盖。",
       "signature": "milliseconds",
-      "contrast": "奇异恩典保留 2 项，仅将第 1 项传给 ag_wait。要写回结果需查本作 _WaitReturnValued。"
+      "contrast": "奇异恩典保留 2 项，仅将第 1 项传给 ag_wait。要写回结果需查本作 _WaitReturnValued。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_WaitReturnValued": {
       "effect": "等待并按第 2 项索引回写结果。",
       "signature": "milliseconds, index",
-      "contrast": "与 _Wait 的 1 项输入分开，保留写回目标。"
+      "contrast": "与 _Wait 的 1 项输入分开，保留写回目标。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_PlaySE": {
       "effect": "第 5 项限制为 0 到 8。0 和 1 走单条播放，大于 1 时创建同槽队列。首条延迟为 0，后续记录使用第 6 项间隔。",
@@ -961,12 +1282,14 @@
           "次数限制",
           "MagicalCharming/game/python-packages/moka_bgi/core.py#2442"
         ]
-      ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_PlaySE": {
       "effect": "直接按槽、资源、音量和声像播放音效。",
       "signature": "slot, resource, volume, pan",
-      "contrast": "只有 4 项。6 项的 _PlaySE 额外接收次数和间隔。"
+      "contrast": "只有 4 项。6 项的 _PlaySE 额外接收次数和间隔。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "DelayPlaySE": {
       "effect": "将延迟封进单条音效记录，把第 4 项样式传给序列执行器。",
@@ -976,37 +1299,52 @@
     "_PlayBGM": {
       "effect": "第 5 项为 0 时使用单流，给出资源名时分前奏和循环主体两段播放。",
       "signature": "slot, intro, ms, volume, body_or_zero",
-      "contrast": "奇异恩典第 5 项是音量且有第 6 项淡入时间。本作 _PlaySSE 又把第 3、4 项顺序调换。"
+      "contrast": "奇异恩典第 5 项是音量且有第 6 项淡入时间。本作 _PlaySSE 又把第 3、4 项顺序调换。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_PlaySSE": {
       "effect": "按第 5 项选择单流或前奏加主体，处理连续音效。",
       "signature": "slot, intro, volume, ms, body_or_zero",
-      "contrast": "_PlayBGM 和 _PlaySV 把时长放在音量前。"
+      "contrast": "_PlayBGM 和 _PlaySV 把时长放在音量前。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_PlaySV": {
       "effect": "按第 5 项决定单段或双段 SV，转发前整理时长和音量。",
       "signature": "slot, intro, ms, volume, body_or_zero",
-      "contrast": "同作 _PlaySSE 的第 3、4 项顺序相反。"
+      "contrast": "同作 _PlaySSE 的第 3、4 项顺序相反。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_PlayVoice": {
       "effect": "转给 f_PlayVoice，当前语音包装合同只接受 0 号对白槽。",
       "signature": "slot_zero, resource, volume",
-      "contrast": "奇异恩典入口有 4 项，固定使用 agvoice。"
+      "contrast": "奇异恩典入口有 4 项，固定使用 agvoice。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_FadeBGM": {
       "effect": "依据槽号或全槽标志逐个淡出，当前合同的异步标志必须为 0。",
       "signature": "slot_or_all, ms, async_zero",
-      "contrast": "奇异恩典按第 3 项决定是否另等一半淡出时长。"
+      "contrast": "奇异恩典按第 3 项决定是否另等一半淡出时长。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "snd__f_190": {
       "effect": "按槽播放 SSE，资源后依次为音量和毫秒数。",
       "signature": "slot, resource, volume, ms",
-      "contrast": "奇异恩典的 snd_::f_190 固定写入 ambient 通道。"
+      "contrast": "奇异恩典的 snd_::f_190 固定写入 ambient 通道。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_PrintMessage": {
-      "effect": "处理普通对白，校验前三个常量后将姓名和正文交给 moka_say_message。",
+      "effect": "处理普通对白，校验前三个常量后将姓名和正文交给 moka_say_message。本作简体版普通框和横幅框共用文字高度，横线穿过姓名背后。引号内对白续行缩进一字，打字结束后在主窗口偏移 (978,44) 处显示 SGCaret。已读快进在实际对白处判定，语句间的定时刷新不因演出指令缺少已读标记而取消快进。",
       "signature": "1, 1, 0, speaker, text",
-      "contrast": "奇异恩典的运行层语句只有 4 项，将章节和消息号放在姓名与正文前。"
+      "contrast": "奇异恩典的运行层语句只有 4 项，将章节和消息号放在姓名与正文前。",
+      "links": [
+        ["已读与强制快进对照", "docs/CANCEL_SKIPPING.md#3"],
+        ["语句间刷新", "MagicalCharming/game/bgi_runtime.rpy#29"],
+        ["取消快进回归", "tests/test_cancel_skipping.py#67"],
+        ["简体版原作画面对照", "docs/DIALOGUE_GUI.md#3"],
+        ["姓名与正文定位", "MagicalCharming/game/python-packages/moka_gui/story_settings.py#180"],
+        ["句末等待与换框", "MagicalCharming/game/bgi_story_dialogue.rpy#174"]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_DrawScene": {
       "effect": "把场景绘制请求拆成有遮罩和无遮罩两条路径。遮罩非零时要求资源名和 0 至 15 的参数。",
@@ -1019,17 +1357,22 @@
         ],
         [
           "遮罩分流",
-          "MagicalCharming/game/bgi_background_fade.rpy#377"
+          "MagicalCharming/game/bgi_background_fade.rpy#387"
         ],
         [
           "范围校验",
           "MagicalCharming/game/python-packages/moka_bgi/core.py#2577"
+        ],
+        [
+          "全体震动交接",
+          "MagicalCharming/game/bgi_background_fade.rpy#376"
         ]
       ],
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-21T17:07:10",
+      "warning": "orietta105 第 464 行在全体震动尚占用 21 号槽时换场。先等待震动退休，再重新取剧情状态检查前景。"
     },
     "_DrawBG": {
-      "effect": "14 项背景绘制包装。即时固定分支校验默认深度、无遮罩等条件，预约另行暂存。",
+      "effect": "14 项背景绘制包装。即时固定分支检查默认深度、无遮罩和静止起点。预约分支先保留请求，换底图时保留战斗前景。",
       "signature": "name, ms, x, y, z, mask, mode, start_x, start_y, depth_a, depth_b, move, wait, scheduled",
       "contrast": "奇异恩典的 8 项版本将时长放在第 7 项。",
       "links": [
@@ -1042,10 +1385,10 @@
           "MagicalCharming/game/python-packages/moka_bgi/background_draw.py#33"
         ]
       ],
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-21T17:07:10"
     },
     "grp__f_240": {
-      "effect": "传入名称和两个整型值，补齐固定背景的中间默认值。",
+      "effect": "固定背景的三项输入依次为名称、时长和等待标志。展开时在名称后插入三个零，原时长和标志保留在末尾。",
       "contrast": "奇异恩典同编号从已保存原点补坐标，本作走固定背景适配器。",
       "links": [
         [
@@ -1053,39 +1396,73 @@
           "MagicalCharming/game/python-packages/moka_bgi/background_draw.py#33"
         ]
       ],
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "_QVBG": {
+      "signature": "strength, direction, level, background, scheduled",
+      "effect": "逻辑槽为 20 加第 4 项。common101 第 66 行向槽 21 提交有限震动。黑底唯一固定 VBG 以 4 毫秒为一步，113 步后归零。第 79 行提前淡出时保留当时的偏移，再停止本次震动并释放图层。",
+      "warning": "仅验证本作开场单层 VBG。固定 SDK 手机布局验证自然结束、100 毫秒时淡出与保留脚本标识的冷读档，未测 Android 实机。",
+      "links": [
+        ["开场场景交接", "docs/QUAKE_WRAPPERS.md#3"],
+        ["震动画面捕获", "MagicalCharming/game/python-packages/moka_bgi/card_impact.py#415"],
+        ["回归用例", "tests/test_vbg.py#60"]
+      ],
+      "reviewed": "2026-12-21T18:00:29"
     },
     "_FadeScene": {
-      "effect": "淡出场景，清理本地字符串 12，处理普通或遮罩分支并复位相关工作值。",
-      "contrast": "奇异恩典同为 3 项，但本作第 2 项是遮罩。"
+      "effect": "淡出场景，清理本地字符串 12，处理普通或遮罩分支并复位相关工作值。common101 在有限震动期间淡出时用当前偏移捕获黑底单层 VBG，停止所属震动后再清理图像槽 53。",
+      "contrast": "奇异恩典同为 3 项，但本作第 2 项是遮罩。",
+      "warning": "true001 第 135、136 行的 _CLBSP 与整幕淡出均请求 300 毫秒。比较两者经快进策略处理后的有效时长。捕获退出画面后统一退出，只接受同步的静止退场。",
+      "links": [
+        [
+          "整幕淡出",
+          "MagicalCharming/game/python-packages/moka_bgi/background_draw.py#347"
+        ],
+        ["有限震动转场", "MagicalCharming/game/bgi_background_fade.rpy#214"]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_EnlargeBGP": {
       "effect": "重排移动曲线参数后追加预约值 1，转给 _EnlargeBG。",
-      "contrast": "原第 7 项先移至第 5 位，再补预约标志。"
+      "contrast": "原第 7 项先移至第 5 位，再补预约标志。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_BS": {
       "effect": "按角色编号和表情绘制立绘。时长在第 7 项，预约、延迟和放大率在最后三项。",
       "signature": "character, expression, x, y, z, priority, ms, ix, iy, iz, ax, ay, angle, style, level, scheduled, delay, mag",
-      "contrast": "该接口为 18 项。学王为 16 项，命运线上的φ 为 25 项，炼爱秘仪为 28 项。"
+      "contrast": "该接口为 18 项。学王为 16 项，命运线上的φ 为 25 项，炼爱秘仪为 28 项。",
+      "warning": "本作 common101 第 132 行，角色 14 的近景原图为 2048×2048，Z=160，投影距离 640，倍率为 52428/65536。移植版对图像槽 32 至 41 内需要缩放的立绘使用预乘透明度的双线性采样。原尺寸立绘、VBG 和普通精灵不受影响。此优化不代表已确认原版引擎的采样算法。",
+      "links": [
+        ["原作指令投影", "MagicalCharming/game/local_story/common101.rpy#132"],
+        ["角色槽与取样范围", "MagicalCharming/game/python-packages/moka_bgi/bustshot_pose.py#87"],
+        ["移植版双线性采样", "MagicalCharming/game/python-packages/moka_bgi/portrait_scale.py#107"],
+        ["透明边缘回归", "tests/test_portrait_scale.py#24"],
+        ["同帧验证", "docs/BUSTSHOT_POSITION_COMMAND.md#92"]
+      ],
+      "reviewed": "2026-12-21T17:59:20"
     },
     "_BSP": {
       "effect": "在第 16 项位置插入预约值 1，按 _BS 的 18 项格式继续执行。",
       "signature": "character, expression, x, y, z, priority, ms, ix, iy, iz, ax, ay, angle, style, level, delay, mag",
-      "contrast": "入口为 17 项，预约值插在 delay 之前。"
+      "contrast": "入口为 17 项，预约值插在 delay 之前。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_MBS": {
       "effect": "移动角色并按需更新表情、透明度和放大率。",
       "signature": "character, x, ms, y, z, angle, bend, expression, level, scheduled, mag",
-      "contrast": "时长在 X 和 Y 之间。学王为 8 项，命运线上的φ 为 20 项，炼爱秘仪为 22 项。"
+      "contrast": "时长在 X 和 Y 之间。学王为 8 项，命运线上的φ 为 20 项，炼爱秘仪为 22 项。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_CBS": {
       "effect": "按角色切换表情。延迟非负时改走 _LBS 分支。",
-      "signature": "character, expression, ms, scheduled, delay"
+      "signature": "character, expression, ms, scheduled, delay",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_Selection": {
       "effect": "按最多八个选项位、复位标志和工作区索引创建选择请求，处理结果写回。",
       "signature": "choice[0..7], reset, work_index",
-      "contrast": "本作普通选择与 _CardSelect 的任务号分派分开。"
+      "contrast": "本作普通选择与 _CardSelect 的任务号分派分开。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_CardSelect": {
       "effect": "接收 1 个有符号任务号，先准备卡牌面板，再按选中结果分派。正常返回时保留调用方的 _return。",
@@ -1102,7 +1479,8 @@
         "卡牌",
         "任务",
         "GF2"
-      ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_CardSetting": {
       "effect": "按卡号写入两个 256 字节缓冲区，再查询卡牌是否可选。",
@@ -1133,7 +1511,8 @@
       "tags": [
         "卡牌",
         "选卡"
-      ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_GetRandomCard": {
       "effect": "调用 _RandomNumberReturn 取得小于 300 的随机数后加 1，得到 1 至 300 的卡号。",
@@ -1165,22 +1544,26 @@
     "_GetGF2": {
       "effect": "读取当前会话的卡片标志，表达式和语句处理都支持按索引查询。",
       "signature": "gf2_index",
-      "contrast": "与全局剧情标志 _GetGF 分区。"
+      "contrast": "与全局剧情标志 _GetGF 分区。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_SetGF2": {
       "effect": "将指定会话卡片标志位置为已获得。",
       "signature": "gf2_index",
-      "contrast": "这里只接收索引，没有额外的布尔值参数。"
+      "contrast": "这里只接收索引，没有额外的布尔值参数。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_SetAllCards": {
       "effect": "顺序写入本作 GF2 的 1 至 300 号标志。",
       "signature": "()",
-      "contrast": "_SetAllGF2 则遍历 0 至 511。"
+      "contrast": "_SetAllGF2 则遍历 0 至 511。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_0e1": {
       "effect": "根据输入索引读取本地工作区 local_work，兼有语句和表达式入口。",
       "signature": "index",
-      "contrast": "奇异恩典的转换器只接收索引 0，并将其映射到选择结果。"
+      "contrast": "奇异恩典的转换器只接收索引 0，并将其映射到选择结果。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_GetLocalFlag": {
       "effect": "表达式按索引读取 local_flags。",
@@ -1201,17 +1584,20 @@
     "f_0f4": {
       "effect": "分派到剧情结束处理。",
       "signature": "()",
-      "contrast": "奇异恩典同编号生成普通 return。"
+      "contrast": "奇异恩典同编号生成普通 return。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_0f5": {
       "effect": "分派到回想结束处理。",
       "signature": "()",
-      "contrast": "奇异恩典同编号生成普通 return。"
+      "contrast": "奇异恩典同编号生成普通 return。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_0f6": {
       "effect": "记录或清空下一个脚本入口名。另有在 IR 中解析注册目标的路径。",
       "signature": "script_entry_label",
-      "contrast": "本作运行合同为 1 项。奇异恩典的中间事件为章节与符号两项。"
+      "contrast": "本作运行合同为 1 项。奇异恩典的中间事件为章节与符号两项。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "f_0f3": {
       "effect": "将静态、唯一的脚本目标转换为 jump。",
@@ -1231,7 +1617,8 @@
           "范围校验",
           "MagicalCharming/game/python-packages/moka_bgi/core.py#2580"
         ]
-      ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
     },
     "setupforgallery": {
       "effect": "调用图鉴注册执行器，建立图库项目与分类。",
@@ -1243,7 +1630,8 @@
     },
     "setupformusic": {
       "effect": "执行音乐鉴赏初始化。",
-      "signature": "()"
+      "signature": "()",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "setupforreplay": {
       "effect": "执行回想项目初始化。",
@@ -1251,7 +1639,8 @@
     },
     "setupforomake": {
       "effect": "依次调用图库、回想和音乐等鉴赏初始化标签。",
-      "signature": "()"
+      "signature": "()",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_InitializeSettings": {
       "effect": "调用 _Perspective，以 0 和 2147483647 初始化本作投影设置。",
@@ -1259,52 +1648,67 @@
     },
     "CheckAutomode": {
       "effect": "查询 sys__f_12d，将自动播放状态写入指定本地标志。",
-      "signature": "local_flag"
+      "signature": "local_flag",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "CheckSkip": {
       "effect": "查询 sys__f_12c，将快进状态写入指定本地标志。",
-      "signature": "local_flag"
+      "signature": "local_flag",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "CheckEyecatch": {
       "effect": "查询 sys__f_12a，将过场选项状态写入指定本地标志。",
-      "signature": "local_flag"
+      "signature": "local_flag",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMPlay": {
       "effect": "选定 BGM 槽，槽号大于等于 3 时改用 0。播放后把实际槽号写到本地工作区 101。",
-      "contrast": "本作把当前音乐槽存到固定工作区，移植时需核对读取方。"
+      "contrast": "本作把当前音乐槽存到固定工作区，移植时需核对读取方。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMCrossFade": {
-      "effect": "交替播放和淡出音乐并更新本地工作区。"
+      "effect": "交替播放和淡出音乐并更新本地工作区。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMCrossFadeEx": {
-      "effect": "按扩展参数切换音乐并淡出旧通道，更新本地工作区。"
+      "effect": "按扩展参数切换音乐并淡出旧通道，更新本地工作区。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMChangeVolume": {
-      "effect": "通过 f_ChangeVolumeOfBGM 调整背景音乐音量。"
+      "effect": "通过 f_ChangeVolumeOfBGM 调整背景音乐音量。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMFadeOut": {
-      "effect": "调用 f_FadeOutBGM 淡出背景音乐。"
+      "effect": "调用 f_FadeOutBGM 淡出背景音乐。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BGMStop": {
-      "effect": "调用 snd__f_184 停止音乐。"
+      "effect": "调用 snd__f_184 停止音乐。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "GetBMPSize": {
-      "effect": "通过 __getBitmapSize 查询位图尺寸，将结果写入本地工作区。"
+      "effect": "通过 __getBitmapSize 查询位图尺寸，将结果写入本地工作区。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "WaitTimeStart": {
-      "effect": "检查工作区编号并写入当前剧情时钟。"
+      "effect": "检查工作区编号并写入当前剧情时钟。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "WaitTimeCheck": {
-      "effect": "读取剧情时钟和本地工作值，检查等待状态。"
+      "effect": "读取剧情时钟和本地工作值，检查等待状态。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "WaitTimeRemaining": {
-      "effect": "根据剧情时钟和已记录的起点计算剩余等待时间。"
+      "effect": "根据剧情时钟和已记录的起点计算剩余等待时间。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "BankOfSprite": {
-      "effect": "查询精灵位置，再调用 f_ControlMotionOfSprite 调整精灵运动。"
+      "effect": "查询精灵位置，再调用 f_ControlMotionOfSprite 调整精灵运动。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "TerminateBankOfSprite": {
-      "effect": "查询指定精灵的当前位置并结束 BankOfSprite 的运动。"
+      "effect": "查询指定精灵的当前位置并结束 BankOfSprite 的运动。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "GetRegiStrRandom": {
       "effect": "调用随机数与已登记字符串操作，返回所选字符串的输出缓冲。"
@@ -1312,7 +1716,8 @@
     "GetTimeCount": {
       "effect": "检查索引范围，将剧情时钟是否非零写入本地标志。",
       "signature": "flag_index",
-      "contrast": "写入的是布尔结果，不能把它当毫秒数使用。"
+      "contrast": "写入的是布尔结果，不能把它当毫秒数使用。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "Initialization": {
       "effect": "通过 grp__f_2e8 和 grp__f_328 初始化立绘与精灵的取整设置。",
@@ -1330,16 +1735,20 @@
     },
     "YuzBSPosChecker": {
       "effect": "读取本地工作区和立绘位置，调用系统输出与对象查询检查位置。",
-      "signature": "()"
+      "signature": "()",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "YuzFlash": {
-      "effect": "检查两个立绘槽号是否相同，再用立绘和预约控制实现闪屏。"
+      "effect": "检查两个立绘槽号是否相同，再用立绘和预约控制实现闪屏。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "YuzFlashShort": {
-      "effect": "以两个立绘槽和批量控制实现短闪屏。"
+      "effect": "以两个立绘槽和批量控制实现短闪屏。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_GetGDayS": {
-      "effect": "计算日期序号并按第 1 项指定的索引写入本地工作区。"
+      "effect": "计算日期序号并按第 1 项指定的索引写入本地工作区。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "_SetAllGF2": {
       "effect": "循环写入 GF2 的 0 至 511 号标志。",
@@ -1347,7 +1756,18 @@
       "contrast": "_SetAllCards 只处理卡片编号 1 至 300。"
     },
     "__getBitmapSize": {
-      "effect": "查询位图，借助对象查询缓冲存放尺寸数据，并向调用方返回结果。"
+      "effect": "查询位图，借助对象查询缓冲存放尺寸数据，并向调用方返回结果。",
+      "reviewed": "2026-12-21T16:30:50",
+      "links": [
+        [
+          "透明探测与释放",
+          "MagicalCharming/game/local_story/product.rpy#1801"
+        ],
+        [
+          "淡出期间的尺寸探测",
+          "MagicalCharming/game/python-packages/moka_bgi/planned_control.py#295"
+        ]
+      ]
     },
     "__getCharPose": {
       "effect": "从表情字符串解析表情编号，供角色姿态选择。"
@@ -1384,13 +1804,252 @@
       "signature": "()"
     },
     "prCamera": {
-      "effect": "查询演出开关后按条件绘制和淡出精灵，完成相机演出。"
+      "effect": "查询演出开关后按条件绘制和淡出精灵，完成相机演出。",
+      "reviewed": "2026-12-21T17:07:10"
     },
     "prEyecatch_DAY": {
       "effect": "初始化日期过场，设置当日演出使用的字符串并保留调用方返回值。"
     },
     "prSepia": {
-      "effect": "使用 f_DrawSprite 和 f_FadeSprite 控制棕褐色调的覆盖层。"
+      "effect": "使用 f_DrawSprite 和 f_FadeSprite 控制棕褐色调的覆盖层。",
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "_SPR": {
+      "effect": "首次绘制将精灵 0 至 9 映射到立绘逻辑槽 10 至 19。可见图像使用已核实的绘制原点，原始负值仍保留在剧情状态里。",
+      "signature": "sprite, name, x, y, z, priority, ms, ix, iy, iz, ax, ay, angle, style, level, scheduled, delay, mag",
+      "warning": "orietta108 第 96 行的 L_card000 是 24 位 CBG v1。两个补丁图头均无原点标记，使用宽的一半和高的四分之一。导出偏移 (0,0) 与绘制原点 (138,96) 要分开处理。",
+      "links": [
+        [
+          "精灵参数",
+          "MagicalCharming/game/python-packages/moka_bgi/bustshot_draw.py#81"
+        ],
+        [
+          "图头校验",
+          "tools/image_assets.py#53"
+        ],
+        [
+          "临时尺寸查询",
+          "MagicalCharming/game/bgi_planned_control.rpy#194"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "f_TerminateShakingOfAllObjects": {
+      "signature": "wait, duration",
+      "effect": "对 0 至 64 号槽发布停止请求，先让出一帧。等待标志非零时逐槽登记并撤销输入组 720，活动槽交还时钟调度器。",
+      "warning": "fuka107 入口由 _InitializeSceneAndALL 调用 (1,0)。首次让出后 SDK 重置计时。无活动震动时仍需保留 65 次登记和 130 次读入。",
+      "links": [
+        [
+          "停止请求",
+          "MagicalCharming/game/python-packages/moka_bgi/sprite_shake.py#89"
+        ],
+        [
+          "等待与批处理",
+          "MagicalCharming/game/bgi_background_control.rpy#96"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "_SPRP": {
+      "effect": "在 _SPR 的延迟参数前插入预约标志 1。已有图层可产生同位置位图替换。",
+      "signature": "sprite, name, x, y, z, priority, ms, ix, iy, iz, ax, ay, angle, style, level, delay, mag",
+      "warning": "orietta108 第 641 行再次预约同一张 ef_soft。整幕切换捕获完成后，按原位置和优先级将静止替换转成新绘制。取消时仍需还原原始替换预约。",
+      "links": [
+        [
+          "捕获前验证",
+          "MagicalCharming/game/python-packages/moka_bgi/background_draw.py#114"
+        ],
+        [
+          "成功后恢复",
+          "MagicalCharming/game/python-packages/moka_bgi/background_draw.py#158"
+        ],
+        [
+          "预约分派",
+          "MagicalCharming/game/bgi_planned_control.rpy#185"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "grp__f_28a": {
+      "signature": "mode, milliseconds",
+      "effect": "true001 的五次关屏均为 (1,100)。在深度 0x470 捕获退出画面，保存源帧，逐次显示 14 帧并用曲线 3 做 900 毫秒淡出。持续的 Film 层由后续 f_FadeFilm 负责。",
+      "warning": "正式剧情使用已拥有的场景图和原生换场时钟，不依赖测试专用临时位图分配器。未核对其他参数或原机逐像素表现。",
+      "links": [
+        [
+          "场景捕获",
+          "MagicalCharming/game/python-packages/moka_bgi/scene_monitor.py#154"
+        ],
+        [
+          "关屏时钟",
+          "MagicalCharming/game/python-packages/moka_bgi/scene_monitor.py#169"
+        ],
+        [
+          "正式剧情",
+          "MagicalCharming/game/bgi_scene_commands.rpy#1136"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "f_FadeBustshot": {
+      "effect": "清除立绘槽和对应图像。_CardGet 在测量卡图后传入 [1,0,0,0,0,0,0,29]，即刻清除临时立绘，普通精灵的淡出不受影响。",
+      "warning": "tokine106 第 281 行领卡 139。cardselect 第 87 至 89 行依次调用 grp__f_2c1、grp__f_2e4 和 f_FadeBustshot。立绘槽 29 对应图像槽 61。普通精灵淡出期间须使用两边一致的临时图像句柄。",
+      "links": [
+        [
+          "逻辑与显示提交",
+          "MagicalCharming/game/python-packages/moka_bgi/planned_control.py#295"
+        ],
+        [
+          "领卡尺寸与清理回归",
+          "tests/test_sprite_move.py#82"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "_ExecP": {
+      "effect": "无参数，调用 _ExecuteScheduledControl(0)。新批次到达时通知上批收尾，固定立绘交接不另增输入等待。",
+      "warning": "common101 第 651、671、830 行的同槽和跨槽衔接已用固定 SDK 手机布局冷读复验。未验 Android 实机。",
+      "links": [
+        [
+          "本作三处交接",
+          "docs/PLANNED_CONTROL.md#3"
+        ],
+        [
+          "跨槽回归",
+          "tests/test_bustshot_delay.py#63"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "_LBSP": {
+      "signature": "character, expression, duration_ms, delay_ms",
+      "effect": "将一组立绘表情切换预约为类型 5，原始顺序是角色、差分、渐变时长、延迟。原生行按延迟、图名、渐变时长提交。零延迟仍保留正数渐变。",
+      "links": [
+        [
+          "预约翻译",
+          "MagicalCharming/game/python-packages/moka_bgi/bustshot_delay.py#121"
+        ],
+        [
+          "同一角色再次预约",
+          "tests/test_bustshot_delay.py#74"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "f_ExecutePlannedControl": {
+      "effect": "提交立绘预约。普通精灵仍在淡出时，在保留其显示副本的场景上申请一次立绘句柄。逻辑场景仅保留仍在使用的槽，渲染场景按原时钟继续淡出。下一批提交前请求前批收尾，类型 5 以最终图名结束。固定立绘的跨槽换图及连续单行预约可复用已安装的图像终点。",
+      "links": [
+        [
+          "运行层提交",
+          "MagicalCharming/game/bgi_planned_control.rpy#271"
+        ],
+        [
+          "淡出期间申请",
+          "MagicalCharming/game/python-packages/moka_bgi/planned_control.py#295"
+        ],
+        [
+          "立绘换图交接",
+          "MagicalCharming/game/python-packages/moka_bgi/planned_control.py#37"
+        ],
+        [
+          "本作原始提交路径",
+          "work/decompile/sysprg-c/c/scrgrp5._bp.c#294"
+        ],
+        [
+          "类型 5 最终图",
+          "work/decompile/sysprg-c/c/bsctrl._bp.c#873"
+        ],
+        [
+          "多槽回归",
+          "tests/test_bitmap_layers.py#69"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "f_FadeSprite": {
+      "effect": "淡出精灵。战斗任务 735 在槽 1 释放影片记录后，保留显示副本至 300 毫秒淡出完成。等待跟随显示副本。",
+      "signature": "等待标志, 时长毫秒, 精灵槽",
+      "warning": "cardselect 第 8275、8377、8514 行传入 [1,300,1]。0x274 启用时长策略，输入查询后可以保留 300 或归零。使用一次查询后的有效时长，零时不等待。true002 的 [0,500,1] 另走非阻塞淡出。",
+      "links": [
+        [
+          "时长和等待",
+          "MagicalCharming/game/bgi_sprite_draw.rpy#372"
+        ],
+        [
+          "影片退场",
+          "MagicalCharming/game/python-packages/moka_bgi/sprite_movie.py#119"
+        ],
+        [
+          "时长回归",
+          "tests/test_sprite_movie.py#50"
+        ],
+        [
+          "关联遮罩退出",
+          "MagicalCharming/game/python-packages/moka_bgi/sprite_mask.py#59"
+        ],
+        [
+          "指令间刷新",
+          "MagicalCharming/game/bgi_runtime.rpy#49"
+        ],
+        [
+          "窗口消息测试",
+          "tests/test_cancel_skipping.py#45"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "grp__f_301": {
+      "effect": "在普通精灵槽 1 上播放格式 4 的战斗影片。原始 MPEG 画面以每秒 30 帧封入 MKV，附静音轨。",
+      "warning": "true002 第 548 行和选卡战斗需要四段 cutin、三段 magic 以及 sprite-movie-index.json。逐帧核对共 714 帧后，运行时仍校验原片摘要、文件名和容器摘要。",
+      "links": [
+        [
+          "播放入口",
+          "MagicalCharming/game/bgi_sprite_draw.rpy#201"
+        ],
+        [
+          "安装前检查",
+          "tools/prepare_sprite_movies.py#75"
+        ]
+      ],
+      "reviewed": "2026-12-21T17:07:10"
+    },
+    "f_DrawSprite": {
+      "effect": "绘制精灵。战斗演出中，掩码参数可用 .3 至 .8 关联另一普通槽的 mask_B2L 或 mask_B2R，按两层当前屏幕位置取交集。遮罩本身不单独着色。",
+      "warning": "本作 _gm 中关联的遮罩槽只能有一个消费者。先检查图像及遮罩代次，遮罩先退场或槽已复用时不绘制旧关联。立绘以原图和遮罩的透明度乘积右移八位，255 乘 255 得 254。普通合成仍使用移植层的 255 分母。未推广至其他遮罩或跨作替代。　移植层在非快进的关联遮罩指令之间调用 SDL 处理窗口消息，不另开 Ren’Py 交互。",
+      "links": [
+        [
+          "战斗脚本",
+          "MagicalCharming/game/local_story/_gm.rpy#39"
+        ],
+        [
+          "关联条件",
+          "MagicalCharming/game/python-packages/moka_bgi/sprite_mask.py#18"
+        ],
+        [
+          "代次和位置",
+          "MagicalCharming/game/python-packages/moka_bgi/sprite_mask.py#59"
+        ],
+        [
+          "投影和缓存",
+          "MagicalCharming/game/python-packages/moka_bgi/scene_object_draw.py#31"
+        ],
+        [
+          "移动与槽复用",
+          "tests/test_sprite_mask.py#36"
+        ],
+        [
+          "更换底图",
+          "tests/test_sprite_mask.py#66"
+        ],
+        [
+          "指令间处理窗口消息",
+          "MagicalCharming/game/bgi_runtime.rpy#49"
+        ],
+        [
+          "大图核验回归",
+          "tests/test_resident_pixels.py#12"
+        ]
+      ],
+      "reviewed": "2026-12-21T18:00:29"
     }
   }
 }

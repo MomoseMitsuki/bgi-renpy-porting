@@ -2,9 +2,9 @@
 
 面向 Codex 的 BGI / Buriko / Ethornell 游戏移植技能。目标平台是 Ren'Py 桌面端和离线 Android APK。它把剧情转换、命令取证、原版界面还原、存读档回归和打包验证串成一套工作流程。
 
-仓库附带 **7 个移植工程、2,008 条默认可检索记录** 的离线知识库。遇到同名命令时，可以同时查看各作的参数、效果、实现位置和已知限制。
+随仓库提供的[离线知识库](assets/bgi-kb/index.html)覆盖 **10 个移植工程、2,756 条默认可检索记录**。可以按名称、别名或指令编号对比各作的参数、效果、源码位置和已知限制。
 
-[技能入口](SKILL.md) · [知识库维护](references/knowledge-base.md) · [工程索引](references/projects.md) · [项目检查表](assets/project-checklist.md)
+[技能入口](SKILL.md) · [知识库覆盖](#知识库覆盖) · [UI 取证](#从逆向脚本还原-ui) · [知识库维护](references/knowledge-base.md) · [工程索引](references/projects.md) · [项目检查表](assets/project-checklist.md)
 
 ## 快速开始
 
@@ -14,7 +14,13 @@
 
 下载或克隆仓库后，在本机用浏览器打开 [assets/bgi-kb/index.html](assets/bgi-kb/index.html)。页面自带索引，无需启动服务或安装 Ren'Py。GitHub 文件页用于查看源码，交互检索请在下载后使用。
 
-试着搜索 `_PlaySE`，再按工程筛选《奇异恩典》和《魔卡魅恋》。两作都收 6 个参数，但前者在重复次数为 0 时会消费一次性延迟，后者在次数大于 1 时才构造重复队列。再查 `_DrawScene`，两作分别接收 9 项和 7 项，时长的位置也不同。
+试着搜索 `_StopSE`。下面两作都只接收一个参数，停止方式却不同。再查 `_PlaySE` 和 `_DrawScene`，可以看到参数个数和顺序也会变化。
+
+| 命令 | Animal☆Panic | 雪境迷途遇仙踪 |
+|---|---|---|
+| `_StopSE` | 槽号 0 至 7，指定通道淡出 300 毫秒 | 立即停止，负槽号停止全部八路音效 |
+| `_PlaySE` | 6 项，第 5 项为 0 时取出并清除一次性延迟 | 7 项，重复 1 至 8 次，第 7 项指定首次延迟 |
+| `_DrawScene` | 9 项，时长在第 8 项 | 7 项，时长在第 2 项 |
 
 ### 在 Codex 中使用
 
@@ -46,13 +52,15 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 两项均确认后，必须调用 $bgi-renpy-porting 并阅读其 SKILL.md。
 按技能先查 BGI 知识库，再按本作调用点和最终消费者核实。将新命令、函数和已证实的
 参数或效果差异按作品版本补录，交接前完成增量重建、来源校验和跨版本回查。
+所有 UI 数据必须逐项取自本作当前版本生效的各个逆向脚本。记录调用点、取值依据和
+最终使用位置。缺少脚本依据时标明未验证，禁止凭截图、框架默认值或其他作品猜填。
 ```
 
 如果工程限制全局技能写入，可单独放行 `bgi-renpy-porting/assets/bgi-kb/` 内的知识库数据、快照及检索页。全局目录只读时，按[待合并流程](references/knowledge-base.md)保存证据。技能在移植会话中维护本地知识库，向 GitHub 同步仍需单独提交和推送。
 
 ## 知识库覆盖
 
-| 工程 | 检索 ID | 本机 BGI 版本 | 默认记录 |
+| 工程 | 检索 ID | BGI 引擎版本 | 默认记录 |
 |---|---|---|---:|
 | 学王 | `gakuou` | 1.535.1 | 333 |
 | 命运线上的φ | `phi` | 1.599 | 702 |
@@ -61,8 +69,13 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 | 宝石心学院二代 | `jha2` | 未确认 | 119 |
 | 奇异恩典 | `grace` | 1.672.1 | 101 |
 | 魔卡魅恋 | `moka` | 1.656.3 | 570 |
+| 恋想关系（PC 汉化版） | `rensou_16101_cn` | 1.610.1 | 417 |
+| Animal☆Panic | `animalpanic` | 未确认 | 218 |
+| 雪境迷途遇仙踪 | `snow` | 未确认 | 113 |
 
-上表为首次上传时的快照。当前计数以 `stats` 为准，默认隐藏原导出、分隔项和空入口。记录包含静态实现、调用样本和转换规则，运行验证范围请查看各条证据。
+以上为 2026-12-21 的快照。`stats` 显示本地最新计数。默认检索隐藏原导出、分隔项和空入口，运行验证范围以每条记录的证据为准。
+
+《恋想关系》、Animal☆Panic 和《雪境迷途遇仙踪》采用[手工录入](assets/bgi-kb/manual/)。查看调用次数时请读条目正文和证据，自动计数栏为 0 也可能已有静态调用样本。后两作依据移植源码静态核对，未实跑，移植版号不能用作原版 BGI 版本。
 
 **区分 EXE 版本和 BP 解析配置。** 奇异恩典的 BP 解析配置为 `1.687`，魔卡魅恋为 `1.573`。`--version` 按确认的引擎版本筛选。遇到差异时，先核实本作的参数顺序、单位、默认值、返回值、写回目标和等待行为。
 
@@ -78,13 +91,27 @@ python -B -X utf8 scripts/bgi_kb.py stats
 python -B -X utf8 scripts/bgi_kb.py search 0x240 --exact
 python -B -X utf8 scripts/bgi_kb.py search _Wait --exact --detail
 python -B -X utf8 scripts/bgi_kb.py search _PlaySE --exact --arity 6 --diff
+python -B -X utf8 scripts/bgi_kb.py search _StopSE --exact --diff
+
+# 分别查看立绘参数、延迟音效和选项写回
+python -B -X utf8 scripts/bgi_kb.py search _BS --project rensou_16101_cn --exact --detail
+python -B -X utf8 scripts/bgi_kb.py search 0x18e --project animalpanic --exact --detail
+python -B -X utf8 scripts/bgi_kb.py search _Selection --project snow --exact --detail
 
 # 查特定工程，或将检索结果交给其他脚本
 python -B -X utf8 scripts/bgi_kb.py search SelectPaintingEx --project grace --exact
 python -B -X utf8 scripts/bgi_kb.py search _CardSelect --project moka --exact --json
 ```
 
-初次排查先跨作品查完整名称、编号和别名，再按版本、参数个数或差异标记缩小范围。`--diff` 只显示已标记的差异，`--include-declarations` 可同时查询尚无实现的导出条目。
+初次排查先跨作品查完整名称、编号和别名，再按版本、参数个数或差异标记缩小范围。`--diff` 只显示已标记的差异，`--include-declarations` 会同时检索默认隐藏的条目。遇到 `f_IsVoicePlaying` 这样的名称要追到实际调用点，Animal☆Panic 的 `0x18e` 接收 6 项参数，用来预约延迟音效。
+
+## 从逆向脚本还原 UI
+
+**所有 UI 数据都要从当前作品、当前版本实际加载的逆向脚本中取得。** 新做页面和修复旧页面都按[逐字段取证流程](references/ui-geometry.md#从各个逆向脚本还原一页界面)执行。
+
+1. **先清点原作界面。** 核实补丁和语言覆盖顺序。从页面入口追到公共控件、素材注册、绘制、输入和返回分支，列全隐藏项、状态和触发条件。
+2. **按字段记录依据。** 在[项目检查表](assets/project-checklist.md#每个界面与输入系统)中关联脚本文件、函数、行号或指令偏移、原值与单位、Ren'Py 落点和测试点。动态值保留公式、输入及边界。图集裁切、屏幕绘制位置与点击热区分别核对。
+3. **分别验收显示和操作。** [历史记录与字体选择](references/interaction.md#历史记录与字体选择的滚动步长)各自核实行距、`step`、按钮与滚轮每次移动量、拖动吸附时机和首尾边界。截图与实机操作用于复核。缺少脚本依据的字段保持未验证，不能凭目测或套用旧工程数值补齐。
 
 ## 移植时查哪一份资料
 
@@ -106,7 +133,7 @@ python -B -X utf8 scripts/scan_geometry.py --bpd-dir assets/selftest --census --
 ## 增补新作和验证
 
 1. 在 [profiles.json](assets/bgi-kb/profiles.json) 核对工程 ID、版本和源文件位置。发行版改变命令语义时使用独立 ID，保留旧版本记录。
-2. 按[维护说明](references/knowledge-base.md)选择提取方式。将实现、参数、差异和证据写入相应配置或[标注文件](assets/bgi-kb/annotations.json)。已有快照和 HTML 由提取器生成。
+2. 按[维护说明](references/knowledge-base.md)选择提取方式。自动提取的工程在[标注文件](assets/bgi-kb/annotations.json)中补充差异和证据。手工录入的工程使用 `assets/bgi-kb/manual/<工程 ID>.json`。快照和 HTML 由提取器生成。
 3. 只重建本次更新的工程，再核对源码位置和跨作品检索结果。下面以 `grace` 为例，需要本机能读取该工程的源文件。
 
 ```powershell

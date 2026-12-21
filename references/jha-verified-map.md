@@ -29,7 +29,9 @@ After porting, **every bytecode-derivable hotspot and `Crop` reconciles at
 The last four are formula-derived; their ported tables carry a citation comment
 naming the helper call or bytecode formula.
 
-## Already exact — do not touch
+## Historical numerical matches
+
+Recheck these against the current build's disassembly before using them.
 
 `navigation` ×6 `(152+160k, 661, 154, 25)`; `page_rects` `(333+51k, 52, 47, 38)`;
 save/load/copy/delete `(928/1004/1080/1156, 48, 70, 40)`;
@@ -39,7 +41,10 @@ history thumb `Crop((1174,511,28,28))`;
 `episode` back/quit `(866,675,154,25) (1026,675,154,25)`;
 `gallery` page tabs `(241+152i, 52, 136, 38)`; `gallery` sidebar `(1066, 74*(i+1), 173, 64)`.
 
-## ⚠️ Unsourced — keep hand values
+## Historical values without script evidence
+
+The following values document gaps in an older port. They are unverified.
+Trace the relevant scripts before using any of them for implementation or testing.
 
 | Element | Rect | Why |
 |---|---|---|

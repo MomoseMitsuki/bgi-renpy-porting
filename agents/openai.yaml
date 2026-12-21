@@ -1,4 +1,4 @@
 interface:
   display_name: "BGI 移植与原版界面还原"
   short_description: "仅用于已确认的 BGI 到 Ren'Py 移植，查库并补录命令差异"
-  default_prompt: "请先只读核实当前原作使用 BGI 且移植目标是 Ren'Py，确认两项后再用 $bgi-renpy-porting 查库、核对本作源码、完成当前移植任务并补录命令差异。任一不符或未确认时停用此技能。"
+  default_prompt: "请先只读核实原作使用 BGI 且移植目标是 Ren'Py，任一不符或未确认时停用此技能。两项确认后再用 $bgi-renpy-porting 查库、核对本作源码并补录命令差异。涉及 UI 时，从本作各个逆向脚本逐项取证后再实现，缺少依据的字段不得猜填或验收。"

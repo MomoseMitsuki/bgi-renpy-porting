@@ -1,12 +1,14 @@
 # UI 数值复核与失败案例
 
-命令与参数见[坐标分册](ui-geometry.md)。
+先按[脚本取证流程](ui-geometry.md#从各个逆向脚本还原一页界面)取得本作所有 UI 数据。**预期值必须独立来自逆向脚本。** 禁止把当前 `.rpy`、旧测试快照或截图量出的值写入预期表再验证自身。
 
-1. 按页面清点有效、锁定、隐藏、条件和动态控件。标明来源、状态、绘制目标、命中消费者和实际动作。把图集坐标、逻辑画布、物理屏幕分别记录。
+1. 从逆向脚本逐项对照移植，查漏掉的控件、状态、提示音、回调和条件分支。再从移植反查脚本，核对常量、公式、文字样式、默认行为和返回值。把图集坐标、逻辑画布、物理屏幕分别记录。
 2. 统一坐标系再比较。scan_geometry 的 d 是与最近字面量窗口的四分量最大绝对差。d=0 仍可能匹配到别的对象或源裁切。非零可能来自取整、公式、间接构造、私有画布或选错对象。对同控件同空间的精确值要求逐项一致。为公式、动态值和未找到来源的控件另列依据。
-3. 验表时明确行列、起点、步长、数量和不应相交的单元尺寸。verify_tables 无 spec 只做发现。省略 count 无法检查缺尾行。动态表达式、非矩形命中或原作有意重叠时，改验对应算法和输入优先级。
+3. 从本作脚本的建表和访问循环独立取得行列、起点、步长、数量和单元尺寸，写入 `verify_tables.py --spec` 对应的规格。无规格只能发现表，省略 `count` 无法检查缺尾行。动态表达式、非矩形命中或原作有意重叠时，改验对应算法和输入优先级。
 4. 选中心、四边内外、透明点、遮挡、禁用、滚动上下界、按住拖出和释放，比较可见状态、接收者与动作。数值与输入结果都记录。
-5. 本次运行没找到的元素保留原值与证据缺口。历史数字不能直接算作本轮结果。
+5. 每页列出已核实项、遗漏项、未找到来源项和冲突项。缺项时回查本作相关脚本中的调用和覆盖关系。只要验收范围内还有 UI 数据未能追溯或复算，就不能判定该范围通过。脚本核对与实际交互测试分别记录。
+
+例如，样例 [minimal.bpd](../assets/selftest/minimal.bpd) 第 6 至 9 行把 `SGTest010000` 注册到 `0x100`，第 15 至 16 行从该表面按 `(100, 200, 30, 40)` 裁切到 `0x200`。这些行能说明源矩形。要填目标位置和点击区，还得找到后续绘制与输入分支。即使移植中的 `hotspot` 恰好也是这四个数，仍不能据此通过验收。
 
 ## Failure catalogue (all observed)
 
@@ -33,8 +35,8 @@ With only the "first four of a run" candidate set, JHA's main-menu rects matched
 **5. Back-filling from pixels.**
 A hitbox is normally a few px larger than the visible glyph or frame. Deriving
 rects from image differencing yields the *visible* box and silently shrinks the
-click target. Fix: pixels are for **locating** a widget, never for its final
-number; if bytecode has nothing, keep the existing value.
+click target. Use pixels to locate the widget. Trace its input test in the
+disassembly and leave the hitbox unresolved until the script evidence is complete.
 
 **6. Editing a table without re-running the overlap check.**
 Changing a step from 67 to 68 while leaving the cell height at 55 turned
@@ -50,12 +52,10 @@ candidate, not a verified coordinate.
 
 ## When nothing can be sourced
 
-Legitimate outcomes — report them, do not paper over them:
-
-- Elements laid out by the porting project itself (CG grids, artist credits).
-- Constant-position decorations (mode indicators placed at a fixed offset).
-- Widgets whose geometry is computed at runtime from data the static scan cannot
-  follow.
+Record the missing field and the next script or consumer to inspect. For grids,
+follow the creation loop. For decorations, trace the parent origin and offset.
+For dynamic widgets, recover the formula and input sources. Keep earlier port
+values only as comparison evidence. An unsourced field remains unverified.
 
 The JHA pass ended with **3 such items** out of 53 hotspots
 (the three settings tabs — no literal coordinates exist anywhere in the bytecode

@@ -137,5 +137,33 @@
     "calls": [
       "local_story/*.rpy"
     ]
+  },
+  {
+    "id": "rensou_16101_cn",
+    "title": "恋想关系（PC 汉化版）",
+    "engine": "1.610.1",
+    "version_source": "reports/runtime/semantics.md#3",
+    "version_note": "rensou_gemini.exe 1.610.1，gemini-4-neon。静态调用数见各条目说明。",
+    "root": "E:/移植项目/恋想关系/Rensou_Renpy",
+    "game": "game",
+    "adapter": "manual"
+  },
+  {
+    "id": "animalpanic",
+    "title": "Animal☆Panic",
+    "engine": null,
+    "version_note": "未附原版 EXE，BGI 版本未确认。Ren'Py 移植版 1.0.1。参数、调用点及效果均来自该版源码静态核对，未实跑。",
+    "root": "D:/BaiduNetdiskDownload/新建文件夹/AnimalPanic renpy源码",
+    "game": "game",
+    "adapter": "manual"
+  },
+  {
+    "id": "snow",
+    "title": "雪境迷途遇仙踪",
+    "engine": null,
+    "version_note": "未附原版 EXE，BGI 版本未确认。Ren'Py 移植版 1.0.0。参数、调用点及效果均来自该版源码静态核对，未实跑。",
+    "root": "D:/BaiduNetdiskDownload/新建文件夹/雪境迷途遇仙踪 renpy源码",
+    "game": "game",
+    "adapter": "manual"
   }
 ]

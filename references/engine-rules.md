@@ -108,7 +108,7 @@ clipping and the input path independently of texture size.
 
 ## Coverage caveat
 
-Some elements have **no geometry in bytecode at all** because they are laid out by
-the porting project or by the engine's own defaults (e.g. indicator sprites placed
-at a constant). Absence is a legitimate finding: report it, keep the existing
-value, and do not derive it from pixels.
+If there is no literal coordinate, trace the page and its shared script helpers,
+including table construction, inherited origins and implicit arguments. Show how
+the current title invokes any engine default. Without script evidence, record an
+unresolved field and withhold acceptance. See the [UI evidence procedure](ui-geometry.md).
