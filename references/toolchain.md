@@ -52,7 +52,8 @@ $cli = Join-Path $kit 'BGI_Toolkit_cli.exe'
 - `._bp → .bpd` 用于系统与指令取证。剧情与库以内容和入口识别，`._bs` 等转 `.bsd`。必要时检查 `inspect`、`disasm --help`、`decompile --help` 的 `--ir`、`--format c` 和适用的 BSD `--format rpy`。检查未知节点、导入、分支、符号与调用数，现成输出仅在满足项目的语义和恢复要求后使用。中文混合区按[运行层分册](runtime.md)分字段处理。
 - `archive unpack --images` 可同时导出图片及头信息。单独查看 `image export`、`bm info/export`、`audio info/export`、`db`、`sdc`、`dsc` 子命令，分别核实参数和保存元数据。区分原文件、去封装数据和转码产物。原动画定义、GDB 和 DB 表各自有用途，不能把原 PC 存档自动当作移植端存档。
 - **图片与声音。** 图像记录宽高、基点、透明、差分关系和颜色用途。若格式有基点有效标志，分别测试未指定和显式 `(0, 0)`，前者的默认原点由绘制入口决定。BW 核实循环区间、采样率与声道，勿把采样点直接当毫秒。若将参数写入成品图片或音频，用运行层的读取函数回读，检查转码或优化后是否丢失。
-- **BM 动画。** 核对帧顺序、时长、循环、基点、合成与结束行为。若脚本控制单帧，保留逐帧控制能力。只需连续播放且能还原透明度时，可将每帧左半幅设为彩色画面、右半幅设为同步灰度遮罩，转码后用 Ren'Py 的 `Movie(play=path, side_mask=True)` 播放。按文件内容确认编码，在目标平台的明暗背景上检查半透明边缘、循环接缝和结束帧。由颜色推算的透明度须注明近似并对照原版。
+- **BM 动画。** 核对帧顺序、时长、循环、基点、合成与结束行为。若脚本控制单帧，保留逐帧控制能力。只需连续播放且能还原透明度时，可将每帧左半幅设为彩色画面、右半幅设为同步灰度遮罩，转码后用 Ren'Py 的 `Movie` 启用 `side_mask=True` 播放。按文件内容确认编码，在目标平台的明暗背景上检查半透明边缘、循环接缝和结束帧。由颜色推算的透明度须注明近似并对照原版。
+- **BM 循环与结束。** 按原作脚本和动画定义确定播放次数及结束画面。[Ren'Py 的 `Movie`](https://www.renpy.org/doc/html/movie.html#Movie) 默认 `loop=True`。一次性动画显式设置 `loop=False`。例如，并排遮罩动画播完后需停在末帧时，用 `Movie(play=path, side_mask=True, loop=False, keep_last_frame=True)`。若播完应消失，保持 `keep_last_frame=False`，并检查 `image` 或 `group` 是否让画面残留。验收时观察播放结束后的画面，确认没有意外重播、消失或残留。
 - 封包以魔数识别。`PackFile    ` 每条 32 字节、名称区 16 字节，`BURIKO ARC20` 每条 128 字节、名称区 96 字节。两者头均 16 字节，偏移相对索引末尾，名字按第一个 NUL 截止。依据 `archive_tool.py::read_archive` 和 OpenBGI `src/core/arcread.c`。同一作品可以混用。例如 φ 的 `sysprg.arc` 为 PackFile，`sysgrp.arc` 为 ARC20。禁止按 16 字符前缀合并资源，连续性只辅助检查。技能内 [unpack_bgi_arc.py](../scripts/unpack_bgi_arc.py) 用 `--arc 路径 --list` 只读索引，`--out-dir 新目录 --only ._bp` 复制原始载荷，遇到同名或压缩条目需要完整解包时改用 Toolkit。
 
 ## 查 OpenBGI 时跟踪消费者
