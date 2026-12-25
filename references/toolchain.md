@@ -50,7 +50,9 @@ $cli = Join-Path $kit 'BGI_Toolkit_cli.exe'
 - `archive list` 在此版本把列表写到控制台。保存可复核索引用解包清单或技能脚本的 `--list --out`。注意控制台代码页，持久文件实际解码后再检查名称。
 - `bp-engine` 需要目标路径。检查 `confidence`、`evidence`、版本和指针标签布局。版本字符串不能按小数比较。剧情脚本格式 `--script-version auto/v0/v1` 与 BP 的 `--bp-engine` 分开选择。对历史版本、相对分支和 `f_07e` 歧义，核对实际地址、调用目标和字符串引用。切换 profile 后重新生成相关证据。
 - `._bp → .bpd` 用于系统与指令取证。剧情与库以内容和入口识别，`._bs` 等转 `.bsd`。必要时检查 `inspect`、`disasm --help`、`decompile --help` 的 `--ir`、`--format c` 和适用的 BSD `--format rpy`。检查未知节点、导入、分支、符号与调用数，现成输出仅在满足项目的语义和恢复要求后使用。中文混合区按[运行层分册](runtime.md)分字段处理。
-- `archive unpack --images` 可同时导出图片及头信息。单独查看 `image export`、`bm info/export`、`audio info/export`、`db`、`sdc`、`dsc` 子命令，分别核实参数和保存元数据。区分原文件、去封装数据和转码产物。图像记录宽高、基点、透明、差分关系和颜色用途。BM 保留帧顺序、时长、循环、基点、合成与结束行为，视频只适用于不依赖分帧控制或透明合成的用途。BW 核实循环区间、采样率与声道，勿把采样点直接当毫秒。原动画定义、GDB 和 DB 表各自有用途，不能把原 PC 存档自动当作移植端存档。
+- `archive unpack --images` 可同时导出图片及头信息。单独查看 `image export`、`bm info/export`、`audio info/export`、`db`、`sdc`、`dsc` 子命令，分别核实参数和保存元数据。区分原文件、去封装数据和转码产物。原动画定义、GDB 和 DB 表各自有用途，不能把原 PC 存档自动当作移植端存档。
+- **图片与声音。** 图像记录宽高、基点、透明、差分关系和颜色用途。若格式有基点有效标志，分别测试未指定和显式 `(0, 0)`，前者的默认原点由绘制入口决定。BW 核实循环区间、采样率与声道，勿把采样点直接当毫秒。若将参数写入成品图片或音频，用运行层的读取函数回读，检查转码或优化后是否丢失。
+- **BM 动画。** 核对帧顺序、时长、循环、基点、合成与结束行为。若脚本控制单帧，保留逐帧控制能力。只需连续播放且能还原透明度时，可将每帧左半幅设为彩色画面、右半幅设为同步灰度遮罩，转码后用 Ren'Py 的 `Movie(play=path, side_mask=True)` 播放。按文件内容确认编码，在目标平台的明暗背景上检查半透明边缘、循环接缝和结束帧。由颜色推算的透明度须注明近似并对照原版。
 - 封包以魔数识别。`PackFile    ` 每条 32 字节、名称区 16 字节，`BURIKO ARC20` 每条 128 字节、名称区 96 字节。两者头均 16 字节，偏移相对索引末尾，名字按第一个 NUL 截止。依据 `archive_tool.py::read_archive` 和 OpenBGI `src/core/arcread.c`。同一作品可以混用。例如 φ 的 `sysprg.arc` 为 PackFile，`sysgrp.arc` 为 ARC20。禁止按 16 字符前缀合并资源，连续性只辅助检查。技能内 [unpack_bgi_arc.py](../scripts/unpack_bgi_arc.py) 用 `--arc 路径 --list` 只读索引，`--out-dir 新目录 --only ._bp` 复制原始载荷，遇到同名或压缩条目需要完整解包时改用 Toolkit。
 
 ## 查 OpenBGI 时跟踪消费者
