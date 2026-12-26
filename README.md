@@ -70,18 +70,18 @@ Start-Process -FilePath (Join-Path $skill 'assets\bgi-kb\index.html')
 | 宝石心学院二代 | `jha2` | 未确认 | 119 |
 | 奇异恩典 | `grace` | 1.672.1 | 106 |
 | 魔卡魅恋 | `moka` | 1.656.3 | 570 |
-| 恋想关系（PC 汉化版） | `rensou_16101_cn` | 1.610.1 | 418 |
+| 恋想关系 | `rensou` | 1.610.1 | 418 |
 | Animal☆Panic | `animalpanic` | 未确认 | 218 |
 | 雪境迷途遇仙踪 | `snow` | [1.659.2](https://github.com/Cytlan/openbgi/blob/e6e9e24790d72ed3c4162092062f7425e82223ab/docs/dev/versions.md#L36)（OpenBGI 样本） | 113 |
-| 恋之童谣 | `kodomo_16163` | 1.616.3 | 220 |
+| 幼时游戏 | `kodomo_16163` | 1.616.3 | 220 |
 
 以上为 2026-12-26 的发布快照。`stats` 显示本地最新计数。默认检索隐藏原导出、分隔项和空入口，运行验证范围以每条记录的证据为准。
 
-《恋想关系》、Animal☆Panic、《雪境迷途遇仙踪》和《恋之童谣》采用[手工录入](assets/bgi-kb/manual/)。自动计数栏为 0 时也可能已有静态调用样本，请查看正文和证据。Animal☆Panic 与《雪境迷途遇仙踪》依据移植源码静态核对，未实跑。
+《恋想关系》、Animal☆Panic、《雪境迷途遇仙踪》和《幼时游戏》采用[手工录入](assets/bgi-kb/manual/)。自动计数栏为 0 时也可能已有静态调用样本，请查看正文和证据。Animal☆Panic 与《雪境迷途遇仙踪》依据移植源码静态核对，未实跑。
 
 ### 本次补录
 
-- **《恋之童谣》新增 220 条。** 包括 54 条原生命令、133 个库函数和 33 条控制流记录。查 `_InSelection`、`_ExSelection` 和 `slct::f_16f` 可分别看到选项数据、结果写回与操作音的依据。查 `logwnd._bp` 可对照历史翻页、语音重播和选项回跳。
+- **《幼时游戏》新增 220 条。** 包括 54 条原生命令、133 个库函数和 33 条控制流记录。查 `_InSelection`、`_ExSelection` 和 `slct::f_16f` 可分别看到选项数据、结果写回与操作音的依据。查 `logwnd._bp` 可对照历史翻页、语音重播和选项回跳。
 - **《奇异恩典》新增 5 条。** [提取器](scripts/bgi_extra_ports.py)单独统计 `selectlib` 中的选择指令和工作槽写入。库内静态调用点与章节分派次数分开统计。查 `slct::f_16a` 可追到 `SelectPaintingEx` 如何保留原始选项编号。
 - **《恋想关系》新增 1 条。** `scrmsg.L059e9` 记录合声的角色归属与音量计算，并关联正文、语音和转盘测试位置。
 - **《学王》和《魔卡魅恋》补充已有条目。** 前者补充等待、对话框与快捷键的条件，后者补充卡牌演出、图层交接、历史回跳和语音恢复。
@@ -111,14 +111,14 @@ python -B -X utf8 scripts/bgi_kb.py search _PlaySE --exact --arity 6 --diff
 python -B -X utf8 scripts/bgi_kb.py search _StopSE --exact --diff
 
 # 分别查看立绘参数、延迟音效和选项写回
-python -B -X utf8 scripts/bgi_kb.py search _BS --project rensou_16101_cn --exact --detail
+python -B -X utf8 scripts/bgi_kb.py search _BS --project rensou --exact --detail
 python -B -X utf8 scripts/bgi_kb.py search 0x18e --project animalpanic --exact --detail
 python -B -X utf8 scripts/bgi_kb.py search _Selection --project snow --version 1.659.2 --exact --detail
 
 # 对照选择库的编号映射、选项结果和合声处理
 python -B -X utf8 scripts/bgi_kb.py search slct::f_16a --project grace --exact --detail
 python -B -X utf8 scripts/bgi_kb.py search _ExSelection --project kodomo_16163 --version 1.616.3 --exact --detail
-python -B -X utf8 scripts/bgi_kb.py search scrmsg.L059e9 --project rensou_16101_cn --exact --detail
+python -B -X utf8 scripts/bgi_kb.py search scrmsg.L059e9 --project rensou --exact --detail
 
 # 查特定工程，或将检索结果交给其他脚本
 python -B -X utf8 scripts/bgi_kb.py search SelectPaintingEx --project grace --exact
