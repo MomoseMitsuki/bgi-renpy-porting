@@ -6986,7 +6986,7 @@
     ],
     "arity": 5,
     "signature": "f_140(5) ",
-    "effect": "scrmsg 0x01351–0x01674，5 项，无返回值。按本作调用核对。静态调用 39701 处。_03:main ×1132。普通窗正文按 msgwndctrl 的 25 个 28 像素字格和 43% 额外行距排版。PC 汉化版 _01 第 1486 行可见字顶约 y=607，三行样本的行距为 40 像素。紧凑窗单独排版。",
+    "effect": "scrmsg 0x01351–0x01674，5 项，无返回值。按本作调用核对。静态调用 39701 处。_03:main ×1132。普通窗正文按 msgwndctrl 的 25 个 28 像素字格和 43% 额外行距排版。PC 汉化版 _01 第 1486 行可见字顶约 y=607，三行样本的行距为 40 像素。紧凑窗单独排版。普通剧情的语音文字开关只对可听配音生效。关闭文字时首次轻触显示当前台词，静音时直接显示。",
     "contrast": "",
     "warning": "",
     "source": "game/rensou_vm.py#257",
@@ -7010,6 +7010,14 @@
       [
         "可见边界与字体实测",
         "reports/android/dial.json#5"
+      ],
+      [
+        "语音和显示分支",
+        "gui_preview/work/disasm/scrmsg.bpd#590"
+      ],
+      [
+        "文字条件",
+        "game/rxgui_model.py#51"
       ]
     ],
     "status": "PC 汉化版参数和实现已核对，验证范围见逐项表"
@@ -7699,7 +7707,7 @@
     ],
     "arity": 1,
     "signature": "f_1a9(1) ",
-    "effect": "scrsnd 0x01923–0x0194f，1 项，无返回值。按本作调用核对。静态调用 14916 处。_03:main ×495",
+    "effect": "scrsnd 0x01923–0x0194f，1 项，无返回值。按本作调用核对。静态调用 14916 处。_03:main ×495。说话人分组见 scrmsg.L059e9。背景音乐降低和恢复由实际配音播放状态驱动。",
     "contrast": "",
     "warning": "",
     "source": "game/rensou_runtime.py#223",
@@ -7711,6 +7719,14 @@
       [
         "原始分派和回放记录",
         "reports/runtime/semantic_audit.csv#314"
+      ],
+      [
+        "降低背景音乐",
+        "gui_preview/work/disasm/scrmsg.bpd#10583"
+      ],
+      [
+        "语音结束后的恢复",
+        "game/rensou_view.py#44"
       ]
     ],
     "status": "PC 汉化版参数和实现已核对，验证范围见逐项表"
@@ -10511,9 +10527,43 @@
       ],
       [
         "原图和移植版定位比对",
-        "tests/dial_reference.py#145"
+        "tests/dial_reference.py#129"
       ]
     ],
     "status": "PC 汉化版两组静态位置与 SDK 触屏、桌面拖动测试"
+  },
+  {
+    "kind": "handler",
+    "key": "scrmsg.L059e9",
+    "aliases": [],
+    "arity": 2,
+    "signature": "设置数据地址、语音文件名",
+    "effect": "由 L05cda 按语音名查角色编号。单人使用角色音量及文字色，多人使用未静音者的最大音量和旁白色。msr 归其他女性。角色音量按百分比换算到 0 至 128。总音量和分组取各自换算值之和减 128，下限为零。",
+    "contrast": "",
+    "warning": "本作 37 条合声表中有 32 条对应随包录音。声道值已验证，未对比实际声压。",
+    "source": "gui_preview/work/disasm/scrmsg.bpd#10994",
+    "evidence": [
+      [
+        "原版音量转换",
+        "gui_preview/work/disasm/cnfgwndenv.bpd#2655"
+      ],
+      [
+        "原版角色解锁",
+        "gui_preview/work/disasm/cnfgwnd.bpd#6504"
+      ],
+      [
+        "角色识别",
+        "game/rxgui_model.py#17"
+      ],
+      [
+        "合声表核对",
+        "tests/settings_check.py#8"
+      ],
+      [
+        "播放与显示验证",
+        "tests/settings_live.py#44"
+      ]
+    ],
+    "status": "PC 反汇编、SDK 配音通道和显示状态验证"
   }
 ]

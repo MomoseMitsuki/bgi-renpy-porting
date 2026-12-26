@@ -204,6 +204,27 @@ def grace(index):
         item["evidence"].append(["指令样本",sites[key]])
         item["conversion"] = "参数按转换器消费的栈值或内嵌操作数计。动态栈和基址占位不推断长度。"
         index.record(item)
+    # The episode scripts import SelectEx2 and SelectPaintingEx. Their library
+    # instructions are separate from generated chapter calls and dispatches.
+    selectlib = index.root/"disassembly/selectlib.txt"
+    screens = index.game/"ui/screens.rpy"
+    for name, arity, wrappers, implementation in (
+            ("slct::f_164", 0, ["SelectEx2","SelectPaintingEx"], "def ag_choice_items("),
+            ("slct::f_166", 1, ["SelectEx2","SelectPaintingEx"], "def ag_choice_items("),
+            ("slct::f_160", 2, ["SelectEx2"], "screen ag_choices("),
+            ("slct::f_16a", 17, ["SelectPaintingEx"], "screen ag_paintings("),
+            ("f_StoreValueToLocalWork", 2, ["SelectEx2","SelectPaintingEx"], "screen ag_select(")):
+        marker = " "+name+"()"
+        sites = [i for i,row in enumerate(index.read(selectlib).splitlines(),1) if row.endswith(marker)]
+        require(sites, name)
+        entry = new_item("control",name,index.ref(selectlib,sites[0]),
+                         arity=arity,status="选择库调用，移植合并到选项画面")
+        entry.update(basis="selectlib 反汇编静态调用点",calls=len(sites),trace=wrappers)
+        if "::" in name:
+            entry["aliases"].append(name.split("::")[1])
+        entry["evidence"].extend([["库内调用",index.ref(selectlib,n)] for n in sites[1:]])
+        entry["evidence"].append(["移植处理",line_at(index,screens,implementation)])
+        index.record(entry)
     gallery = index.root/"disassembly/setupforgallery.txt"
     marker = "grp_::f_40a()"
     name = "grp_::f_40a"

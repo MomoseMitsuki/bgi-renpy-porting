@@ -1,0 +1,8292 @@
+[
+ {
+  "kind": "native",
+  "key": "f_PrintMessage",
+  "aliases": [
+   "PrintMessage"
+  ],
+  "arity": 5,
+  "signature": "f_PrintMessage(1,1,0,姓名或0,正文)",
+  "effect": "本作按稳定语句编号交给 say，姓名位为零时显示旁白。全篇 38,962 句实际用到 63 种署名，65 张姓名牌在 (165,548) 显示，正文在 (308,598) 使用 26 号字、37 像素行距，最多三行。保留 231 处注音。",
+  "contrast": "",
+  "source": "tools/story.py#46",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#29"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#38"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "姓名牌",
+    "work/title_ui/msgwndctrl._bp.bpd.c#739"
+   ],
+   [
+    "排版计算",
+    "work/title_ui/scrmsg._bp.bpd.c#944"
+   ],
+   [
+    "快捷键能力",
+    "work/title_ui/iconmngr._bp.bpd.c#937"
+   ],
+   [
+    "快捷键坐标",
+    "work/title_ui/iconmngr2._bp.bpd.c#109"
+   ],
+   [
+    "界面",
+    "Kodomo_Full/game/ui_dialogue.rpy#293"
+   ],
+   [
+    "全篇排版",
+    "tests/dialogue.rpy#77"
+   ],
+   [
+    "坐标和图集比对",
+    "tools/dialogue_audit.py#22"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.15，Ren’Py 8.6.2 全篇对话框与姓名牌复核。",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "snd_::f_1a9",
+  "aliases": [
+   "f_1a9",
+   "0x01a9"
+  ],
+  "arity": 1,
+  "signature": "snd_::f_1a9(语音资源)",
+  "effect": "绑定到下一条对白。序章 252 条，全篇 17,555 条普通语音。停在首条未读语句时要在引擎语音回调前结束快进，声音续播不构成下一行可重复的语音。",
+  "contrast": "",
+  "source": "tools/story.py#43",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#28"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#94"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇编译",
+    "tools/full_build.py#131"
+   ],
+   [
+    "快进与首播",
+    "Kodomo_Full/game/ui_dialogue.rpy#77"
+   ],
+   [
+    "当前语句",
+    "Kodomo_Full/game/ui_settings.rpy#58"
+   ],
+   [
+    "已读边界",
+    "tests/dialogue.rpy#978"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.15，Ren’Py 8.6.2 全篇剧情与首句回跳复核。",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetGF",
+  "aliases": [],
+  "arity": 2,
+  "signature": "_SetGF(全局编号,布尔值)",
+  "effect": "当前存档与持久全局标志同步写入。新开局从持久标志恢复，结局信息另行保存。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#25",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Function.bsc.c#89"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#27"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_stage.rpy#25"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Function.bsc.c#89"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_PlayBGM",
+  "aliases": [
+   "f_PlayBGM"
+  ],
+  "arity": 5,
+  "signature": "_PlayBGM(通道,资源,起始参数,音量,模式)",
+  "effect": "末项为零时原生调用交换第 3、4 项。本章使用通道 0 和 1、参数 0、音量 128，循环播放。 剧情切曲走 scrsnd 的 bgm 前缀与提示开关检查。鉴赏试听及落幕独立。",
+  "contrast": "宝石心学院 jha1 包装为六项，含独立引子与循环资源，本作此包装为五项。",
+  "source": "tools/story.py#34",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4081"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#20"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "曲名条件",
+    "work/title_ui/scrsnd._bp.bpd.c#277"
+   ],
+   [
+    "序章实现",
+    "Kodomo_Full/game/ui_extras.rpy#122"
+   ],
+   [
+    "运行",
+    "Kodomo_Full/game/full_commands.rpy#33"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeBGM",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_FadeBGM(通道,毫秒,等待标记)",
+  "effect": "通道 0 和 1 按指定毫秒淡出，不阻塞下一指令。",
+  "contrast": "",
+  "source": "tools/story.py#37",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4095"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#44"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_PlaySE",
+  "aliases": [],
+  "arity": 7,
+  "signature": "_PlaySE(通道,资源,音量,声像,次数,首次延迟,重复间隔)",
+  "effect": "次数为零直接播放，1 至 8 时第 1 项取首次延迟，其后各项取重复间隔。本章片头间奏包括 50 与 1400 或 1900 毫秒的独立触发。",
+  "contrast": "jha1 的六项接口没有本作独立的第七项。本作第六项在首次播放即生效。 炼爱秘仪原库指令相同，其 Ren’Py 函数 bgi_shared_play_se 将最后两项反序使用。恋想关系适配层支持本作 1070 处单次播放，拒绝多项延迟序列。",
+  "source": "Kodomo_Renpy/game/story.rpy#141",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4405"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#35"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#190"
+   ],
+   [
+    "全篇音效",
+    "Kodomo_Full/game/full_commands.rpy#23"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试。补充全篇静态调用与主机隔离测试。",
+  "warning": "剧情直接调用均为单次、首次延迟 0、重复间隔 500 毫秒。库内和宏内调用需要单独核对。"
+ },
+ {
+  "kind": "function",
+  "key": "__getCharaExt",
+  "aliases": [],
+  "arity": 5,
+  "signature": "__getCharaExt(角色,姿势,表情串,表情结果,附加层数组)",
+  "effect": "角色 7 的后缀 a 和 b 在本段分别选取 ax11 和 ax12，按原图原点合成。 后缀 a 为普通 ax11。后缀 b 在角色4姿势2、角色5姿势3时写入前景 ax12，其他常规组合为背景手臂。角色5姿势1另受局部标志230控制。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#92",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#318"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#92"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "0.2.4 立绘次序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "表情实测",
+    "tests/face.rpy#81"
+   ],
+   [
+    "本作分配",
+    "work/full_c/Product.bsc.c#445"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "只覆盖实际使用过的姿势组合，角色15的分支未在本作剧情中验证。"
+ },
+ {
+  "kind": "function",
+  "key": "_BS_P",
+  "aliases": [],
+  "arity": 25,
+  "signature": "_BS_P(角色,姿势,表情,横,纵,景深,毫秒,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,角度,角增量,模式,逆透明度,透明增量,优先级,延迟,千分比,尺寸,蒙版)",
+  "effect": "处理角色 1 至 7，尺寸 1 对应 L_，尺寸 2 对应 LL_，201 等角色号使本次尺寸优先。提交点见 _Exec_P 或 _DrawScene。 后续覆盖十个角色，按角色和姿势组合身体、表情及手臂，有两种部件次序。 依照恋想关系封装插入预约位，先登记角色槽，再按本作素材顺序提交。180 至 199 保留给表情预约，角色姿势独立保存。 0.2.4 修正佳津美和真央子的空白脸。普通 ax1 在表情下方，特殊手臂在上方。首个复现为 00com_01 第215句。",
+  "contrast": "与恋想关系同为 25 项，转交 _BS 时在最后一项前插入 1。φ 为 24 项，炼爱秘仪为 27 项。角色资源和姿势处理需分别核对。",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#177"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#92"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#41"
+   ],
+   [
+    "本作转交",
+    "work/full_c/Framework.bsc.c#180"
+   ],
+   [
+    "旧入口或试玩版",
+    "tools/story.py#64"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "首章归入全篇批次",
+    "tools/intro_stage.py#4"
+   ],
+   [
+    "预约位写回",
+    "Kodomo_Full/game/full_stage.rpy#386"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "封装",
+    "Kodomo_Full/game/full_rensou.rpy#14"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ],
+   [
+    "0.2.4 立绘次序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "表情实测",
+    "tests/face.rpy#81"
+   ],
+   [
+    "旧档加载",
+    "tests/face.rpy#36"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_Exec_P",
+  "aliases": [],
+  "arity": 0,
+  "signature": "_Exec_P()",
+  "effect": "调用 _ExecuteScheduledControl(0)，后段按主图层异步过渡。第一处执行同时调换事件背景及黑色遮罩，耗时 1500 毫秒。 同时启动卡片和图层轨道。工作区 177 在提交时清零。空预约不产生额外转场。",
+  "contrast": "与恋想关系均转交 0。全篇另有 2023 处直接调用 _ExecuteScheduledControl，均传 1。情绪显示依赖本作 prEmotion。",
+  "source": "Kodomo_Full/game/full_rensou.rpy#76",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4850"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#98"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#41"
+   ],
+   [
+    "本作转交",
+    "work/full_c/Framework.bsc.c#4850"
+   ],
+   [
+    "旧入口或试玩版",
+    "tools/story.py#70"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "首章归入全篇批次",
+    "tools/intro_stage.py#4"
+   ],
+   [
+    "提交与图层写回",
+    "Kodomo_Full/game/full_stage.rpy#251"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#76"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 9234 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_CLBS",
+  "aliases": [],
+  "arity": 7,
+  "signature": "_CLBS(毫秒,横,纵,景深,角度,千分比,预约)",
+  "effect": "按当前角色逐槽淡出并清除绑定，不删除虚拟背景与普通精灵。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1166"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#160"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 521 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DrawScene",
+  "aliases": [],
+  "arity": 7,
+  "signature": "_DrawScene(资源,毫秒,遮罩,模式,横偏移,纵偏移,层级参数)",
+  "effect": "清场后提交预约角色和图层。遮罩转场按模式 0 或 2 将渐变宽度设为 256 或 64，反向读取红通道。",
+  "contrast": "恋想关系库和本作一致。炼爱秘仪的 Ren’Py 适配层拒绝非默认取景。首章 ev101a 先居中，再下移 360。",
+  "source": "Kodomo_Full/game/full_stage.rpy#224",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#3541"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#46"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "事件图原作",
+    "work/disassembly/scenario/01see_16_H01.bsd#98"
+   ],
+   [
+    "事件图分派",
+    "Kodomo_Full/game/full_stage.rpy#224"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#160"
+   ],
+   [
+    "首章转换",
+    "tools/chapter.py#80"
+   ],
+   [
+    "首章长图",
+    "work/scenario_c/00com_01.bs5.c#1195"
+   ],
+   [
+    "第二次取景",
+    "work/scenario_c/00com_01.bs5.c#1201"
+   ],
+   [
+    "旧入口或试玩版",
+    "Kodomo_Renpy/game/story.rpy#139"
+   ],
+   [
+    "全篇 1398 处",
+    "tools/test_staging.py#142"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_stage.rpy#224"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 1398 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DrawSelection",
+  "aliases": [
+   "__select_move"
+  ],
+  "arity": 2,
+  "signature": "_DrawSelection(选择编号,声音开关)",
+  "effect": "两卡初始反透明度 256，常规延时 900 毫秒入场 150 毫秒，类型 3 立即入场 200 毫秒。之后 15、10、10、5 毫秒回弹。负参数走 909 测试双卡。类型 1 不创建两张卡，2 和 3 的入场音取决于第二参数。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#16",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#32"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#59"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#16"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Custom.bsc.c#50"
+   ],
+   [
+    "入场",
+    "Kodomo_Full/game/full_macros.rpy#266"
+   ],
+   [
+    "静音与特殊类型",
+    "tests/choice.rpy#767"
+   ],
+   [
+    "序章入场声音",
+    "Kodomo_Full/game/story.rpy#147"
+   ],
+   [
+    "单次播放",
+    "Kodomo_Full/game/story.rpy#50"
+   ],
+   [
+    "入场至选项停留",
+    "tests/choice.rpy#885"
+   ],
+   [
+    "原版与 SDK 实录",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#14"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。 0.2.16，11 次 SDK 全程运行覆盖全部 36 种可达选择结果。 0.2.18，剧情选项双版抽查，含 SDK 触屏变体。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_ExSelection",
+  "aliases": [
+   "__select_system",
+   "slct::f_168",
+   "f_168"
+  ],
+  "arity": 2,
+  "signature": "_ExSelection(选择编号或-1,控制标志)",
+  "effect": "负编号从工作区 27 取值。选项用带 o 后缀的交互图。类型 2 在 (122,0)、(240,220) 分别放 900 × 500 单帧，类型 1 在 (160,61) 放 1000 × 600 单帧。移植取三帧表现待选、聚焦和按下。工作区 99 接受从 0 开始的结果，100 为结果加一。22、23 由局部标志 113、114 互斥控制。 系统效果开启时交互层入场 150 毫秒，确认保持 120 毫秒，再淡出 150 毫秒。光标自动跟随时桌面移动、返回各用 50 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/ui_choice.rpy#80",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#94"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#77"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/ui_choice.rpy#80"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "原始调用",
+    "work/full_c/Custom.bsc.c#94"
+   ],
+   [
+    "工作区结果",
+    "Kodomo_Full/game/chapter.rpy#12"
+   ],
+   [
+    "触屏",
+    "tests/choice.rpy#211"
+   ],
+   [
+    "完整可达集合",
+    "tools/choice_audit.py#128"
+   ],
+   [
+    "进入",
+    "work/gui_extra_0217/c/scrslct.bpd.c#1521"
+   ],
+   [
+    "离开",
+    "work/gui_extra_0217/c/scrslct.bpd.c#1578"
+   ],
+   [
+    "互动层",
+    "Kodomo_Full/game/ui_choice.rpy#246"
+   ],
+   [
+    "卡片命中",
+    "Kodomo_Full/game/ui_choice.rpy#98"
+   ],
+   [
+    "菜单键",
+    "Kodomo_Full/game/ui_choice.rpy#258"
+   ],
+   [
+    "分支与结果",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#10"
+   ],
+   [
+    "双版命中复核",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#15"
+   ],
+   [
+    "桌面返回键",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#16"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试。全篇 0.2.0 补充见全篇实现与回归。 0.2.16，11 次 SDK 全程运行覆盖全部 36 种可达选择结果。 0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。 0.2.18，剧情选项双版抽查，含 SDK 触屏变体。",
+  "warning": "仅限本作。原版以卡片透明度判断，警告牌下可触发上项。右键和 Esc 留在题面。安卓变体另排除边框、保留系统返回和滑出取消。原版按下确认，移植版松手确认。未覆盖全部选项和状态的双版时序。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeSelection",
+  "aliases": [
+   "__select_clear"
+  ],
+  "arity": 0,
+  "signature": "_FadeSelection()",
+  "effect": "等待 100 毫秒，两卡在 250 毫秒内向左上和右下淡出，框在 200 毫秒内淡出。等待后清除演出槽 26、27 和框。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#31",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#157"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#79"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#31"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Custom.bsc.c#160"
+   ],
+   [
+    "移植清理",
+    "Kodomo_Full/game/full_macros.rpy#290"
+   ],
+   [
+    "清理验证",
+    "tests/choice.rpy#767"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。 0.2.16，11 次 SDK 全程运行覆盖全部 36 种可达选择结果。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__tokei_stop",
+  "aliases": [
+   "__fade_tokei"
+  ],
+  "arity": 0,
+  "signature": "__tokei_stop()",
+  "effect": "从局部工作区 0 读取 1200 毫秒。影片结束后以静止帧停留 50 毫秒，60 毫秒切为单色，第一句后淡出。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/story.rpy#155",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/_GM.bs5.c#15"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#55"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "单次播放",
+    "Kodomo_Full/game/story.rpy#50"
+   ],
+   [
+    "入场至选项停留",
+    "tests/choice.rpy#885"
+   ],
+   [
+    "原版与 SDK 实录",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#14"
+   ],
+   [
+    "时钟演出",
+    "Kodomo_Full/game/story.rpy#130"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.18，剧情选项双版抽查，含 SDK 触屏变体。",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__ev101x",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__ev101x()",
+  "effect": "第 7 至 9 槽的优先级依次为 27、28、29，叠在前景遮黑层 30 之下。按加算、滤色、加算显示，逆透明度分别为 196、60、0。第 7 槽横向循环 100 秒。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/story.rpy#78",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/_GM.bs5.c#143"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#24"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "混合层级",
+    "work/full_c/_GM.bs5.c#143"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/story.rpy#78"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#244"
+   ]
+  ],
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "仅验证剧情中的调用。循环边界做 SDK 抽样，未与原引擎逐帧比对。仅使用静止光层的首屏，循环距离受素材宽度限制为 2560 像素。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_01",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_01()",
+  "effect": "用四张 ef_001_01 图片重放闪回，包含两次相互独立的 se_b0306。片段节奏近似。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/story.rpy#113",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#16"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#48"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetClothes",
+  "aliases": [],
+  "arity": 2,
+  "signature": "_SetClothes(角色,服装)",
+  "effect": "设置角色服装，和角色名、白天及姿态合成资源主干。 全篇实际使用角色 1 至 10、服装 1 至 5，先按尺寸和姿势寻找分层资源。",
+  "contrast": "与恋想关系同库，需本作 StringsDB。角色 7 在该案例原表中缺项。写入工作区 200 加角色号的低四位。",
+  "source": "Kodomo_Full/game/full_commands.rpy#122",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#5718"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#183"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#122"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#168"
+   ],
+   [
+    "本作角色检查",
+    "work/full_c/Framework.bsc.c#5718"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 685 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetBSsize",
+  "aliases": [],
+  "arity": 2,
+  "signature": "_SetBSsize(角色,尺寸)",
+  "effect": "0、1、2 对应无前缀、l_、ll_。高位角色号可单次覆盖。",
+  "contrast": "与恋想关系同库，需本作 StringsDB。角色 7 在该案例原表中缺项。写入工作区 200 加角色号的第 4 至 7 位（从 0 起）。",
+  "source": "Kodomo_Full/game/full_commands.rpy#118",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#5772"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#190"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#168"
+   ],
+   [
+    "本作角色检查",
+    "work/full_c/Framework.bsc.c#5772"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#118"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 1685 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_kod_RIRO",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_kod_RIRO(启用)",
+  "effect": "局部标志 230 为真且理路姿势 1 时附加 ax31。表情号 209 使用 ax32。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#127",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#22"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#781"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#127"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 8 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_ExecuteScheduledControl",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_ExecuteScheduledControl(等待)",
+  "effect": "参数 1 等待同组轨道完成。参数 0 允许后续对白同步开始。 接收 _Exec_P 的 0 或显式调用的 1，卡片和角色共用等待时长。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#76",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4685"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#194"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "旧入口或试玩版",
+    "tools/chapter.py#21"
+   ],
+   [
+    "提交与图层写回",
+    "Kodomo_Full/game/full_stage.rpy#251"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#76"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 2023 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_BS",
+  "aliases": [],
+  "arity": 26,
+  "signature": "_BS(角色,姿势,表情,横,纵,景深,毫秒,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,角度,角增量,模式,逆透明度,透明增量,优先级,延迟,千分比,尺寸,预约,蒙版)",
+  "effect": "即时立绘，末参数为 0 的调用不入预约队列。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#11"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#782"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 72 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DBS_P",
+  "aliases": [],
+  "arity": 18,
+  "signature": "_DBS_P(角色,姿势,表情,横,纵,景深,毫秒,起横,起纵,起深,原点横,原点纵,角度,模式,逆透明度,优先级,千分比,尺寸)",
+  "effect": "直接预约立绘。p14 逆透明度，p15 深度，p16 千分比。 即时立绘与预约立绘共用本作 Product 的部件顺序。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#94",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#232"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#191"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#94"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ],
+   [
+    "0.2.4 立绘次序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "表情实测",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_MBS_P",
+  "aliases": [],
+  "arity": 19,
+  "signature": "_MBS_P(角色,横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,姿势,表情,逆透明度,透明增量,曲线一,曲线二,千分比,尺寸)",
+  "effect": "按角色绑定槽计算坐标、倍率、反透明度、弧高和角度。旋转原点随立绘移动。 01see_05 第 1554 行向右移动 600 像素，同时逆透明度到 256，提交后耗时 400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#500"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#202"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#435"
+   ],
+   [
+    "旋转单位",
+    "work/fx_c_021/bsctrl._bp.bpd.c#725"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ],
+   [
+    "0.2.3 复核",
+    "Kodomo_Full/game/full_stage.rpy#354"
+   ],
+   [
+    "退场前存档复测",
+    "tests/route_regression.rpy#41"
+   ],
+   [
+    "本作指令",
+    "work/disassembly/scenario/01see_05.bsd#1554"
+   ]
+  ],
+  "status": "0.2.3 源码，按本作 BSD 与 Ren’Py 8.6.2 运行态复核。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_LBS_P",
+  "aliases": [],
+  "arity": 26,
+  "signature": "_LBS_P(角色,姿势1,表情1,过渡1,延时1,尺寸1,姿势2,表情2,过渡2,延时2,尺寸2,姿势3,表情3,过渡3,延时3,尺寸3,姿势4,表情4,过渡4,延时4,尺寸4,姿势5,表情5,过渡5,延时5,尺寸5)",
+  "effect": "第七项插入 1，多组延迟以相邻预约为基准。到时更新角色姿势和分层图，再次移动时沿用新差分。 延迟差分在角色本地坐标中叠加。重画时按剩余时间续接。01see_05 的 3800 毫秒延迟换脸在 400 毫秒透明退场之后，不额外阻塞退场。 延迟差分和旧存档待提交图层均按 Product 的槽位关系重新排列。",
+  "contrast": "与恋想关系均在第六项后插入 1，再传给 _LBS。",
+  "source": "Kodomo_Full/game/full_rensou.rpy#114",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1009"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1127"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#114"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1009"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#41"
+   ],
+   [
+    "本作转交",
+    "work/full_c/Framework.bsc.c#1012"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ],
+   [
+    "0.2.3 复核",
+    "Kodomo_Full/game/full_stage.rpy#183"
+   ],
+   [
+    "退场前存档复测",
+    "tests/route_regression.rpy#41"
+   ],
+   [
+    "本作指令",
+    "work/disassembly/scenario/01see_05.bsd#1467"
+   ],
+   [
+    "0.2.4 立绘次序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "表情实测",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_CLBS_P",
+  "aliases": [],
+  "arity": 6,
+  "signature": "_CLBS_P(毫秒,横,纵,景深,角度,千分比)",
+  "effect": "清除角色层，保留精灵与背景，后续同组角色可立即重新显示。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1225"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#266"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 191 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FBS_P",
+  "aliases": [],
+  "arity": 11,
+  "signature": "_FBS_P(角色,毫秒,横,纵,景深,增横,增纵,增深,角度,角增量,千分比)",
+  "effect": "单角色预约隐藏，包括零毫秒清除后在同一组换尺寸。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1156"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#208"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 200 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FBS",
+  "aliases": [],
+  "arity": 12,
+  "signature": "_FBS(角色,毫秒,横,纵,景深,增横,增纵,增深,角度,角增量,千分比,预约)",
+  "effect": "隐藏一个角色，p5 允许水平偏移。本章出现向右 200 像素并淡出的组合。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1090"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1050"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 157 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_SPR",
+  "aliases": [],
+  "arity": 25,
+  "signature": "_SPR(槽,文件,横,纵,景深,毫秒,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,角度,角增量,模式,逆透明度,透明增量,过渡遮罩,过渡模式,优先级,延迟,千分比,预约)",
+  "effect": "指定槽位显示精灵。时间 p5，逆透明度 p17，层级 p21，倍率 p23。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1710"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1580"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 166 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_SPR_P",
+  "aliases": [],
+  "arity": 24,
+  "signature": "_SPR_P(槽,文件,横,纵,景深,毫秒,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,角度,角增量,模式,逆透明度,透明增量,过渡遮罩,过渡模式,优先级,延迟,千分比)",
+  "effect": "预约精灵。本章用于多层背景、白幕、暗角及长图。 两处事件图预约到精灵槽 2，逆透明度 256，优先级 15，倍率 1400 或 1800。 第 25 项补 1，使用槽 10 加精灵号。工作区 177 按原生槽置位。已有图层在省略坐标和原点时保留先前值。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1821"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#193"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "事件图原作",
+    "work/disassembly/scenario/mic0517.bsd#6175"
+   ],
+   [
+    "事件图分派",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "旧入口或试玩版",
+    "tools/chapter.py#114"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "首章归入全篇批次",
+    "tools/intro_stage.py#4"
+   ],
+   [
+    "预约位写回",
+    "Kodomo_Full/game/full_stage.rpy#386"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "封装",
+    "Kodomo_Full/game/full_rensou.rpy#5"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 768 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DSPR_P",
+  "aliases": [],
+  "arity": 18,
+  "signature": "_DSPR_P(槽,文件,横,纵,景深,毫秒,起横,起纵,起深,原点横,原点纵,角度,模式,逆透明度,过渡遮罩,过渡模式,优先级,千分比)",
+  "effect": "直接预约精灵，逆透明度 p13，深度 p16，倍率 p17。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#94",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1858"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#746"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#94"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 33 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FSPR",
+  "aliases": [],
+  "arity": 12,
+  "signature": "_FSPR(槽,毫秒,横,纵,景深,增横,增纵,增深,角度,角增量,千分比,预约)",
+  "effect": "按槽位淡出，右侧插图的 5 号精灵与 5 号 RS 同步结束。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#181",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2121"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1270"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#181"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 113 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_MSPR_P",
+  "aliases": [],
+  "arity": 17,
+  "signature": "_MSPR_P(槽,横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,文件,逆透明度,透明增量,曲线一,曲线二,千分比)",
+  "effect": "按精灵槽预约位移、缩放、角度和透明度。空槽不预约，不创建占位图层。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1958"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#204"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1912"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 672 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_MSPR",
+  "aliases": [],
+  "arity": 18,
+  "signature": "_MSPR(槽,横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,文件,逆透明度,透明增量,曲线一,曲线二,千分比,预约)",
+  "effect": "按精灵槽处理绝对和相对位移、缩放、角度、透明度。空槽不新增图层，即时命令仍提交其他预约。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1903"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1199"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1912"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 43 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_VBG",
+  "aliases": [],
+  "arity": 25,
+  "signature": "_VBG(文件,毫秒,横,纵,景深,过渡遮罩,过渡模式,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,逆透明度,透明增量,角度,角增量,模式,槽,优先级,延迟,千分比,预约)",
+  "effect": "写指定的虚拟背景槽，保留底图。工作区 121 和 122 独立存储优先级。 422 处事件差分使用槽 1，末参 0，保留底图并即时提交整幅图片。 全篇直调 753 处，均选择槽 1 并立即提交。首章也独立于底图，首个 ev101x1 按 (640,360) 锚点显示。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2457"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#481"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2457"
+   ],
+   [
+    "事件图原作",
+    "work/disassembly/scenario/01see_16_H01.bsd#633"
+   ],
+   [
+    "事件图分派",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "首章归入全篇批次",
+    "tools/intro_stage.py#4"
+   ],
+   [
+    "提交与图层写回",
+    "Kodomo_Full/game/full_stage.rpy#251"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 753 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_VBG_P",
+  "aliases": [],
+  "arity": 24,
+  "signature": "_VBG_P(文件,毫秒,横,纵,景深,过渡遮罩,过渡模式,增横,增纵,增深,起横,起纵,起深,原点横,原点纵,逆透明度,透明增量,角度,角增量,模式,槽,优先级,延迟,千分比)",
+  "effect": "写指定的虚拟背景槽，保留底图。工作区 121 和 122 独立存储优先级。 与恋想关系同为 24 项补 1 后进入 _VBG，待执行命令或切场提交。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#33",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2566"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1361"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#33"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2457"
+   ],
+   [
+    "旧入口或试玩版",
+    "Kodomo_Full/game/full_rensou.rpy#52"
+   ],
+   [
+    "首章归入全篇批次",
+    "tools/intro_stage.py#4"
+   ],
+   [
+    "提交与图层写回",
+    "Kodomo_Full/game/full_stage.rpy#251"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 16 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_MVBG",
+  "aliases": [],
+  "arity": 18,
+  "signature": "_MVBG(横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,文件,逆透明度,透明增量,曲线一,曲线二,槽,千分比,预约)",
+  "effect": "按第 16 项在虚拟背景组选择目标。本作实际为槽 21，支持绝对和相对位移以及缩放。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2683"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#519"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2683"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 6 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_MVBG_P",
+  "aliases": [],
+  "arity": 17,
+  "signature": "_MVBG_P(横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,文件,逆透明度,透明增量,曲线一,曲线二,槽,千分比)",
+  "effect": "按第 16 项在虚拟背景组选择目标。本作实际为槽 21，支持绝对和相对位移以及缩放。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2738"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1368"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2683"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 4 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeScene",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_FadeScene(毫秒,遮罩,模式)",
+  "effect": "清空未提交的图层、震动与遮罩，以指定时长转黑。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#98",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#3628"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1172"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#98"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 535 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeRS",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_FadeRS(槽,毫秒,等待)",
+  "effect": "本章槽 5 与右侧插图同步，槽 7 淡出循环集中线。 后续槽 5 与 6 清理左右切入框，槽 7 清理集中线，槽 1 或 2 也用于片段。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#63",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#3375"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1632"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#63"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 150 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "prEmotion",
+  "aliases": [],
+  "arity": 6,
+  "signature": "prEmotion(角色,类型,X,Y,Z,保留)",
+  "effect": "按角色姿势选表情。21 至 29 和 31 至 39 指定姿势。10 号使用 bs_ef01 的四帧 640×512 循环，每帧 40 毫秒，偏移为负 320、负 300。普通表情使用 8 或 10 帧，末帧停留后淡出。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#392",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#590"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#302"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_stage.rpy#392"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 118 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DrawEmotion",
+  "aliases": [],
+  "arity": 8,
+  "signature": "_DrawEmotion(p0,p1,p2,p3,p4,p5,p6,p7)",
+  "effect": "本章使用 250 像素切片，160 毫秒播完，等待 180 毫秒后 1200 毫秒淡出。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#110",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#3312"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#799"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "GetBSPos",
+  "aliases": [],
+  "arity": 6,
+  "signature": "GetBSPos(角色,槽输出,横输出,纵输出,深度输出,角度输出)",
+  "effect": "按角色查物理槽，后续章节依次写回槽、横、纵、景深和角度。原作实际摇晃读取工作区 80。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#75",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#4078"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1105"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#75"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Product.bsc.c#4078"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 75 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_SQBS",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_SQBS(角色,毫秒,等待)",
+  "effect": "延续当前相位并在给定毫秒内衰减至静止，按第三参决定等待。 未阻塞的停止震动遇到同槽移动重绘时继续剩余衰减，不从初始相位重放。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#221",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#1335"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1112"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#221"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1335"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ],
+   [
+    "0.2.3 复核",
+    "Kodomo_Full/game/full_tracks.rpy#199"
+   ],
+   [
+    "退场前存档复测",
+    "tests/route_regression.rpy#41"
+   ],
+   [
+    "本作指令",
+    "work/disassembly/scenario/01see_05.bsd#1494"
+   ]
+  ],
+  "status": "0.2.3 源码，按本作 BSD 与 Ren’Py 8.6.2 运行态复核。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_StartAllEarthQuake_lt",
+  "aliases": [],
+  "arity": 4,
+  "signature": "_StartAllEarthQuake_lt(强度,方向,次数,等待)",
+  "effect": "使用同一段速和衰减公式驱动主层。末参为 1 时等待。原版消息层独立震动仍有差异。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#232",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#3734"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1372"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#232"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#3737"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 111 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_cherryfallset",
+  "aliases": [],
+  "arity": 4,
+  "signature": "_cherryfallset(p0,p1,p2,p3)",
+  "effect": "前三条落花流使用 8、12、12 帧图带，落花两次启动。按显示时间确定位置。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#124",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#1397"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1175"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_cherrywindset",
+  "aliases": [],
+  "arity": 4,
+  "signature": "_cherrywindset(p0,p1,p2,p3)",
+  "effect": "槽 4 至 6，强度 5 对应 250、5、5 毫秒，横速 -900、-630、-450。移植限制后两条密度。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#140",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#1485"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1186"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeParticle",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_FadeParticle(毫秒)",
+  "effect": "落花和风流在 400 毫秒内淡出。",
+  "contrast": "",
+  "source": "tools/chapter.py#186",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/FrameworkPlus.bsc.c#67"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1191"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_ClearParticles",
+  "aliases": [],
+  "arity": 0,
+  "signature": "_ClearParticles()",
+  "effect": "白场之后清除两组粒子。",
+  "contrast": "",
+  "source": "tools/chapter.py#188",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/FrameworkPlus.bsc.c#77"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1193"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_InvisibleMessageWindow",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_InvisibleMessageWindow(毫秒)",
+  "effect": "消息窗口在对白后隐藏，非零毫秒调用保留过渡。原生窗口并非独立常驻层。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#131",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4948"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#189"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#131"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#4948"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_02",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_02()",
+  "effect": "黑场署名段。四张图闪切，音效延迟 50 和 1400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#39"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#166"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_03",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_03()",
+  "effect": "黑场署名段。四张图闪切，音效延迟 50 和 1400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#65"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#470"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_04",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_04()",
+  "effect": "黑场署名段。四张图闪切，音效延迟 50 和 1400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#91"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#576"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_05",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_05()",
+  "effect": "黑场署名段。四张图闪切，音效延迟 50 和 1400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#117"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#686"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_06",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_06()",
+  "effect": "黑场署名段。四张图闪切，音效延迟 50 和 1400 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#143"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1166"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__opcledit_07",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__opcledit_07()",
+  "effect": "黑场署名段。双层，1900 毫秒第二次音效，最后 300 毫秒淡出。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#276",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_story.bs5.c#169"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1868"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__ビクッ",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__ビクッ()",
+  "effect": "工作区 0 的角色启动速度 230、强度 5、方向 4、5 段的异步震动。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#143",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/macro_chara.bs5.c#56"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#666"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#143"
+   ],
+   [
+    "原版复核",
+    "work/full_c/macro_chara.bs5.c#58"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__cutin_welR",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__cutin_welR()",
+  "effect": "独立框层 50 或 51。人物用立绘槽，直接图用精灵槽。前景优先级 52 或 53，原色绘制，并应用对应左右蒙版。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#89",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/_GM.bs5.c#401"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1260"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#89"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#369"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__intenceline",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__intenceline()",
+  "effect": "槽 7，ef_flash 五帧，80 毫秒循环。切分以适应纹理上限。",
+  "contrast": "",
+  "source": "Kodomo_Renpy/game/chapter.rpy#210",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/_GM.bs5.c#437"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1625"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "msg_::f_15a",
+  "aliases": [
+   "f_15a",
+   "0x015a"
+  ],
+  "arity": 2,
+  "signature": "msg_::f_15a(别名,姓名)",
+  "effect": "本章在理路姓名揭晓时切换，实际每条 PrintMessage 已携带对应显示名。",
+  "contrast": "",
+  "source": "tools/chapter.py#76",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#718"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#765"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0f3",
+  "aliases": [
+   "0x00f3"
+  ],
+  "arity": 1,
+  "signature": "f_0f3(目标脚本)",
+  "effect": "本章末尾两处相邻的 00com_02 尾调用，第一处终止本章。移植保留下一章名和工作区 31。 回想包装按目标脚本内导出的专用标签转移，不从章节首句启动。",
+  "contrast": "",
+  "source": "tools/chapter.py#200",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#1872"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1873"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "回想包装",
+    "work/disassembly/scenario/replay101.bsd#14"
+   ],
+   [
+    "标签解析",
+    "tools/replay_ui.py#7"
+   ],
+   [
+    "入口状态",
+    "Kodomo_Full/game/ui_replay.rpy#25"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.12 补充 17 个回想包装的交叉验证。",
+  "warning": "仅验证已登记的脚本路径及本作 17 组回想入口。"
+ },
+ {
+  "kind": "function",
+  "key": "_StopSE",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_StopSE(通道)",
+  "effect": "停止通道 0 的音效。",
+  "contrast": "",
+  "source": "tools/chapter.py#72",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4468"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#724"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_WaitForStopOfSE",
+  "aliases": [],
+  "arity": 2,
+  "signature": "_WaitForStopOfSE(通道,模式)",
+  "effect": "优先按当前短音效时长和位置等待。播放设备尚未返回长度时，使用 Ogg 末页采样数和开始时刻。",
+  "contrast": "本作库未读取第二项。21 处直接调用均给 0，通道为 0 或 2。",
+  "source": "Kodomo_Full/game/full_commands.rpy#41",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4486"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#36"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#41"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#4486"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#149"
+   ],
+   [
+    "原作等待",
+    "work/full_c/Framework.bsc.c#4486"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。。补充全篇静态调用与主机隔离测试。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_Wait",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_Wait(毫秒)",
+  "effect": "等待给定毫秒，支持推进。",
+  "contrast": "",
+  "source": "tools/chapter.py#74",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#4860"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#168"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetTimeZone",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_SetTimeZone(时段)",
+  "effect": "写工作区 133。1 保持原色，2 和 3 分别读取 e 与 n 记录，用单色混合、分通道样条、膜色和加亮渲染立绘。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#125",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#5697"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#21"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#125"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Product.bsc.c#474"
+   ],
+   [
+    "计算与着色器",
+    "tools/full_tones.py#36"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 244 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_prInitializeSceneAndALL",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_prInitializeSceneAndALL(毫秒,遮罩,模式)",
+  "effect": "清理场景并按过渡时间淡出两路音乐、环境声、普通和独立语音以及各短音效。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#103",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Product.bsc.c#3936"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#17"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#103"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Product.bsc.c#3939"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 121 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_CLVBG",
+  "aliases": [],
+  "arity": 7,
+  "signature": "_CLVBG(毫秒,横,纵,景深,角度,千分比,预约)",
+  "effect": "按单槽或全组移除虚拟背景，重新露出原场景底图。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Framework.bsc.c#2950"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#64"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2901"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 1 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_118",
+  "aliases": [
+   "f_118",
+   "0x0118"
+  ],
+  "arity": 1,
+  "signature": "sys_::f_118(标题)",
+  "effect": "写入本章的存档标题。",
+  "contrast": "",
+  "source": "tools/full_build.py#160",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#16"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#16"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#24"
+   ],
+   [
+    "全篇生成器",
+    "tools/full_build.py#160"
+   ],
+   [
+    "显示适配",
+    "Kodomo_Full/game/ui_files.rpy#117"
+   ],
+   [
+    "分支回归",
+    "tests/files.rpy#952"
+   ]
+  ],
+  "status": "0.2.8 核对全篇原始存档名与中文显示。",
+  "warning": "保留原始存档字段，只在界面按本作标题及项目人名表映射显示。"
+ },
+ {
+  "kind": "native",
+  "key": "f_StoreValueToLocalWork",
+  "aliases": [],
+  "arity": 2,
+  "signature": "f_StoreValueToLocalWork(索引,值)",
+  "effect": "本章控制选择编号、时钟停留时间、插图参数。末次分支写入工作区 31。 全篇使用 31 至 36 汇总选择，条件跳转按源表达式保留，不按卡面颜色猜路线。",
+  "contrast": "",
+  "source": "tools/chapter.py#128",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#1852"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1856"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#90"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试。全篇 0.2.0 补充见全篇实现与回归。",
+  "warning": "适用于本作已出现的参数组合，未逐帧核对全部演出。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0e1",
+  "aliases": [
+   "0x00e1"
+  ],
+  "arity": 1,
+  "signature": "f_0e1(索引)",
+  "effect": "读取局部工作区。分支依据 100 中的一基结果。",
+  "contrast": "",
+  "source": "tools/chapter.py#196",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#81"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#292"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0e4",
+  "aliases": [
+   "0x00e4"
+  ],
+  "arity": 2,
+  "signature": "f_0e4(标志,值)",
+  "effect": "设定局部标志。0 与工作区 0 用于当前宏参数，230 用于理路的附加层。 全篇局部标志 111 至 114 决定后段分支，113 和 114 控制第 22、23 单卡选择。 回想入口还使用局部标志 100 置 1。",
+  "contrast": "",
+  "source": "tools/chapter.py#130",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/Custom.bsc.c#25"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#275"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/generated/pf_00com_19_5.rpy#66"
+   ],
+   [
+    "全篇回归",
+    "tests/full.rpy#386"
+   ],
+   [
+    "回想包装",
+    "work/disassembly/scenario/replay101.bsd#14"
+   ],
+   [
+    "标签解析",
+    "tools/replay_ui.py#7"
+   ],
+   [
+    "入口状态",
+    "Kodomo_Full/game/ui_replay.rpy#25"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试。全篇 0.2.0 补充见全篇实现与回归。 0.2.12 补充 17 个回想包装的交叉验证。",
+  "warning": "仅验证已登记的脚本路径及本作 17 组回想入口。"
+ },
+ {
+  "kind": "native",
+  "key": "f_ClearMessage",
+  "aliases": [],
+  "arity": 0,
+  "signature": "f_ClearMessage()",
+  "effect": "对白结束后隐藏文字层并执行场景控制。",
+  "contrast": "",
+  "source": "tools/chapter.py#75",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#159"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#201"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0f6",
+  "aliases": [
+   "0x00f6"
+  ],
+  "arity": 1,
+  "signature": "f_0f6(入口)",
+  "effect": "记录下一次 f_CallScript 的脚本入口。 回想包装将 __kaisouNN 指定给紧随的 f_0f3 跨脚本转移。",
+  "contrast": "",
+  "source": "tools/chapter.py#133",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#166"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#276"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ],
+   [
+    "回想包装",
+    "work/disassembly/scenario/replay101.bsd#14"
+   ],
+   [
+    "标签解析",
+    "tools/replay_ui.py#7"
+   ],
+   [
+    "入口状态",
+    "Kodomo_Full/game/ui_replay.rpy#25"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试 0.2.12 补充 17 个回想包装的交叉验证。",
+  "warning": "仅验证已登记的脚本路径及本作 17 组回想入口。"
+ },
+ {
+  "kind": "native",
+  "key": "f_CallScript",
+  "aliases": [],
+  "arity": 1,
+  "signature": "f_CallScript(脚本)",
+  "effect": "按先前入口分配到 macro_story、macro_chara 或 _GM。",
+  "contrast": "",
+  "source": "tools/chapter.py#136",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#167"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#277"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "native",
+  "key": "f_048",
+  "aliases": [
+   "0x0048"
+  ],
+  "arity": 4,
+  "signature": "f_048(缓冲区,索引,局部串,引用)",
+  "effect": "临时串只在右侧插画包装出现，此处实际分支固定使用 wel_4_d_1base。通用字符串操作待核。",
+  "contrast": "",
+  "source": "tools/chapter.py#168",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/_GM.bs5.c#407"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1254"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "StackAlloc",
+  "aliases": [],
+  "arity": 1,
+  "signature": "StackAlloc(字节数)",
+  "effect": "两处临时 256 字节缓冲区用于插图宏，移植在生成时按常量参数解析。",
+  "contrast": "",
+  "source": "tools/chapter.py#168",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#1253"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1311"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "SetBase",
+  "aliases": [],
+  "arity": 1,
+  "signature": "SetBase(基址)",
+  "effect": "结束 256 字节临时区，和前置 StackAlloc 配对。",
+  "contrast": "",
+  "source": "tools/chapter.py#168",
+  "evidence": [
+   [
+    "原始入口",
+    "work/scenario_c/00com_01.bs5.c#1255"
+   ],
+   [
+    "序章样本",
+    "work/scenario_c/00com_01.bs5.c#1313"
+   ],
+   [
+    "回归脚本",
+    "tests/device.rpy#212"
+   ]
+  ],
+  "status": "00com_01 整章，Ren’Py 8.6.2 PC 分支及回读测试",
+  "warning": "仅覆盖本章实际调用。未验证的模式不自动套用。"
+ },
+ {
+  "kind": "control",
+  "key": "__eyecatch1",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__eyecatch1()",
+  "effect": "日历幕间。按工作区 0 查 Custom 的场景、日期、模式和遮罩。 日历结束时同步还原黑底和显示槽。紧接对白的 yuzu05、07、09、21 仍依原作在黑底上显示。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#306",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#53"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_eyecatch.bs5.c#74"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "0.2.3 复核",
+    "Kodomo_Full/game/full_macros.rpy#306"
+   ]
+  ],
+  "status": "0.2.3 源码，按本作 BSD 与 Ren’Py 8.6.2 运行态复核。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_FSPR_P",
+  "aliases": [],
+  "arity": 11,
+  "signature": "_FSPR_P(槽,毫秒,横,纵,景深,增横,增纵,增深,角度,角增量,千分比)",
+  "effect": "外层向 _FSPR 补 1。指定单个精灵时 Framework 第 2161 行附近向 __FadeBS 固定传 0，立即提交，同批已有预约也会生效。整组清除保留独立预约参数。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#181",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#4107"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#2168"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#181"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 279 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "control",
+  "key": "__cutin_welL",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__cutin_welL()",
+  "effect": "独立框层 50 或 51。人物用立绘槽，直接图用精灵槽。前景优先级 52 或 53，原色绘制，并应用对应左右蒙版。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#89",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#4189"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#559"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#89"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#369"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_ChangeBGMVolume",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_ChangeBGMVolume(槽,音量,毫秒)",
+  "effect": "指定音乐通道在给定毫秒内变更音量。128 为本作标准音量。剧本增益和语音期间的 BGM 降音各用一层增益，语音停止仅解除临时降音。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#42",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#4763"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4113"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "移植通道",
+    "Kodomo_Full/game/ui_settings.rpy#102"
+   ],
+   [
+    "声音设置复测",
+    "tests/settings.rpy#1438"
+   ]
+  ],
+  "status": "全篇 0.2.9。Ren’Py 8.6.2 剧情和设置页回归，检查独立语音槽与音乐增益。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_PlaySSE",
+  "aliases": [],
+  "arity": 5,
+  "signature": "_PlaySSE(槽,资源,淡入毫秒,音量,模式)",
+  "effect": "启动循环环境音，参数给出通道、资源、淡入毫秒、音量、模式。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#17",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#4814"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4177"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_ChangeSSEVolume",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_ChangeSSEVolume(槽,音量,毫秒)",
+  "effect": "按毫秒渐变独立循环环境音通道的音量。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#38",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#4834"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4209"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeSSE",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_FadeSSE(槽,毫秒,等待)",
+  "effect": "停止指定循环环境音，第三项控制等待。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#28",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#5005"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4191"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_MBS",
+  "aliases": [],
+  "arity": 20,
+  "signature": "_MBS(角色,横,毫秒,纵,景深,增横,增纵,增深,角度,角增量,弧高,姿势,表情,逆透明度,透明增量,曲线一,曲线二,千分比,尺寸,预约)",
+  "effect": "按角色绑定槽计算坐标、倍率、反透明度、弧高和角度。旋转原点随立绘移动。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#154",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#9052"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#160"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#154"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#435"
+   ],
+   [
+    "旋转单位",
+    "work/fx_c_021/bsctrl._bp.bpd.c#725"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 23 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "msg_::f_15d",
+  "aliases": [],
+  "arity": 1,
+  "signature": "msg_::f_15d(设计号)",
+  "effect": "本作剧情发送 0 与 1，分别显示 SGMsgWnd800000 和 SGMsgWnd800100。可用资源另有 800200，对应设计号 2，限独立夹具验证。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#272",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#13365"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_02.bs5.c#1034"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#272"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#4924"
+   ],
+   [
+    "绘图",
+    "work/fx_c_021/bitmap._bp.bpd.c#1071"
+   ],
+   [
+    "窗口分派",
+    "Kodomo_Full/game/full_commands.rpy#149"
+   ],
+   [
+    "透明度",
+    "Kodomo_Full/game/ui_dialogue.rpy#325"
+   ],
+   [
+    "三张图",
+    "tests/dialogue.rpy#819"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。 0.2.15，Ren’Py 8.6.2 窗口设计切换和透明度检查。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__kaisou7",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__kaisou7()",
+  "effect": "9 槽白层由调用方淡出，8 槽以模式 4 滤色显示 ef_soft7。佳津美 5 月 8 日回忆里全屏背景位于 35，新立绘缺省优先级会被遮住。移植版在同批次这类回忆中把新增且未指定优先级的立绘置于 36，保持原有图层。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#146",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#25056"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#555"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#364"
+   ],
+   [
+    "绘制模式",
+    "work/fx_c_021/bsctrl._bp.bpd.c#417"
+   ],
+   [
+    "回忆的立绘",
+    "work/disassembly/scenario/katsumi08_0508.bsd#15239"
+   ],
+   [
+    "回忆背景",
+    "work/disassembly/scenario/katsumi08_0508.bsd#15271"
+   ],
+   [
+    "显式 36 层",
+    "work/disassembly/scenario/katsumi10_0511.bsd#259"
+   ],
+   [
+    "移植修正",
+    "Kodomo_Full/game/full_stage.rpy#339"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#146"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#284"
+   ]
+  ],
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "这是移植端对同批次遮挡的修正。原作未显式指定该处立绘层级，保留其他场景的默认排序。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2c6",
+  "aliases": [],
+  "arity": 5,
+  "signature": "grp_::f_2c6(槽,文件,毫秒,等待,延时)",
+  "effect": "保持卡片位置并切换图案。物理槽 14 按第 5 项延迟 4000 毫秒后过渡 300 毫秒。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#63",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_02.bsd#29351"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_02.bs5.c#2219"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#63"
+   ],
+   [
+    "原版复核",
+    "work/fx_c_021/scrgrp5._bp.bpd.c#1342"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 37 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_StopSSE",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_StopSSE(槽)",
+  "effect": "立即关闭指定环境音通道。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#28",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#1315"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4219"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_PlayVoice",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_PlayVoice(槽,语音,音量)",
+  "effect": "独立槽位按音量除以 128 后乘角色倍率。mix 走语音总线。本作 109 处紧接对话，其中 102 条合声、7 条特殊角色语音，槽 0 和 1 分别 106、3 次。保持指令原时序，用紧邻语句编号关联历史记录和重播，重播前仅停止同槽同文件。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#17",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#1863"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4540"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "移植通道",
+    "Kodomo_Full/game/full_commands.rpy#24"
+   ],
+   [
+    "声音设置复测",
+    "tests/settings.rpy#1438"
+   ],
+   [
+    "合声后正文",
+    "work/disassembly/scenario/00com_03.bsd#1874"
+   ],
+   [
+    "索引",
+    "tools/dialogue_ui.py#14"
+   ],
+   [
+    "重播",
+    "Kodomo_Full/game/ui_dialogue.rpy#90"
+   ],
+   [
+    "历史关联",
+    "Kodomo_Full/game/ui_history.rpy#17"
+   ],
+   [
+    "109 条重播",
+    "tests/dialogue.rpy#361"
+   ]
+  ],
+  "status": "全篇 0.2.9。Ren’Py 8.6.2 剧情和设置页回归，检查独立语音槽与音乐增益。 0.2.15，Ren’Py 8.6.2 全篇独立槽逐句检查。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__change1b",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__change1b()",
+  "effect": "与 change1 共享时序，终态表情改为 b01b。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#176",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#14847"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_gm.bs5.c#549"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__cutin_1R",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__cutin_1R()",
+  "effect": "独立框层 50 或 51。人物用立绘槽，直接图用精灵槽。前景优先级 52 或 53，原色绘制，并应用对应左右蒙版。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#89",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#15136"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#556"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#89"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#369"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__cutin_1L",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__cutin_1L()",
+  "effect": "独立框层 50 或 51。人物用立绘槽，直接图用精灵槽。前景优先级 52 或 53，原色绘制，并应用对应左右蒙版。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#89",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#15258"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#557"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#89"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#369"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2d9",
+  "aliases": [],
+  "arity": 1,
+  "signature": "grp_::f_2d9(蒙版)",
+  "effect": "为下一绘制项设置蒙版图。切入立绘取蒙版红色通道。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#153",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#15368"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_03.bs5.c#1088"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#153"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 51 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "control",
+  "key": "__kaisou6",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__kaisou6()",
+  "effect": "白层 9 由调用方淡出。图层 8 的 ef_sepia 与三帧 ef_soft6 按绘制模式 4 滤色。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#151",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#18136"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#554"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#151"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#358"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_CLSPR_P",
+  "aliases": [],
+  "arity": 6,
+  "signature": "_CLSPR_P(毫秒,横,纵,景深,角度,千分比)",
+  "effect": "批量清除精灵层，随下次提交生效。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_03.bsd#23638"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#2236"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 13 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_301",
+  "aliases": [],
+  "arity": 19,
+  "signature": "grp_::f_301(槽,文件,格式,参数三,横,纵,景深,原点横,原点纵,参数九,参数十,角度,参数十二,参数十三,模式,逆透明度,优先级,毫秒,等待)",
+  "effect": "19 项。第 15、16 项是混合模式和逆透明度，17 至 19 项为优先级、淡入毫秒、等待。KAcut 的模式 4 用滤色，逆透明度 32 的终值是 224/256。普通图片 selectframe 单独处理。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#164",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#2791"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_05.bs5.c#216"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "原版复核",
+    "work/fx_c_021/scrgrp4._bp.bpd.c#396"
+   ],
+   [
+    "叠加影片",
+    "work/disassembly/scenario/01see_22.bsd#16716"
+   ],
+   [
+    "混合",
+    "Kodomo_Full/game/full_commands.rpy#52"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#164"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#124"
+   ]
+  ],
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "只验证本作所用模式和实参。影片按同一播放时刻比较混合结果，未与 BGI 实机做整段逐帧同步。"
+ },
+ {
+  "kind": "control",
+  "key": "__change1",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__change1()",
+  "effect": "变身第一版本。两次光效、侧遮罩动画、白闪和衣服 3 的 b07b。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#176",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#2866"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_gm.bs5.c#548"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__ev002x",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__ev002x()",
+  "effect": "遮黑 50 毫秒后设置全局标志 151。背景和前景分别移动 1000 和 800 毫秒，遮黑层在 300 毫秒内淡出。第 4 槽以滤色、逆透明度 80 循环 8 秒，第 5 槽以加算、逆透明度 128 循环 0.8 秒。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#165",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#2994"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#546"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "原版演出",
+    "work/full_c/_GM.bs5.c#149"
+   ],
+   [
+    "纵向循环",
+    "work/full_c/_GM.bs5.c#155"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#165"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#244"
+   ]
+  ],
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "仅验证剧情中的调用。循环边界做 SDK 抽样，未与原引擎逐帧比对。"
+ },
+ {
+  "kind": "control",
+  "key": "__ev002x_out",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__ev002x_out()",
+  "effect": "移除纵向演出并切换到黑场。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#173",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#3027"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#547"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__ronpa",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__ronpa()",
+  "effect": "工作区 0 的正负决定方向。五条轨道按 2000 毫秒起始、6500 毫秒间隔，按原横纵和景深关键帧插值。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#120",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#5538"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#552"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#120"
+   ],
+   [
+    "原版复核",
+    "work/full_c/_GM.bs5.c#303"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2c3",
+  "aliases": [],
+  "arity": 14,
+  "signature": "grp_::f_2c3(槽,图像,参数二,横,纵,景深,弧高,角度,逆透明度,曲线一,曲线二,毫秒,等待,延时)",
+  "effect": "物理槽 0 至 9 为立绘，10 至 19 为精灵，20 和 21 为虚拟背景。26 和 27 对应两张卡片，保留多段规划。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#63",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#10529"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_05.bs5.c#773"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#63"
+   ],
+   [
+    "原版复核",
+    "work/fx_c_021/scrgrp5._bp.bpd.c#1214"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 38 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_33f",
+  "aliases": [],
+  "arity": 2,
+  "signature": "grp_::f_33f(槽,模式)",
+  "effect": "等待指定影片槽的剩余时长并清除该槽。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#161",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#10564"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_05.bs5.c#776"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__change2",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__change2()",
+  "effect": "反向换装，服装 1 和表情 d06b。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#176",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_05.bsd#11216"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_gm.bs5.c#550"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_120",
+  "aliases": [],
+  "arity": 1,
+  "signature": "sys_::f_120(开关)",
+  "effect": "输入许可控制快捷菜单。原剧情仅写入 1，移植端的关闭分支由隔离夹具验证。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#192",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_12.bsd#11111"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_12.bs5.c#777"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#192"
+   ],
+   [
+    "原版复核",
+    "work/fx_bpextra_021/scrsys._bp.bpd#2450"
+   ],
+   [
+    "权限表",
+    "work/title_ui/iconmngr._bp.bpd.c#937"
+   ],
+   [
+    "状态",
+    "Kodomo_Full/game/ui_dialogue.rpy#138"
+   ],
+   [
+    "正反测试",
+    "tests/dialogue.rpy#133"
+   ],
+   [
+    "灰态鼠标",
+    "tests/dialogue.rpy#722"
+   ],
+   [
+    "触屏",
+    "tests/dialogue.rpy#406"
+   ]
+  ],
+  "status": "0.2.18，BGI 1.616.3 序章与 Ren’Py 8.6.2 桌面及触屏变体抽查。",
+  "warning": "原版灰色图标可推进当前句，SDK 桌面在原位松开才推进。触控变体拦截灰色按钮和滑出取消，防止误触。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_121",
+  "aliases": [],
+  "arity": 1,
+  "signature": "sys_::f_121(开关)",
+  "effect": "跳读许可控制快进和快速跳转。原剧情仅写入 1，移植端的关闭分支由隔离夹具验证。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#193",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_12.bsd#11118"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_12.bs5.c#778"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#193"
+   ],
+   [
+    "原版复核",
+    "work/fx_bpextra_021/scrsys._bp.bpd#2522"
+   ],
+   [
+    "权限表",
+    "work/title_ui/iconmngr._bp.bpd.c#937"
+   ],
+   [
+    "状态",
+    "Kodomo_Full/game/ui_dialogue.rpy#138"
+   ],
+   [
+    "正反测试",
+    "tests/dialogue.rpy#133"
+   ],
+   [
+    "原句快读",
+    "tests/dialogue.rpy#957"
+   ]
+  ],
+  "status": "0.2.18，BGI 1.616.3 序章与 Ren’Py 8.6.2 桌面及触屏变体抽查。",
+  "warning": "序章原版与 SDK 实测，原句即时快读不点亮 SKIP 和 JUMP。完成语句再读回时才可跳读，历史跳回后停于打开历史的未完成句。开启允许跳过未读时另计。"
+ },
+ {
+  "kind": "control",
+  "key": "__OPMV",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__OPMV()",
+  "effect": "播放片头，更新全局 101、104。 依 macro_story L0489c 使用黑底清场，片头前后各等 1000 毫秒。清除上一幕精灵槽 5 的白幕，片后保留原作指定的黑底对白。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#335",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_12.bsd#11260"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_story.bs5.c#382"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "0.2.3 复核",
+    "Kodomo_Full/game/full_macros.rpy#335"
+   ],
+   [
+    "原始清场",
+    "work/full_c/macro_story.bs5.c#273"
+   ]
+  ],
+  "status": "0.2.3 源码，按本作 BSD 与 Ren’Py 8.6.2 运行态复核。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "native",
+  "key": "f_FadeSprite",
+  "aliases": [],
+  "arity": 3,
+  "signature": "f_FadeSprite(槽,毫秒,等待)",
+  "effect": "对指定引擎精灵槽执行淡出，本作剧情用于片段清理。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#63",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_12.bsd#17532"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_12.bs5.c#1245"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#63"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 4 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_prInitializeScene",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_prInitializeScene(毫秒,遮罩,模式)",
+  "effect": "清除场景、震动、指定存档缩略图、尺寸与雨效，保留音乐和服装。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#103",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_14_1.bsd#127"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Product.bsc.c#3907"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#103"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Product.bsc.c#3910"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 3 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2c1",
+  "aliases": [],
+  "arity": 20,
+  "signature": "grp_::f_2c1(槽,文件,参数二,横,纵,景深,参数六,运动,起横,起纵,起深,原点横,原点纵,角度,模式,逆透明度,优先级,毫秒,等待,参数十九)",
+  "effect": "按槽创建对象。本作 19_5 的 26 和 27 是上下选项卡，坐标相对画面中心。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#63",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_19_5.bsd#768"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/00com_19_5.bs5.c#61"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#63"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 2 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FadeSE",
+  "aliases": [],
+  "arity": 3,
+  "signature": "_FadeSE(槽,毫秒,等待)",
+  "effect": "指定短音效通道淡出，保留等待参数。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#28",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/00com_19_5.bsd#1119"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#4442"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_AddEXthumbnailToSavedata",
+  "aliases": [],
+  "arity": 9,
+  "signature": "_AddEXthumbnailToSavedata(图名,横,纵,逆透明度,原点横,原点纵,角度,倍率一,倍率二)",
+  "effect": "先清除 30 字节的附加图记录。零或空图名取消。保存时先把场景缩至 216×122，再将存在的透明补图覆盖到截图上。无文件保留截图。",
+  "contrast": "与恋想关系同为 9 项。485 处中 35 处取消，12 处原包缺同名文件，438 处有补图。原包缺图时仅显示存档截图。",
+  "source": "Kodomo_Full/game/full_commands.rpy#178",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_03.bsd#5569"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#5551"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "系统分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#6169"
+   ],
+   [
+    "缩图与合成",
+    "work/disassembly/sysprg/userdata._bp.bpd#714"
+   ],
+   [
+    "文件存在检查",
+    "work/disassembly/sysprg/userdata._bp.bpd#3297"
+   ],
+   [
+    "叠加绘制",
+    "work/disassembly/sysprg/userdata._bp.bpd#3445"
+   ],
+   [
+    "存档槽",
+    "Kodomo_Full/game/full_stage.rpy#36"
+   ],
+   [
+    "专项测试",
+    "tests/events.rpy#16"
+   ],
+   [
+    "本作实参与恋想关系 VM 对照",
+    "tools/reuse_probe.py#84"
+   ],
+   [
+    "存读档卡片",
+    "Kodomo_Full/game/ui_files.rpy#518"
+   ],
+   [
+    "复制附加图测试",
+    "tests/files.rpy#952"
+   ]
+  ],
+  "status": "0.2.2 全篇事件资源。九组路径回放和 Ren’Py 8.6.2 专项验证。。补充全篇静态调用与主机隔离测试。",
+  "warning": "485 处均使用 0,0,0,-1,-1,0,10000,10000。移植只处理该组默认变换。非等比倍率轴序待核。"
+ },
+ {
+  "kind": "function",
+  "key": "_CLSPR",
+  "aliases": [],
+  "arity": 7,
+  "signature": "_CLSPR(毫秒,横,纵,景深,角度,千分比,预约)",
+  "effect": "立即发起整组精灵淡出。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_04.bsd#6320"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#2130"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 1 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "control",
+  "key": "_ビクッ",
+  "aliases": [],
+  "arity": 0,
+  "signature": "_ビクッ()",
+  "effect": "与双下划线入口分开，等待五段震动完成。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#143",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_05.bsd#1600"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_chara.bs5.c#87"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#143"
+   ],
+   [
+    "原版复核",
+    "work/full_c/macro_chara.bs5.c#36"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_QSPR",
+  "aliases": [],
+  "arity": 5,
+  "signature": "_QSPR(精灵,强度,方向,次数,预约)",
+  "effect": "对既有立绘或精灵执行分段震动，强度加一，速度 250，方向按调用，计数乘六。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#229",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_06.bsd#5119"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#2246"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#229"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1298"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 4 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_DSPR",
+  "aliases": [],
+  "arity": 19,
+  "signature": "_DSPR(槽,文件,横,纵,景深,毫秒,起横,起纵,起深,原点横,原点纵,角度,模式,逆透明度,过渡遮罩,过渡模式,优先级,千分比,预约)",
+  "effect": "显示指定图层，使用简化参数表中的透明度、深度和缩放。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#94",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_14.bsd#652"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#1754"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#94"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 15 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_Recollect_OFF",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_Recollect_OFF(回想号)",
+  "effect": "工作区 49 清零，全局标志 100 加回想编号置一。普通剧情继续，仅在回想模式中退出。回放在自身上下文中终止，不重复写入已经置一的解锁标志。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#276",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_16_H01.bsd#12798"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Product.bsc.c#4019"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#276"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Product.bsc.c#4019"
+   ],
+   [
+    "回想终点",
+    "Kodomo_Full/game/full_tracks.rpy#276"
+   ],
+   [
+    "回放隔离",
+    "Kodomo_Full/game/ui_replay.rpy#25"
+   ],
+   [
+    "逐项对照",
+    "tools/replay_audit.py#25"
+   ]
+  ],
+  "status": "0.2.12 SDK 已逐项比较 17 组与四条主线的 9422 条语句。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_20e",
+  "aliases": [],
+  "arity": 1,
+  "signature": "grp_::f_20e(p0)",
+  "effect": "当前场次解除影片层。仅验证实参 0。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#168",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_17.bsd#2305"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/01see_17.bs5.c#201"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_QBS",
+  "aliases": [],
+  "arity": 5,
+  "signature": "_QBS(角色,强度,方向,次数,预约)",
+  "effect": "对既有立绘或精灵执行分段震动，强度加一，速度 250，方向按调用，计数乘六。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#229",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_25.bsd#8203"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#1259"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#229"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#1298"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 3 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "control",
+  "key": "__staffroll",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__staffroll()",
+  "effect": "开始播放 BGM052 并置全局 102。实际滚动随后在 main_end 触发。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#355",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_29_epi.bsd#2351"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_story.bs5.c#378"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__main_end",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__main_end()",
+  "effect": "按路线记录结局，四线通关置全局 17，按音乐时间切换四幅背景和片尾字幕。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#392",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/01see_29_epi.bsd#2447"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_story.bs5.c#379"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__雨",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__雨()",
+  "effect": "雨滴效果 400 毫秒淡入，粒子轨迹近似。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#161",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/katsumi07_0507.bsd#85"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#575"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "_QBS_P",
+  "aliases": [],
+  "arity": 4,
+  "signature": "_QBS_P(角色,强度,方向,次数)",
+  "effect": "按物理槽暂存参数，到下一批次提交再启动，同时清除工作区 155 加槽号。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#240",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/mic0502.bsd#934"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#1288"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#240"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#4707"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 4 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "function",
+  "key": "_FVBG",
+  "aliases": [],
+  "arity": 8,
+  "signature": "_FVBG(毫秒,横,纵,景深,角度,槽,千分比,预约)",
+  "effect": "按单槽或全组移除虚拟背景，重新露出原场景底图。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_rensou.rpy#177",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/mic0512.bsd#9368"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/Framework.bsc.c#2901"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_rensou.rpy#177"
+   ],
+   [
+    "原版复核",
+    "work/full_c/Framework.bsc.c#2901"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 1 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_310",
+  "aliases": [],
+  "arity": 19,
+  "signature": "grp_::f_310(槽,文件,格式,参数三,横,纵,景深,原点横,原点纵,参数九,参数十,参数十一,参数十二,模式,逆透明度,优先级,毫秒,等待,参数十八)",
+  "effect": "19 项。第 14、15 项为混合模式和逆透明度，16 至 18 项为优先级、淡入毫秒、等待。KAcut_kaeru.bm 以模式 1 加算、逆透明度 0、优先级 55 显示。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_commands.rpy#164",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/mic0524.bsd#8856"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/mic0524.bs5.c#595"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "原版复核",
+    "work/fx_c_021/scrgrp6._bp.bpd.c#226"
+   ],
+   [
+    "加算",
+    "Kodomo_Full/game/full_commands.rpy#66"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_commands.rpy#164"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#124"
+   ]
+  ],
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "只验证本作所用模式和实参。影片按同一播放时刻比较混合结果，未与 BGI 实机做整段逐帧同步。第 19 项的其他用途未确认。"
+ },
+ {
+  "kind": "control",
+  "key": "__驚き",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__驚き()",
+  "effect": "向下一批立绘运动预约 250 毫秒、弧高负 30、曲线 11 的弹跳。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#142",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/yuzu01.bsd#10372"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/macro_chara.bs5.c#89"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#142"
+   ],
+   [
+    "原版复核",
+    "work/full_c/macro_chara.bs5.c#44"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作原始参数与 PC 回归核对。",
+  "warning": "仅限本作取值。涉及连续动画、混合和同步的项目仍需逐帧复核。"
+ },
+ {
+  "kind": "control",
+  "key": "__flash_short",
+  "aliases": [],
+  "arity": 0,
+  "signature": "__flash_short()",
+  "effect": "白闪，80 毫秒进入，停 30 毫秒，150 毫秒退出。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_macros.rpy#155",
+  "evidence": [
+   [
+    "原脚本",
+    "work/disassembly/scenario/yuzu16_H.bsd#8471"
+   ],
+   [
+    "本作反编译入口或调用",
+    "work/full_c/_GM.bs5.c#563"
+   ],
+   [
+    "PC 回归",
+    "tests/full.rpy#166"
+   ]
+  ],
+  "status": "全篇 0.2.0。Ren’Py 8.6.2 对照脚本与路径测试，效果详见条目。",
+  "warning": "仅按本作剧情中的实参验证。计划动画、滤镜和原生系统控制仍需与 BGI 实机复核。"
+ },
+ {
+  "kind": "function",
+  "key": "__getDefinedBustshotNumber",
+  "aliases": [],
+  "arity": 1,
+  "signature": "__getDefinedBustshotNumber(角色)",
+  "effect": "查询工作区 230 至 239，返回物理槽 0 至 9。未找到返回负一。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#28",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#5885"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__getUndefinedBustshotNumber",
+  "aliases": [],
+  "arity": 1,
+  "signature": "__getUndefinedBustshotNumber(角色)",
+  "effect": "优先复用已绑定槽，否则按升序分配首个空槽。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#28",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#5855"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__BSTimeZoneSetting",
+  "aliases": [],
+  "arity": 2,
+  "signature": "__BSTimeZoneSetting(模式,图层)",
+  "effect": "读取工作区 133，值 2 和 3 分别使图层使用 EVDB 的 e 与 n。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#90",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Product.bsc.c#474"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__ZToMag",
+  "aliases": [],
+  "arity": 1,
+  "signature": "__ZToMag(景深)",
+  "effect": "Z 为正时缩放千分比为 640000 除以 640 加 Z 的和。非正时线性放大。取整数。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#87",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#6507"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__MagToZ",
+  "aliases": [],
+  "arity": 1,
+  "signature": "__MagToZ(千分比)",
+  "effect": "大于等于 1000 时按 640 线性求景深，小于 1000 时分母为实际倍率。 在预约立绘、精灵和虚拟背景的适配层中以整数 Z 恢复 16.16 倍率，保留小数精度。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#84",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#6524"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "倍率还原",
+    "Kodomo_Full/game/full_rensou.rpy#25"
+   ]
+  ],
+  "status": "全篇 0.2.2 工程修订。Ren’Py 8.6.2 Windows 隔离运行与本作 BSD 对照。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__QuakeBS",
+  "aliases": [],
+  "arity": 5,
+  "signature": "__QuakeBS(槽,强度,方向,次数,预约)",
+  "effect": "预约时将四项打包到工作区 155 加槽号，提交后清零。即时执行速度 250，强度加一，次数乘六。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#240",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#1298"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "_ChangeColorOfMessageWindow",
+  "aliases": [],
+  "arity": 1,
+  "signature": "_ChangeColorOfMessageWindow(框编号)",
+  "effect": "转交 msg_::f_15d，切换消息框设计编号。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#272",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#4924"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__getandsetRealPriorityBS",
+  "aliases": [],
+  "arity": 2,
+  "signature": "__getandsetRealPriorityBS(物理槽,指定层级)",
+  "effect": "沿用绑定层级或取工作区 101 至 110 最大值加一，空组从 11 开始。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#49",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#6408"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__getandsetRealPrioritySPR",
+  "aliases": [],
+  "arity": 2,
+  "signature": "__getandsetRealPrioritySPR(物理槽,指定层级)",
+  "effect": "工作区 111 至 120，空组从 31 开始。上限 127。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#49",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#6441"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__getandsetRealPriorityVBG",
+  "aliases": [],
+  "arity": 2,
+  "signature": "__getandsetRealPriorityVBG(物理槽,指定层级)",
+  "effect": "工作区 121 至 122，空组从 3 开始。原背景与虚拟背景分别保存。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#49",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#6474"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__MoveBS",
+  "aliases": [],
+  "arity": 12,
+  "signature": "__MoveBS(槽,横,毫秒,纵,景深,角度,弧高,文件,逆透明度,曲线一,曲线二,预约)",
+  "effect": "原生 f_2c3 前弧高反号。采用恋想关系的 16.16 缓动和路径中点算法。景深、透明度与角度分别求值。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#253",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#510"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__DrawBS",
+  "aliases": [],
+  "arity": 16,
+  "signature": "__DrawBS(槽,文件,横,纵,景深,毫秒,起横,起纵,起深,原点横,原点纵,角度,模式,逆透明度,优先级,预约)",
+  "effect": "起点缺省时沿用目标，显式起点参与插值。逆透明度限制在 0 至 256。 新建带入场坐标的图层从逆透明度 256 起始。同批运动和换图时保留上一个差分做过渡。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#251",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Framework.bsc.c#242"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ],
+   [
+    "提交与图层写回",
+    "Kodomo_Full/game/full_stage.rpy#251"
+   ],
+   [
+    "差分并行动画",
+    "Kodomo_Full/game/full_stage.rpy#196"
+   ]
+  ],
+  "status": "全篇 0.2.2 工程修订。Ren’Py 8.6.2 Windows 隔离运行与本作 BSD 对照。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2ec",
+  "aliases": [],
+  "arity": 3,
+  "signature": "grp_::f_2ec(色调记录,参数一,图层)",
+  "effect": "Product 传入 e 或 n，参数一固定负一。scrgrp6 按键选择图层色调。",
+  "contrast": "",
+  "source": "tools/full_tones.py#45",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/Product.bsc.c#488"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ],
+   [
+    "BP 入口",
+    "work/fx_c_021/scrgrp6._bp.bpd.c#445"
+   ]
+  ],
+  "status": "全篇 0.2.1，按本作使用的参数复核。",
+  "warning": "只记录本作 1.616.3 的调用。时间插值和随机方向未做逐帧等价验证。"
+ },
+ {
+  "kind": "native",
+  "key": "f_StartShakingOfBustshot",
+  "aliases": [],
+  "arity": 7,
+  "signature": "f_StartShakingOfBustshot(物理槽,速度,强度,衰减,方向,段数,等待)",
+  "effect": "从工作区 80 或直接槽号取图层。周期为 4 毫秒乘以 257 减速度的差。零段持续执行。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_tracks.rpy#125",
+  "evidence": [
+   [
+    "本作定义或调用",
+    "work/full_c/macro_chara.bs5.c#58"
+   ],
+   [
+    "演出测试",
+    "tests/full_render.rpy#117"
+   ],
+   [
+    "图层摇晃",
+    "work/fx_c_021/scrgrp1._bp.bpd.c#334"
+   ],
+   [
+    "运动时钟",
+    "work/fx_c_021/mtnmngr._bp.bpd.c#152"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_tracks.rpy#125"
+   ],
+   [
+    "剧情调用核对",
+    "tools/test_motion.py#10"
+   ]
+  ],
+  "status": "全篇源码，经 Ren’Py 8.6.2 九组路线与补充批次覆盖，本命令共 75 处。",
+  "warning": "仅覆盖本作实际参数。SDK 自动化和抽帧结果不代表与 BGI 全篇逐帧相同。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_13e",
+  "aliases": [
+   "0x013e",
+   "f_13e"
+  ],
+  "arity": 9,
+  "signature": "sys_::f_13e(图名,横,纵,逆透明度,原点横,原点纵,角度,倍率一,倍率二)",
+  "effect": "先清除 30 字节的附加图记录。零或空图名取消。保存时先把场景缩至 216×122，再将存在的透明补图覆盖到截图上。无文件保留截图。",
+  "source": "Kodomo_Full/game/full_commands.rpy#172",
+  "evidence": [
+   [
+    "库包装",
+    "work/full_c/Framework.bsc.c#5554"
+   ],
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#526"
+   ],
+   [
+    "写记录",
+    "work/fx_bpextra_021/scrsys._bp.bpd#6169"
+   ],
+   [
+    "读记录",
+    "work/disassembly/sysprg/userdata._bp.bpd#738"
+   ],
+   [
+    "保存",
+    "work/disassembly/sysprg/userdata._bp.bpd#3445"
+   ],
+   [
+    "移植叠图",
+    "Kodomo_Full/game/full_stage.rpy#40"
+   ]
+  ],
+  "status": "本作 1.616.3 系统 BP 取证及全篇 0.2.2 数据核对。",
+  "warning": "485 处均使用 0,0,0,-1,-1,0,10000,10000。移植只处理该组默认变换。非等比倍率轴序待核。",
+  "contrast": "本作与命运线上的φ同为九参，本作实参横纵均为 0，读取时先对缩小后的场景图做合成。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_40a",
+  "aliases": [
+   "0x040a",
+   "f_40a"
+  ],
+  "arity": 6,
+  "signature": "grp_::f_40a(模式,缩略图序号,缩略图名,内容数,内容名数组,有效性数组)",
+  "effect": "原 BP 登记缩略图和内容数组。完整静态映射有 126 组，ET、HT、ST、BT 分别对应 242、399、46、73 个 EV、HV、SD、BG 项。保留每组内的原始顺序。 消费者只把有效成员复制到条目内容区，写入有效数量和可用标志。原表索引不重排。外框内偏移 4 像素显示缩略图，悬停和按下层偏移 3 像素。",
+  "source": "tools/import_events.py#63",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#414"
+   ],
+   [
+    "消费者",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3591"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForGallery.bsd#2146"
+   ],
+   [
+    "索引查询",
+    "Kodomo_Full/game/full_stage.rpy#72"
+   ],
+   [
+    "全篇实现",
+    "tools/import_events.py#63"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#265"
+   ],
+   [
+    "分组与解锁",
+    "Kodomo_Full/game/ui_cg_index.rpy#19"
+   ],
+   [
+    "已显示图名",
+    "Kodomo_Full/game/full_stage.rpy#192"
+   ],
+   [
+    "例外标志",
+    "work/disassembly/scenario/SetupForGallery.bsd#14500"
+   ],
+   [
+    "自然通关回归",
+    "tests/title.rpy#355"
+   ],
+   [
+    "压缩列表",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3728"
+   ],
+   [
+    "敏感性",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3799"
+   ],
+   [
+    "缩略图三态",
+    "work/title_ui/omakecg._bp.bpd.c#935"
+   ],
+   [
+    "SD 白底",
+    "work/title_ui/omakecg._bp.bpd.c#457"
+   ],
+   [
+    "高图平移",
+    "work/title_ui/omakecg._bp.bpd#1745"
+   ],
+   [
+    "背景起点",
+    "work/title_ui/omakecg._bp.bpd.c#521"
+   ],
+   [
+    "拖放",
+    "work/title_ui/omakecg._bp.bpd.c#709"
+   ],
+   [
+    "浏览",
+    "Kodomo_Full/game/ui_cg_index.rpy#44"
+   ],
+   [
+    "测试",
+    "tests/cgview.rpy#168"
+   ]
+  ],
+  "status": "0.2.7 已接入六个 CG 分类，Ren’Py 8.6.2 SDK 验证入口、差分筛选、翻页和自然通关后重启。 0.2.14，Ren’Py 8.6.2 复核本作 CG 页。四线自然进度可看 126 组共 740 张，剩余 20 张仅用隔离夹具测试。",
+  "warning": "移植版根据本版本记录的已显示图名筛选，et002 单看标志 151。旧版未记录的图名无法回填，未导入原作 GDB。",
+  "contrast": ""
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_40b",
+  "aliases": [
+   "0x040b",
+   "f_40b"
+  ],
+  "arity": 4,
+  "signature": "grp_::f_40b(序号,缩略图名,回想脚本名,有效性)",
+  "effect": "登记回想缩略图。由全局标志决定脚本是否可用，17 个条目中 replay301 和 replay302 共用 ht301。",
+  "source": "tools/import_events.py#80",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#421"
+   ],
+   [
+    "消费者",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3838"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForReplay.bsd#45"
+   ],
+   [
+    "目录",
+    "Kodomo_Full/game/ui_replay.rpy#9"
+   ],
+   [
+    "资格",
+    "Kodomo_Full/game/ui_replay.rpy#19"
+   ],
+   [
+    "锁定和翻页",
+    "Kodomo_Full/game/ui_replay.rpy#162"
+   ],
+   [
+    "单项验证",
+    "tests/replay.rpy#281"
+   ]
+  ],
+  "status": "0.2.12 依据本作原始顺序 4、5、4、4 排列，SDK 隔离测试 17 个标志及全部回放。",
+  "warning": "各组按剧情标志独立解锁，不依赖 CG 已显示表。两组缩略图重复也保留不同入口。",
+  "contrast": "与恋想关系同为四参数，本作名称和组号取自 SetupForReplay 的 17 次登记。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_40f",
+  "aliases": [
+   "0x040f",
+   "f_40f"
+  ],
+  "arity": 3,
+  "signature": "grp_::f_40f(有效性输出数组,数量,内容名数组)",
+  "effect": "逐项将名称转小写，查询 GDB 字符串表成员关系，以 4 字节步长写入有效性数组。 本作 SetupForMusic 的 26 次单项查询传相同的输入和输出基址，仅改写第 0 项。第 1 至 25 项保持初值 1。 CG 的 125 次查询按成员独立写回，et002 的唯一成员使用全局标志 151，绕过该查询。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#5336",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#477"
+   ],
+   [
+    "GDB 查询",
+    "work/fx_bpextra_021/scrsys._bp.bpd#5409"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForGallery.bsd#2134"
+   ],
+   [
+    "分组与解锁",
+    "Kodomo_Full/game/ui_cg_index.rpy#19"
+   ],
+   [
+    "已显示图名",
+    "Kodomo_Full/game/full_stage.rpy#192"
+   ],
+   [
+    "例外标志",
+    "work/disassembly/scenario/SetupForGallery.bsd#14500"
+   ],
+   [
+    "自然通关回归",
+    "tests/title.rpy#355"
+   ],
+   [
+    "初始化",
+    "work/disassembly/scenario/SetupForMusic.bsd#39"
+   ],
+   [
+    "第 1 次查询",
+    "work/disassembly/scenario/SetupForMusic.bsd#72"
+   ],
+   [
+    "第 26 次查询",
+    "work/disassembly/scenario/SetupForMusic.bsd#722"
+   ],
+   [
+    "音乐解锁",
+    "Kodomo_Full/game/ui_music.rpy#20"
+   ],
+   [
+    "隔离条件测试",
+    "tests/music.rpy#274"
+   ],
+   [
+    "独立开关",
+    "work/disassembly/scenario/SetupForGallery.bsd#14501"
+   ],
+   [
+    "表格还原",
+    "tools/cgview_audit.py#12"
+   ],
+   [
+    "进度正反例",
+    "tests/cgview.rpy#257"
+   ],
+   [
+    "冷启动",
+    "tests/cgview.rpy#630"
+   ]
+  ],
+  "status": "0.2.7 已接入六个 CG 分类，Ren’Py 8.6.2 SDK 验证入口、差分筛选、翻页和自然通关后重启。 0.2.11 复核音乐查询，隔离进度测试标题曲以外的未播放曲目。 0.2.14，Ren’Py 8.6.2 复核本作 CG 页。四线自然进度可看 126 组共 740 张，剩余 20 张仅用隔离夹具测试。",
+  "warning": "移植版根据本版本记录的已显示图名筛选，et002 单看标志 151。旧版未记录的图名无法回填，未导入原作 GDB。 音乐页首项使用 Ren’Py 已播放记录，两首歌曲直接用剧情标志。",
+  "contrast": "与学王、命运线上的φ相同，写回有效性。本作未直接复制字符串到输出数组。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_260",
+  "aliases": [
+   "0x0260",
+   "f_260"
+  ],
+  "arity": 3,
+  "signature": "grp_::f_260(模式,横,纵)",
+  "effect": "模式 0 时，源矩形左上角取图像尺寸减 1280×720 后分别算术右移一位，再加横纵参数。 取景规则同时适用于首章、长图和零原点全屏底图。",
+  "contrast": "",
+  "source": "work/disassembly/sysprg/scrgrp3._bp.bpd#5942",
+  "evidence": [
+   [
+    "裁切",
+    "work/disassembly/sysprg/scrgrp3._bp.bpd#171"
+   ],
+   [
+    "背景应用",
+    "work/disassembly/sysprg/scrgrp3._bp.bpd#531"
+   ],
+   [
+    "上层传值",
+    "work/full_c/Framework.bsc.c#3552"
+   ],
+   [
+    "实参验证",
+    "tools/reuse_probe.py#160"
+   ],
+   [
+    "本作场景定位",
+    "Kodomo_Full/game/full_stage.rpy#238"
+   ]
+  ],
+  "status": "全篇 0.2.2 工程修订。Ren’Py 8.6.2 Windows 隔离运行与本作 BSD 对照。",
+  "warning": "仅核模式 0。源矩形坐标转为显示坐标需取反。"
+ },
+ {
+  "kind": "native",
+  "key": "f_PlaySE",
+  "aliases": [
+   "0x01a0",
+   "f_1a0",
+   "snd_::f_1a0"
+  ],
+  "arity": 4,
+  "signature": "f_PlaySE(通道,资源,音量,声像)",
+  "effect": "本作七项 _PlaySE 在次数为零时调用此四项原生命令。",
+  "contrast": "",
+  "source": "work/full_c/Framework.bsc.c#4414",
+  "evidence": [
+   [
+    "库入口",
+    "work/full_c/Framework.bsc.c#4405"
+   ]
+  ],
+  "status": "原作静态核对，相关上层调用另见主机测试。",
+  "warning": "仅静态确认，次数为 1 至 8 走另一原生命令。"
+ },
+ {
+  "kind": "function",
+  "key": "_GetDB",
+  "aliases": [],
+  "arity": 4,
+  "signature": "_GetDB(键0,键1,键2,键3)",
+  "effect": "以四元键查询 StringsDB，传给 f_0ec 的第一项为输出地址。",
+  "contrast": "",
+  "source": "work/full_c/Function.bsc.c#322",
+  "evidence": [
+   [
+    "本作字符表",
+    "tools/reuse_probe.py#165"
+   ]
+  ],
+  "status": "原作静态核对，相关上层调用另见主机测试。",
+  "warning": "角色索引需按本作重新读取。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0ec",
+  "aliases": [
+   "0x00ec"
+  ],
+  "arity": 5,
+  "signature": "f_0ec(输出地址,键0,键1,键2,键3)",
+  "effect": "将 StringsDB 指定四元键的字符串写至输出地址。角色表以 (0,0,角色号,0 或 1) 对应名字或资源代号。",
+  "contrast": "",
+  "source": "work/full_c/Function.bsc.c#327",
+  "evidence": [
+   [
+    "本作字符表",
+    "tools/reuse_probe.py#165"
+   ]
+  ],
+  "status": "原作静态核对，相关上层调用另见主机测试。",
+  "warning": "实测角色表读取，其他键域需单独核对。"
+ },
+ {
+  "kind": "function",
+  "key": "__setSchedulingFlagOfBSControl",
+  "aliases": [],
+  "arity": 2,
+  "signature": "__setSchedulingFlagOfBSControl(原生槽,预约)",
+  "effect": "预约置工作区 177 对应位，提交及场景初始化归零。立绘 0 至 9，精灵 10 至 19，虚拟背景 20 至 21。",
+  "contrast": "与恋想关系一致。",
+  "warning": "移植侧只在本次适配的预约入口记录位图。",
+  "source": "Kodomo_Full/game/full_stage.rpy#386",
+  "evidence": [
+   [
+    "本作原库",
+    "work/full_c/Framework.bsc.c#1600"
+   ],
+   [
+    "原作归零",
+    "work/full_c/Framework.bsc.c#4843"
+   ],
+   [
+    "恋想关系 VM 原始实参",
+    "tools/test_staging.py#46"
+   ],
+   [
+    "PC 专项",
+    "tests/staging.rpy#72"
+   ]
+  ],
+  "status": "本作原库、跨作 VM 与 PC 专项验证。"
+ },
+ {
+  "kind": "function",
+  "key": "__makeFileName",
+  "aliases": [],
+  "arity": 11,
+  "signature": "__makeFileName(角色,姿势,表情,尺寸,七个输出)",
+  "effect": "Framework 转给本作 _prMakeFileName，靠输出指针传递文件名。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#92",
+  "evidence": [
+   [
+    "本作入口",
+    "work/full_c/Framework.bsc.c#5844"
+   ],
+   [
+    "普通立绘",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "预约立绘",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "手臂选择",
+    "work/full_c/Product.bsc.c#445"
+   ],
+   [
+    "渲染顺序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "像素验证",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "按本作立绘调用还原。没有独立验证未用的 bx 层、非默认参数和其他版本的入口。"
+ },
+ {
+  "kind": "function",
+  "key": "_prMakeFileName",
+  "aliases": [],
+  "arity": 11,
+  "signature": "_prMakeFileName(角色,姿势,表情,尺寸,七个输出)",
+  "effect": "尺寸决定 L_ 或 LL_ 前缀，衣服和姿势组成主干。分别输出 base、表情、ax1、bx1、前景 ax1、bx2、ax3。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#92",
+  "evidence": [
+   [
+    "本作入口",
+    "work/full_c/Product.bsc.c#11"
+   ],
+   [
+    "普通立绘",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "预约立绘",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "手臂选择",
+    "work/full_c/Product.bsc.c#445"
+   ],
+   [
+    "渲染顺序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "像素验证",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "按本作立绘调用还原。没有独立验证未用的 bx 层、非默认参数和其他版本的入口。"
+ },
+ {
+  "kind": "function",
+  "key": "_StructBustshot",
+  "aliases": [],
+  "arity": 11,
+  "signature": "_StructBustshot(角色槽,底图,表情,普通手臂,bx1,前景手臂,bx2,附加层,三项位置参数)",
+  "effect": "由槽0到6依次放入 bx2、bx1、底图、普通手臂、表情、前景手臂、附加层，跳过空名称。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#77",
+  "evidence": [
+   [
+    "本作入口",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "普通立绘",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "预约立绘",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "手臂选择",
+    "work/full_c/Product.bsc.c#445"
+   ],
+   [
+    "渲染顺序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "像素验证",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "按本作立绘调用还原。没有独立验证未用的 bx 层、非默认参数和其他版本的入口。"
+ },
+ {
+  "kind": "function",
+  "key": "_StructBustshotForPlanning",
+  "aliases": [],
+  "arity": 12,
+  "signature": "_StructBustshotForPlanning(角色槽,预约序号,七个部件,三项位置参数)",
+  "effect": "部件次序与普通绘制相同。预约序号不改变表情与手臂的层级。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#77",
+  "evidence": [
+   [
+    "本作入口",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "普通立绘",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "预约立绘",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "手臂选择",
+    "work/full_c/Product.bsc.c#445"
+   ],
+   [
+    "渲染顺序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "像素验证",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "按本作立绘调用还原。没有独立验证未用的 bx 层、非默认参数和其他版本的入口。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_2d6",
+  "aliases": [
+   "f_2d6",
+   "0x02d6"
+  ],
+  "arity": 12,
+  "signature": "grp_::f_2d6(部件槽,图名,三个继承参数,0,0,0,10000,10000,-1,0)",
+  "effect": "本作 Product 的分层组装入口。按部件槽合成，普通 ax1 槽3，表情槽4，捂脸手臂槽5。",
+  "contrast": "",
+  "source": "Kodomo_Full/game/full_stage.rpy#77",
+  "evidence": [
+   [
+    "本作入口",
+    "work/full_c/Product.bsc.c#181"
+   ],
+   [
+    "普通立绘",
+    "work/full_c/Product.bsc.c#165"
+   ],
+   [
+    "预约立绘",
+    "work/full_c/Product.bsc.c#196"
+   ],
+   [
+    "手臂选择",
+    "work/full_c/Product.bsc.c#445"
+   ],
+   [
+    "渲染顺序",
+    "Kodomo_Full/game/full_stage.rpy#77"
+   ],
+   [
+    "像素验证",
+    "tests/face.rpy#81"
+   ]
+  ],
+  "status": "0.2.4。核对 1,900 种组合的合成次序，另测佳津美、真央子共 420 种组合的实机像素。",
+  "warning": "按本作立绘调用还原。没有独立验证未用的 bx 层、非默认参数和其他版本的入口。"
+ },
+ {
+  "kind": "function",
+  "key": "__inf_bg",
+  "aliases": [
+   "Custom.__inf_bg"
+  ],
+  "arity": 8,
+  "signature": "__inf_bg(槽,周期毫秒,延迟,横向距离,纵向距离,方向,控制值,首段毫秒)",
+  "contrast": "恋想关系由 Custom 原库执行同名 8 项函数。本作按 _GM 三处实际参数在两个演出中实现，未扩展其余方向。",
+  "evidence": [
+   [
+    "原始函数",
+    "work/full_c/Custom.bsc.c#1151"
+   ],
+   [
+    "横向调用",
+    "work/full_c/_GM.bs5.c#146"
+   ],
+   [
+    "纵向调用",
+    "work/full_c/_GM.bs5.c#155"
+   ],
+   [
+    "横移实现",
+    "Kodomo_Full/game/story.rpy#71"
+   ],
+   [
+    "全篇实现",
+    "Kodomo_Full/game/full_macros.rpy#245"
+   ],
+   [
+    "SDK 采样",
+    "tests/cg.rpy#244"
+   ]
+  ],
+  "source": "Kodomo_Full/game/full_macros.rpy#245",
+  "effect": "Custom 用 8 项建立循环运动，首段为负时取整周期。方向 5 沿纵轴向下，方向 7 沿横轴向左。ev002x 的两层在 800、8000 毫秒内分别移动 2000、1000 像素，ev101x 的第 7 槽横移周期 100000 毫秒。",
+  "status": "全篇 0.2.6，Ren’Py 8.6.2 SDK 对照原脚本与渲染采样。",
+  "warning": "仅验证剧情中的调用。循环边界做 SDK 抽样，未与原引擎逐帧比对。第七项与本作三次调用的逆透明度一致，未独立确认通用语义。只适配这三次调用，横向按可用宽度移动 2560 像素，原参数为 2562。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_400",
+  "aliases": [
+   "0x0400",
+   "f_400"
+  ],
+  "arity": 1,
+  "signature": "grp_::f_400(模式编号)",
+  "effect": "调用公共例程 L01a4b，校验模式编号及鉴赏工作区，将基址加编号的四倍所指的状态写为 1，返回 0。本作在标志 17 为真时用于模式 8。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3385",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#372"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForOmake.bsd#36"
+   ],
+   [
+    "公共例程",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3332"
+   ],
+   [
+    "状态写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3364"
+   ],
+   [
+    "全通条件",
+    "work/disassembly/scenario/SetupForOmake.bsd#29"
+   ],
+   [
+    "结局标志",
+    "Kodomo_Full/game/full_macros.rpy#397"
+   ],
+   [
+    "入口",
+    "Kodomo_Full/game/ui_bsview.rpy#4"
+   ],
+   [
+    "未全通",
+    "tests/bsview.rpy#81"
+   ],
+   [
+    "全通",
+    "tests/bsview.rpy#180"
+   ]
+  ],
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。",
+  "warning": "标题鉴赏总入口检查任一结局，模式 8 另依赖标志 17。",
+  "contrast": ""
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_401",
+  "aliases": [
+   "0x0401",
+   "f_401"
+  ],
+  "arity": 1,
+  "signature": "grp_::f_401(模式编号)",
+  "effect": "调用公共例程 L01a4b，校验模式编号及鉴赏工作区，将基址加编号的四倍所指的状态写为 0，返回 0。本作在标志 17 为假时用于模式 8。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3407",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#379"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForOmake.bsd#50"
+   ],
+   [
+    "公共例程",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3332"
+   ],
+   [
+    "状态写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3364"
+   ],
+   [
+    "全通条件",
+    "work/disassembly/scenario/SetupForOmake.bsd#29"
+   ],
+   [
+    "结局标志",
+    "Kodomo_Full/game/full_macros.rpy#397"
+   ],
+   [
+    "入口",
+    "Kodomo_Full/game/ui_bsview.rpy#4"
+   ],
+   [
+    "未全通",
+    "tests/bsview.rpy#81"
+   ],
+   [
+    "全通",
+    "tests/bsview.rpy#180"
+   ]
+  ],
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。",
+  "warning": "标题鉴赏总入口检查任一结局，模式 8 另依赖标志 17。",
+  "contrast": ""
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_404",
+  "aliases": [
+   "0x0404",
+   "f_404"
+  ],
+  "arity": 0,
+  "signature": "grp_::f_404()",
+  "effect": "把工作区外的全局值 0xe7ed0 写为 1 并返回 0。omake 在调用 SetupForOmake 前清零，返回后以此决定是否尝试读取 BSVCD、BSVSRCD。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3429",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#386"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForOmake.bsd#14"
+   ],
+   [
+    "调用前清零",
+    "work/title_ui/omake._bp.bpd.c#52"
+   ],
+   [
+    "读取分支",
+    "work/title_ui/omake._bp.bpd.c#61"
+   ],
+   [
+    "BSVSRCD",
+    "work/title_ui/omake._bp.bpd.c#69"
+   ]
+  ],
+  "status": "本作 1.616.3 系统 BP 和鉴赏注册流程核对，移植版 0.2.7。",
+  "warning": "此位控制资源加载，不能用它推断标题鉴赏或立绘按钮解锁。",
+  "contrast": ""
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_408",
+  "aliases": [
+   "0x0408",
+   "f_408"
+  ],
+  "arity": 2,
+  "signature": "grp_::f_408(模式编号,缩略图数)",
+  "effect": "调用参数检查例程，确认鉴赏工作区存在，写入基址 + 40 + 4 × 模式编号。本作六次登记各组的缩略图数 22、22、22、22、14、24。 每类单独计算页数，原作每页 12 格，末页超出登记数的格子隐藏。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3459",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#400"
+   ],
+   [
+    "原作调用",
+    "work/disassembly/scenario/SetupForGallery.bsd#65"
+   ],
+   [
+    "参数检查",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3474"
+   ],
+   [
+    "写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3507"
+   ],
+   [
+    "末组注册",
+    "work/disassembly/scenario/SetupForGallery.bsd#90"
+   ],
+   [
+    "移植分段",
+    "Kodomo_Full/game/ui_cg_index.rpy#7"
+   ],
+   [
+    "SDK 校验",
+    "tests/title.rpy#263"
+   ],
+   [
+    "末页",
+    "work/title_ui/omakecg._bp.bpd.c#901"
+   ],
+   [
+    "页码",
+    "work/title_ui/omakecg._bp.bpd.c#1111"
+   ],
+   [
+    "页数",
+    "Kodomo_Full/game/ui_cg_index.rpy#14"
+   ],
+   [
+    "分进度测试",
+    "tests/cgview.rpy#237"
+   ]
+  ],
+  "status": "本作 1.616.3 系统 BP 和鉴赏注册流程核对，移植版 0.2.7。 0.2.14，Ren’Py 8.6.2 复核本作 CG 页。四线自然进度可看 126 组共 740 张，剩余 20 张仅用隔离夹具测试。",
+  "warning": "这里的计数对应整个分类，每页显示 12 个缩略图。",
+  "contrast": ""
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_122",
+  "aliases": [
+   "f_122",
+   "0x0122"
+  ],
+  "arity": 1,
+  "signature": "sys_::f_122(许可)",
+  "effect": "写入系统工作区 0x4b698。由剧情内读档按钮读取，0 禁用、1 允许，允许时还需检查本页模式及其他条件。",
+  "contrast": "本作 1.616.3 的权限位与跳读、输入状态分开。标题入口另外检查可读取档位。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#2563",
+  "evidence": [
+   [
+    "命令分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#204"
+   ],
+   [
+    "日期过场",
+    "work/full_c/macro_eyecatch.bs5.c#17"
+   ],
+   [
+    "片尾",
+    "work/full_c/macro_story.bs5.c#212"
+   ],
+   [
+    "片头禁用",
+    "work/full_c/macro_story.bs5.c#251"
+   ],
+   [
+    "片头恢复",
+    "work/full_c/macro_story.bs5.c#292"
+   ],
+   [
+    "界面消费者",
+    "work/title_ui/usdtwnd._bp.bpd.c#1299"
+   ],
+   [
+    "权限实现",
+    "Kodomo_Full/game/ui_files.rpy#36"
+   ],
+   [
+    "过场调用",
+    "Kodomo_Full/game/full_macros.rpy#307"
+   ],
+   [
+    "隔离 SDK 测试",
+    "tests/files.rpy#769"
+   ]
+  ],
+  "status": "全篇 0.2.8，以本作宏调用及 Ren’Py 8.6.2 SDK 手机变体验证。",
+  "warning": "本作由宏调用，未按其他版本的工作区地址套用。体验版独有终场不属于全篇入口。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_123",
+  "aliases": [
+   "f_123",
+   "0x0123"
+  ],
+  "arity": 1,
+  "signature": "sys_::f_123(许可)",
+  "effect": "写入系统工作区 0x4b69c。由剧情内存档按钮读取，0 禁用、1 允许，允许时还需检查本页模式及其他条件。",
+  "contrast": "本作 1.616.3 的权限位与跳读、输入状态分开。标题入口另外检查可读取档位。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#2589",
+  "evidence": [
+   [
+    "命令分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#211"
+   ],
+   [
+    "日期过场",
+    "work/full_c/macro_eyecatch.bs5.c#18"
+   ],
+   [
+    "片尾",
+    "work/full_c/macro_story.bs5.c#211"
+   ],
+   [
+    "片头禁用",
+    "work/full_c/macro_story.bs5.c#252"
+   ],
+   [
+    "片头恢复",
+    "work/full_c/macro_story.bs5.c#293"
+   ],
+   [
+    "界面消费者",
+    "work/title_ui/usdtwnd._bp.bpd.c#1297"
+   ],
+   [
+    "权限实现",
+    "Kodomo_Full/game/ui_files.rpy#33"
+   ],
+   [
+    "过场调用",
+    "Kodomo_Full/game/full_macros.rpy#307"
+   ],
+   [
+    "隔离 SDK 测试",
+    "tests/files.rpy#769"
+   ]
+  ],
+  "status": "全篇 0.2.8，以本作宏调用及 Ren’Py 8.6.2 SDK 手机变体验证。",
+  "warning": "本作由宏调用，未按其他版本的工作区地址套用。体验版独有终场不属于全篇入口。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_40c",
+  "aliases": [
+   "0x040c",
+   "f_40c"
+  ],
+  "arity": 3,
+  "signature": "grp_::f_40c(索引,资源名,启用)",
+  "effect": "按出栈顺序登记 28 首曲目。0 至 25 顺序存储，26 和 27 对应图集 30、31，读取标志 101 和 102。未启用时禁点并隐藏相应歌词。",
+  "contrast": "与恋想关系的三参数入口一致。本作有 28 次登记，恋想关系的 29 次调用不能直接套用。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3992",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#428"
+   ],
+   [
+    "槽位计算",
+    "work/fx_bpextra_021/scrsys._bp.bpd#4044"
+   ],
+   [
+    "背景音乐",
+    "work/disassembly/scenario/SetupForMusic.bsd#78"
+   ],
+   [
+    "两首歌曲",
+    "work/disassembly/scenario/SetupForMusic.bsd#738"
+   ],
+   [
+    "曲目映射",
+    "Kodomo_Full/game/ui_music.rpy#7"
+   ],
+   [
+    "坐标",
+    "Kodomo_Full/game/ui_music.rpy#14"
+   ],
+   [
+    "条件",
+    "Kodomo_Full/game/ui_music.rpy#20"
+   ],
+   [
+    "触屏",
+    "tests/music.rpy#178"
+   ],
+   [
+    "解锁与锁定",
+    "tests/music.rpy#274"
+   ],
+   [
+    "逐首回放",
+    "tests/music_tracks.rpy#19"
+   ],
+   [
+    "选择状态",
+    "Kodomo_Full/game/ui_music.rpy#186"
+   ],
+   [
+    "原版同曲处理",
+    "work/title_ui/omakemusic._bp.bpd.c#374"
+   ],
+   [
+    "自然结束再选",
+    "tests/music.rpy#120"
+   ],
+   [
+    "双版实测",
+    "reports/gui/qa_0218/音乐与立绘抽查/音乐鉴赏.md#18"
+   ]
+  ],
+  "status": "0.2.11，Ren’Py SDK 8.6.2 逐项试播及循环检查。 0.2.18 对照 5 首 BGM、OP 和 ED。歌曲播完保留选中，再按解除，触屏松开选曲。",
+  "warning": "仅覆盖该作 SetupForMusic 表，循环由音频封包标记决定。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_40d",
+  "aliases": [
+   "0x040d",
+   "f_40d"
+  ],
+  "arity": 1,
+  "signature": "grp_::f_40d(影片名)",
+  "effect": "在鉴赏工作区登记 KAOP.mpg，处理器写入启用值 1。移植版读取 film/kaop.webm，播放前停曲，结束或中断后返回音乐页。",
+  "contrast": "与恋想关系的单参入口一致。本作在调用前读取标志 104，调用栈只传影片名，104 不作本按钮门控。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#4119",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#435"
+   ],
+   [
+    "启用常量",
+    "work/fx_bpextra_021/scrsys._bp.bpd#4132"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForMusic.bsd#764"
+   ],
+   [
+    "播放器",
+    "Kodomo_Full/game/ui_music.rpy#133"
+   ],
+   [
+    "影片退出",
+    "Kodomo_Full/game/ui_music.rpy#296"
+   ],
+   [
+    "标志 104 为零",
+    "tests/music.rpy#274"
+   ],
+   [
+    "完整播放",
+    "tests/music.rpy#146"
+   ],
+   [
+    "影片设音量",
+    "work/title_ui/omakemusic._bp.bpd.c#645"
+   ],
+   [
+    "试听及影片音量",
+    "Kodomo_Full/game/ui_music.rpy#52"
+   ],
+   [
+    "双版实测",
+    "reports/gui/qa_0218/音乐与立绘抽查/音乐鉴赏.md#19"
+   ]
+  ],
+  "status": "0.2.11，Ren’Py SDK 8.6.2 实际播放及自然结束。 0.2.18 核过原版及 SDK 的片尾和中断。播放器沿用试听音量换算，进出各留 200 毫秒黑场。",
+  "warning": "仅确认本作唯一 OP，未验证多影片登记。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_409",
+  "aliases": [
+   "0x0409",
+   "f_409"
+  ],
+  "arity": 1,
+  "signature": "grp_::f_409(条目总数)",
+  "effect": "向鉴赏工作区类别 6 写入回想条目总数 17。每页 12 格，末页只有 5 格。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#3529",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#407"
+   ],
+   [
+    "数量写回",
+    "work/fx_bpextra_021/scrsys._bp.bpd#3570"
+   ],
+   [
+    "原作",
+    "work/disassembly/scenario/SetupForReplay.bsd#19"
+   ],
+   [
+    "分页",
+    "work/title_ui/omakecg._bp.bpd.c#1110"
+   ],
+   [
+    "转换",
+    "tools/replay_ui.py#7"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/ui_replay.rpy#7"
+   ],
+   [
+    "稀疏解锁",
+    "tests/replay.rpy#281"
+   ]
+  ],
+  "contrast": "本作取组数。不能由独立缩略图数量推算。",
+  "warning": "仅验证本作 17 组回想。",
+  "status": "全篇 0.2.12，Ren’Py SDK 8.6.2 四线自然解锁、逐组回放及中途退出。"
+ },
+ {
+  "kind": "function",
+  "key": "_Recollect_ON",
+  "aliases": [
+   "Product._Recollect_ON"
+  ],
+  "arity": 1,
+  "signature": "_Recollect_ON(回想编号)",
+  "effect": "将编号写入局部工作区 49。调用前 f_0e4 已令局部标志 100 为 1，之后按 f_0f6 指定的 __kaisouNN 入口转移。",
+  "source": "work/full_c/Product.bsc.c#4009",
+  "evidence": [
+   [
+    "原作包装",
+    "work/disassembly/scenario/replay101.bsd#14"
+   ],
+   [
+    "转换",
+    "tools/replay_ui.py#7"
+   ],
+   [
+    "作用域",
+    "Kodomo_Full/game/ui_replay.rpy#25"
+   ],
+   [
+    "首句验证",
+    "tests/replay_all.rpy#19"
+   ]
+  ],
+  "contrast": "与恋想关系同为单参数。仅按本作 Product 实现初始化工作区，不搬用另一版本的整套全局状态。",
+  "warning": "仅验证本作 17 组回想。",
+  "status": "全篇 0.2.12，Ren’Py SDK 8.6.2 四线自然解锁、逐组回放及中途退出。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0f5",
+  "aliases": [
+   "0x00f5"
+  ],
+  "arity": 0,
+  "signature": "f_0f5()",
+  "effect": "工作区 0x418 有效时，返回脚本退出码 4。普通剧情继续执行。回放在当前命令处终止，不执行同批余下命令。",
+  "source": "work/title_ui/scrctrl._bp.bpd.c#1551",
+  "evidence": [
+   [
+    "分派",
+    "work/title_ui/scrctrl._bp.bpd.c#272"
+   ],
+   [
+    "退出码",
+    "work/title_ui/scrctrl._bp.bpd.c#1546"
+   ],
+   [
+    "模式位",
+    "work/title_ui/omakecg._bp.bpd.c#375"
+   ],
+   [
+    "包装",
+    "work/full_c/Product.bsc.c#4019"
+   ],
+   [
+    "回放终止",
+    "Kodomo_Full/game/full_tracks.rpy#276"
+   ],
+   [
+    "同批边界",
+    "tests/replay_all.rpy#35"
+   ],
+   [
+    "主线对比",
+    "tools/replay_audit.py#25"
+   ]
+  ],
+  "contrast": "原作 0x418 决定是否返回。与无条件退出的 0x0f4 分开。",
+  "warning": "仅验证本作 17 组回想。",
+  "status": "全篇 0.2.12，Ren’Py SDK 8.6.2 四线自然解锁、逐组回放及中途退出。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_410",
+  "aliases": [
+   "0x0410",
+   "f_410"
+  ],
+  "arity": 8,
+  "signature": "grp_::f_410(角色、服装数、服装名表、姿势数、姿势名表、表情数、表情名表、模式)",
+  "effect": "写入角色的三组名称和数量。角色索引从零起，末参数在这十次登记中都为零。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#4209",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#446"
+   ],
+   [
+    "脚本",
+    "work/disassembly/scenario/SetupForBSView.bsd#4459"
+   ],
+   [
+    "菜单",
+    "work/title_ui/omakebsview._bp.bpd.c#1059"
+   ],
+   [
+    "界面",
+    "Kodomo_Full/game/ui_bsview.rpy#49"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#60"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ],
+   [
+    "选择命中",
+    "Kodomo_Full/game/ui_bsview.rpy#73"
+   ],
+   [
+    "桌面按键",
+    "tests/bsview.rpy#180"
+   ],
+   [
+    "重复点按",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#18"
+   ]
+  ],
+  "contrast": "phi、moka 的同编号为六参数。本作另有姿势数量与名称表。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。 0.2.18 原版和 SDK 抽查十人。当前角色、服装不再接受点按，保留姿势和表情。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_411",
+  "aliases": [
+   "0x0411",
+   "f_411"
+  ],
+  "arity": 6,
+  "signature": "grp_::f_411(角色、服装、姿势、表情索引、表情资源、Y 偏移)",
+  "effect": "按服装、姿势和稀疏表情编号写入立绘，复制附加层槽表后清空临时槽。每次提交含有表情，Y 偏移有符号。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#4560",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#453"
+   ],
+   [
+    "写入偏移",
+    "work/fx_bpextra_021/scrsys._bp.bpd#4746"
+   ],
+   [
+    "提交并重置",
+    "work/fx_bpextra_021/scrsys._bp.bpd#4760"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#14073"
+   ],
+   [
+    "拼接",
+    "work/title_ui/omakebsview._bp.bpd.c#749"
+   ],
+   [
+    "偏移",
+    "Kodomo_Full/game/ui_bsview.rpy#45"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#75"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ],
+   [
+    "分层复核",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#11"
+   ],
+   [
+    "长序列限制",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#22"
+   ]
+  ],
+  "contrast": "phi、moka 为七参数，另有距离。本作没有该参数，切换姿势不能按可见序号沿用表情。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。 0.2.18 按实际画面抽查 52 种搭配。原版长序列在部分换人处报错，分段复核。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_412",
+  "aliases": [
+   "0x0412",
+   "f_412"
+  ],
+  "arity": 4,
+  "signature": "grp_::f_412(背景编号、变体数、资源名数组、显示名数组)",
+  "effect": "背景表有 23 格，每格 1 个资源。重复点选单变体背景无切换。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#4785",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#460"
+   ],
+   [
+    "背景",
+    "work/disassembly/scenario/SetupForBSView.bsd#3502"
+   ],
+   [
+    "重复点选",
+    "work/title_ui/omakebsview._bp.bpd.c#387"
+   ],
+   [
+    "图像区域",
+    "work/title_ui/omakebsview._bp.bpd.c#815"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/ui_bsview.rpy#115"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#65"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ],
+   [
+    "同背景条件",
+    "work/title_ui/omakebsview._bp.bpd.c#387"
+   ],
+   [
+    "重复选择",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#16"
+   ]
+  ],
+  "contrast": "与 phi、moka 同为四参数，两个表的顺序由本作调用与加载位置确认。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。 0.2.18 取 10 个背景实测。当前单图背景不重复响应。"
+ },
+ {
+  "kind": "native",
+  "key": "grp_::f_413",
+  "aliases": [
+   "0x0413",
+   "f_413"
+  ],
+  "arity": 10,
+  "signature": "grp_::f_413(槽、资源、0、0、0、-1、-1、0、10000、10000)",
+  "effect": "登记附加位图。底图占槽 0，表情槽 2，通常手臂槽 1。佳津美及理路在姿势索引 3 时将手臂置于槽 3。",
+  "source": "work/fx_bpextra_021/scrsys._bp.bpd#5021",
+  "evidence": [
+   [
+    "分派",
+    "work/fx_bpextra_021/scrsys._bp.bpd#467"
+   ],
+   [
+    "主图",
+    "work/disassembly/scenario/SetupForBSView.bsd#13907"
+   ],
+   [
+    "表情",
+    "work/disassembly/scenario/SetupForBSView.bsd#13992"
+   ],
+   [
+    "前置手",
+    "work/disassembly/scenario/SetupForBSView.bsd#14040"
+   ],
+   [
+    "叠放",
+    "work/title_ui/omakebsview._bp.bpd.c#1523"
+   ],
+   [
+    "检查",
+    "tools/bsview_audit.py#91"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#70"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "与 phi 同为十参数，本作尾八项由调用点显式给出，不套用其他版本的默认坐标或推断未经触发的旋转缩放。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "native",
+  "key": "f_090",
+  "aliases": [
+   "0x0090"
+  ],
+  "arity": 2,
+  "signature": "f_090(目标地址、字符串)",
+  "effect": "将空串写入复用的局部字符串缓冲区。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13931",
+  "evidence": [
+   [
+    "表情写入",
+    "work/disassembly/scenario/SetupForBSView.bsd#14051"
+   ],
+   [
+    "消费",
+    "work/disassembly/scenario/SetupForBSView.bsd#14073"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#54"
+   ]
+  ],
+  "contrast": "以本作栈顶首先弹出的参数为第一项。moka 的输出参数标注在末尾，不能直接照抄顺序。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "native",
+  "key": "f_091",
+  "aliases": [
+   "0x0091"
+  ],
+  "arity": 3,
+  "signature": "f_091(目标地址、前缀、后缀)",
+  "effect": "按脚本实参将资源前缀接上 base、手势或表情后缀并写回目标。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13890",
+  "evidence": [
+   [
+    "表情写入",
+    "work/disassembly/scenario/SetupForBSView.bsd#14051"
+   ],
+   [
+    "消费",
+    "work/disassembly/scenario/SetupForBSView.bsd#14073"
+   ],
+   [
+    "提取",
+    "tools/bsview_ui.py#57"
+   ]
+  ],
+  "contrast": "以本作栈顶首先弹出的参数为第一项。moka 的输出参数标注在末尾，不能直接照抄顺序。",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "SetupForBSView",
+  "aliases": [
+   "SetupForBSView.main"
+  ],
+  "arity": 0,
+  "signature": "SetupForBSView.main()",
+  "effect": "当全通标志 17 为真，模式 8 开放后注册 10 人、1194 个有效组合及 23 个背景。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#77",
+  "evidence": [
+   [
+    "上游",
+    "work/disassembly/scenario/SetupForOmake.bsd#38"
+   ],
+   [
+    "构建",
+    "tools/bsview_ui.py#135"
+   ],
+   [
+    "门槛",
+    "Kodomo_Full/game/ui_bsview.rpy#4"
+   ],
+   [
+    "验收",
+    "tests/bsview.rpy#81"
+   ],
+   [
+    "抽样范围",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#7"
+   ],
+   [
+    "跨页复测",
+    "reports/gui/qa_0218/音乐与立绘抽查/立绘鉴赏.md#28"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。 0.2.18 以正常四线副本重测十人及跨页，覆盖范围见对照报告。"
+ },
+ {
+  "kind": "function",
+  "key": "__SetInformationOfBustshotViewer",
+  "aliases": [
+   "SetupForBSView.__SetInformationOfBustshotViewer"
+  ],
+  "arity": 8,
+  "signature": "__SetInformationOfBustshotViewer(偏移、手势、前缀、表情编号、姿势、服装、角色、表情后缀)",
+  "effect": "组装底图、表情和手臂并按角色及姿势选择手臂层号，随后提交一条登记。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13861",
+  "evidence": [
+   [
+    "分支",
+    "work/disassembly/scenario/SetupForBSView.bsd#13909"
+   ],
+   [
+    "高层",
+    "work/disassembly/scenario/SetupForBSView.bsd#14040"
+   ],
+   [
+    "提交",
+    "work/disassembly/scenario/SetupForBSView.bsd#14073"
+   ],
+   [
+    "实现",
+    "tools/bsview_ui.py#70"
+   ],
+   [
+    "手机测试",
+    "tests/bsview.rpy#285"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_A",
+  "aliases": [
+   "SetupForBSView._SetCountenance_A"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_A()",
+  "effect": "登记角色 A 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#4064",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#113"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#4459"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_B",
+  "aliases": [
+   "SetupForBSView._SetCountenance_B"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_B()",
+  "effect": "登记角色 B 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#4471",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#727"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#4830"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_C",
+  "aliases": [
+   "SetupForBSView._SetCountenance_C"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_C()",
+  "effect": "登记角色 C 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#4842",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1113"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#5219"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_D",
+  "aliases": [
+   "SetupForBSView._SetCountenance_D"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_D()",
+  "effect": "登记角色 D 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#5231",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1657"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#5626"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_E",
+  "aliases": [
+   "SetupForBSView._SetCountenance_E"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_E()",
+  "effect": "登记角色 E 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#5638",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2377"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#5988"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_F",
+  "aliases": [
+   "SetupForBSView._SetCountenance_F"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_F()",
+  "effect": "登记角色 F 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#6000",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2826"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#6242"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_G",
+  "aliases": [
+   "SetupForBSView._SetCountenance_G"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_G()",
+  "effect": "登记角色 G 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#6254",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2974"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#6505"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_H",
+  "aliases": [
+   "SetupForBSView._SetCountenance_H"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_H()",
+  "effect": "登记角色 H 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#6517",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3226"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#6786"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_I",
+  "aliases": [
+   "SetupForBSView._SetCountenance_I"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_I()",
+  "effect": "登记角色 I 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#6798",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3333"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#6995"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetCountenance_J",
+  "aliases": [
+   "SetupForBSView._SetCountenance_J"
+  ],
+  "arity": 0,
+  "signature": "_SetCountenance_J()",
+  "effect": "登记角色 J 的服装、姿势及全局表情名称，各表的索引从零开始。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#7007",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3414"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#7159"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_A1",
+  "aliases": [
+   "SetupForBSView._SetInformation_A1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_A1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 A 的资源方向 1 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#7171",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#149"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#7212"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_A2",
+  "aliases": [
+   "SetupForBSView._SetInformation_A2"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_A2(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 A 的资源方向 2 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#7465",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#206"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#7506"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_A3",
+  "aliases": [
+   "SetupForBSView._SetInformation_A3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_A3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 A 的资源方向 3 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#7759",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#263"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#7800"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_B1",
+  "aliases": [
+   "SetupForBSView._SetInformation_B1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_B1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 B 的资源方向 1 枚举表情后缀，共 15 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#8053",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#763"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#8094"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_B2",
+  "aliases": [
+   "SetupForBSView._SetInformation_B2"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_B2(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 B 的资源方向 2 枚举表情后缀，共 6 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#8443",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#794"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#8484"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_B3",
+  "aliases": [
+   "SetupForBSView._SetInformation_B3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_B3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 B 的资源方向 3 枚举表情后缀，共 10 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#8617",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#825"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#8658"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_C1",
+  "aliases": [
+   "SetupForBSView._SetInformation_C1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_C1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 C 的资源方向 1 枚举表情后缀，共 10 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#8887",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1149"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#8928"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_C2",
+  "aliases": [
+   "SetupForBSView._SetInformation_C2"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_C2(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 C 的资源方向 2 枚举表情后缀，共 10 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#9157",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1206"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#9198"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_C3",
+  "aliases": [
+   "SetupForBSView._SetInformation_C3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_C3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 C 的资源方向 3 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#9427",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1263"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#9468"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_D1",
+  "aliases": [
+   "SetupForBSView._SetInformation_D1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_D1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 D 的资源方向 1 枚举表情后缀，共 15 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#9721",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1693"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#9762"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_D2",
+  "aliases": [
+   "SetupForBSView._SetInformation_D2"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_D2(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 D 的资源方向 2 枚举表情后缀，共 7 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#10111",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1750"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#10152"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_D3",
+  "aliases": [
+   "SetupForBSView._SetInformation_D3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_D3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 D 的资源方向 3 枚举表情后缀，共 10 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#10309",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#1807"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#10350"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_E1",
+  "aliases": [
+   "SetupForBSView._SetInformation_E1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_E1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 E 的资源方向 1 枚举表情后缀，共 17 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#10579",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2413"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#10620"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_E3",
+  "aliases": [
+   "SetupForBSView._SetInformation_E3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_E3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 E 的资源方向 3 枚举表情后缀，共 12 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#11017",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2470"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#11058"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_F1",
+  "aliases": [
+   "SetupForBSView._SetInformation_F1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_F1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 F 的资源方向 1 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#11335",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2862"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#11376"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_F3",
+  "aliases": [
+   "SetupForBSView._SetInformation_F3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_F3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 F 的资源方向 3 枚举表情后缀，共 10 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#11629",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#2893"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#11670"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_G1",
+  "aliases": [
+   "SetupForBSView._SetInformation_G1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_G1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 G 的资源方向 1 枚举表情后缀，共 9 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#11899",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3010"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#11940"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_G2",
+  "aliases": [
+   "SetupForBSView._SetInformation_G2"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_G2(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 G 的资源方向 2 枚举表情后缀，共 11 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#12145",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3067"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#12186"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_H1",
+  "aliases": [
+   "SetupForBSView._SetInformation_H1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_H1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 H 的资源方向 1 枚举表情后缀，共 12 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#12439",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3262"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#12480"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_H3",
+  "aliases": [
+   "SetupForBSView._SetInformation_H3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_H3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 H 的资源方向 3 枚举表情后缀，共 12 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#12757",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3319"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#12798"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_I1",
+  "aliases": [
+   "SetupForBSView._SetInformation_I1"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_I1(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 I 的资源方向 1 枚举表情后缀，共 9 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13075",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3369"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#13116"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_I3",
+  "aliases": [
+   "SetupForBSView._SetInformation_I3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_I3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 I 的资源方向 3 枚举表情后缀，共 8 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13321",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3400"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#13362"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "_SetInformation_J3",
+  "aliases": [
+   "SetupForBSView._SetInformation_J3"
+  ],
+  "arity": 6,
+  "signature": "_SetInformation_J3(偏移、手势、前缀、姿势、服装、角色)",
+  "effect": "为角色 J 的资源方向 3 枚举表情后缀，共 12 次提交。不同手势可共享同组后缀。",
+  "source": "work/disassembly/scenario/SetupForBSView.bsd#13543",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForBSView.bsd#3450"
+   ],
+   [
+    "登记",
+    "work/disassembly/scenario/SetupForBSView.bsd#13584"
+   ],
+   [
+    "实参",
+    "tools/bsview_ui.py#28"
+   ],
+   [
+    "顺序",
+    "tools/bsview_ui.py#115"
+   ],
+   [
+    "验证",
+    "tests/bsview.rpy#133"
+   ]
+  ],
+  "contrast": "",
+  "warning": "仅覆盖本作 1.616.3 的 SetupForBSView 实际调用。",
+  "status": "0.2.13，Ren’Py 8.6.2 在本作四线存档上逐项核对立绘鉴赏。"
+ },
+ {
+  "kind": "function",
+  "key": "SetupForGallery",
+  "arity": 0,
+  "signature": "SetupForGallery()",
+  "effect": "依次登记六类 CG 的条目数、缩略图和差分可用性。每组使用自身的成员顺序。该版模式 1 为楪，对应 2xx，模式 2 为满，对应 3xx。",
+  "source": "work/disassembly/scenario/SetupForGallery.bsd#6",
+  "aliases": [
+   "SetupForGallery.main"
+  ],
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/SetupForOmake.bsd#17"
+   ],
+   [
+    "分类",
+    "work/disassembly/scenario/SetupForGallery.bsd#65"
+   ],
+   [
+    "原图裁切",
+    "work/title_ui/bitmap._bp.bpd.c#671"
+   ],
+   [
+    "按钮坐标",
+    "work/title_ui/omakecg._bp.bpd.c#958"
+   ],
+   [
+    "目标映射",
+    "Kodomo_Full/game/ui_cg_index.rpy#188"
+   ],
+   [
+    "独立还原",
+    "tools/cgview_audit.py#12"
+   ]
+  ],
+  "warning": "艺术图集 y=130、180 分别裁到楪、满，实际屏幕分别落在 y=180、130。其他版本须重查脚本。",
+  "status": "0.2.14，Ren’Py 8.6.2 复核本作 CG 页。四线自然进度可看 126 组共 740 张，剩余 20 张仅用隔离夹具测试。",
+  "contrast": "本作实际调用参数依原始脚本核对。"
+ },
+ {
+  "kind": "native",
+  "key": "f_0e7",
+  "arity": 1,
+  "signature": "f_0e7(全局标志编号)",
+  "effect": "读取指定全局标志并返回其值。鉴赏总流程用编号 17 控制立绘子页，CG 表单独用编号 151 控制 et002。",
+  "source": "work/disassembly/scenario/SetupForGallery.bsd#14501",
+  "aliases": [
+   "0x00e7"
+  ],
+  "evidence": [
+   [
+    "立绘条件",
+    "work/disassembly/scenario/SetupForOmake.bsd#30"
+   ],
+   [
+    "写入条件",
+    "Kodomo_Full/game/full_macros.rpy#174"
+   ],
+   [
+    "筛选",
+    "Kodomo_Full/game/ui_cg_index.rpy#19"
+   ],
+   [
+    "正反例",
+    "tests/cgview.rpy#257"
+   ]
+  ],
+  "warning": "本条只覆盖当前版本已确认的鉴赏条件，区分局部标志与全局标志。",
+  "status": "0.2.14，Ren’Py 8.6.2 复核本作 CG 页。四线自然进度可看 126 组共 740 张，剩余 20 张仅用隔离夹具测试。",
+  "contrast": "本作实际调用参数依原始脚本核对。"
+ },
+ {
+  "key": "_InSelection",
+  "kind": "function",
+  "arity": 1,
+  "signature": "_InSelection(选项编号)",
+  "effect": "负编号改取工作区 27。写入局部字符串 5、6 的卡片名与 7、8 的文本，返回类型。45 项中正常可交互 19 组，17 组双卡和 2 组单卡。类型 3 仅演出。",
+  "aliases": [],
+  "source": "work/full_c/Custom.bsc.c#171",
+  "evidence": [
+   [
+    "查表",
+    "tools/full_build.py#24"
+   ],
+   [
+    "可达调用",
+    "tools/choice_audit.py#64"
+   ],
+   [
+    "结果",
+    "tests/choice.rpy#104"
+   ],
+   [
+    "退场与回跳",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#7"
+   ]
+  ],
+  "contrast": "",
+  "status": "0.2.16，本作反编译及 Ren’Py 8.6.2 桌面和触屏变体复核。",
+  "warning": "限本作 1.616.3 的已见调用。"
+ },
+ {
+  "key": "yesnownd._bp",
+  "kind": "function",
+  "arity": 1,
+  "signature": "yesnownd._bp(提示编号)",
+  "effect": "确认开关关闭时直接同意。6、7 共用读取开关，15、23 共用跳转开关。17 仅中央按钮。16 和 17 没有复选框。显式回答根据勾选写回，下层事件组为 -1 时跳过写回。",
+  "aliases": [
+   "yesnownd"
+  ],
+  "source": "work/title_ui/yesnownd._bp.bpd.c#32",
+  "evidence": [
+   [
+    "开关",
+    "work/title_ui/yesnownd._bp.bpd.c#51"
+   ],
+   [
+    "布局",
+    "work/title_ui/yesnownd._bp.bpd.c#197"
+   ],
+   [
+    "切换",
+    "work/title_ui/yesnownd._bp.bpd.c#391"
+   ],
+   [
+    "回写",
+    "work/title_ui/yesnownd._bp.bpd.c#440"
+   ],
+   [
+    "交叉按下帧",
+    "work/title_ui/bitmap._bp.bpd.c#145"
+   ],
+   [
+    "界面",
+    "Kodomo_Full/game/ui_choice.rpy#281"
+   ],
+   [
+    "逐号验证",
+    "tests/choice.rpy#149"
+   ]
+  ],
+  "contrast": "",
+  "status": "0.2.16，本作反编译及 Ren’Py 8.6.2 桌面和触屏变体复核。",
+  "warning": "移植版 16 绑定标题长按读档。系统返回按取消事件组处理。23 号用在快捷跳转，原引擎直接分发位置尚未独立确认。"
+ },
+ {
+  "key": "slct::f_16f",
+  "kind": "native",
+  "arity": 2,
+  "signature": "slct::f_16f(决定音,移动音)",
+  "effect": "本作 Custom 调用顺序为 sys002a、sys001a，压栈顺序相反。首参存 0x999de，装入音效槽 46，在确认事件 0x10000006 和允许的 07 中调用。次参存 0x999ee，装入槽 45，在 02 聚焦有效项时调用。",
+  "aliases": [
+   "f_16f"
+  ],
+  "source": "work/full_c/Custom.bsc.c#122",
+  "evidence": [
+   [
+    "压栈",
+    "work/disassembly/scenario/Custom.bsd#1911"
+   ],
+   [
+    "参数写入",
+    "work/gui_extra_0217/c/scrslct.bpd.c#2063"
+   ],
+   [
+    "通道对应",
+    "work/gui_extra_0217/c/scrslct.bpd.c#1443"
+   ],
+   [
+    "事件分派",
+    "work/gui_extra_0217/c/scrslct.bpd.c#1543"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/ui_choice.rpy#112"
+   ],
+   [
+    "实测",
+    "tests/extras.rpy#335"
+   ],
+   [
+    "操作音实录",
+    "reports/gui/qa_0218/选项分支抽查/抽查汇总.md#21"
+   ]
+  ],
+  "contrast": "",
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。 0.2.18，剧情选项双版抽查，含 SDK 触屏变体。",
+  "warning": "0.2.18 录音抽查第 1 题上下项。原版按下确认，SDK 松手确认，时间以各自输入事件为准。未据此推定其他引擎版本或设备的时延。"
+ },
+ {
+  "kind": "native",
+  "key": "slct::f_16c",
+  "aliases": [
+   "f_16c"
+  ],
+  "arity": 1,
+  "signature": "slct::f_16c(开关)",
+  "effect": "从参数栈取整数写入全局 0x4b6ac。选择处理和系统窗口分支均读取该值，Custom 在交互前传入 1。",
+  "contrast": "",
+  "source": "work/gui_extra_0217/c/scrslct.bpd.c#2039",
+  "evidence": [
+   [
+    "调用",
+    "work/full_c/Custom.bsc.c#123"
+   ],
+   [
+    "交互",
+    "work/gui_extra_0217/c/scrslct.bpd.c#1445"
+   ],
+   [
+    "窗口",
+    "work/title_ui/syswnd._bp.bpd.c#161"
+   ]
+  ],
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "标志位独立切至 0 时未做对照，不能把它推断成独立读写档权限。"
+ },
+ {
+  "kind": "native",
+  "key": "sys_::f_104",
+  "aliases": [
+   "f_104"
+  ],
+  "arity": 1,
+  "signature": "sys_::f_104(开关)",
+  "effect": "写入 0x4b534 + 0x49952 = 0x94e86。scrsnd 播放 BGM 时用它控制通知入队，与曲目解锁独立。",
+  "contrast": "",
+  "source": "work/full_c/Framework.bsc.c#5634",
+  "evidence": [
+   [
+    "写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#789"
+   ],
+   [
+    "播放",
+    "work/title_ui/scrsnd._bp.bpd.c#277"
+   ],
+   [
+    "名字",
+    "work/title_ui/scrsnd._bp.bpd.c#1487"
+   ],
+   [
+    "运行",
+    "Kodomo_Full/game/full_commands.rpy#33"
+   ]
+  ],
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "未做原机与移植端同步录音、逐帧比对。"
+ },
+ {
+  "kind": "function",
+  "key": "_TelopEnable",
+  "aliases": [
+   "Framework._TelopEnable"
+  ],
+  "arity": 1,
+  "signature": "_TelopEnable(开关)",
+  "effect": "直接转交 sys_::f_104。本作在回到剧情时以 1 恢复音乐提示。",
+  "contrast": "",
+  "source": "work/full_c/Framework.bsc.c#5631",
+  "evidence": [
+   [
+    "写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#789"
+   ],
+   [
+    "播放",
+    "work/title_ui/scrsnd._bp.bpd.c#277"
+   ],
+   [
+    "名字",
+    "work/title_ui/scrsnd._bp.bpd.c#1487"
+   ],
+   [
+    "运行",
+    "Kodomo_Full/game/full_commands.rpy#33"
+   ],
+   [
+    "恢复",
+    "work/full_c/macro_story.bs5.c#289"
+   ]
+  ],
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "未做原机与移植端同步录音、逐帧比对。"
+ },
+ {
+  "kind": "function",
+  "key": "_TelopDisable",
+  "aliases": [
+   "Framework._TelopDisable"
+  ],
+  "arity": 0,
+  "signature": "_TelopDisable()",
+  "effect": "调用 sys_::f_104(0)。落幕前屏蔽 bgm052 的切曲通知。",
+  "contrast": "",
+  "source": "work/full_c/Framework.bsc.c#5641",
+  "evidence": [
+   [
+    "写入",
+    "work/fx_bpextra_021/scrsys._bp.bpd#789"
+   ],
+   [
+    "播放",
+    "work/title_ui/scrsnd._bp.bpd.c#277"
+   ],
+   [
+    "名字",
+    "work/title_ui/scrsnd._bp.bpd.c#1487"
+   ],
+   [
+    "运行",
+    "Kodomo_Full/game/full_commands.rpy#33"
+   ],
+   [
+    "落幕",
+    "work/full_c/macro_story.bs5.c#214"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/full_macros.rpy#359"
+   ]
+  ],
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "未做原机与移植端同步录音、逐帧比对。"
+ },
+ {
+  "kind": "function",
+  "key": "_WaitReturnValued",
+  "aliases": [
+   "Framework._WaitReturnValued"
+  ],
+  "arity": 2,
+  "signature": "_WaitReturnValued(毫秒,局部标志编号)",
+  "effect": "非负时等待并把结果写入第二参数指定的局部标志。负值等待输入并置 1。main 用 2000 和 99 控制第二张提示图是否显示。",
+  "contrast": "",
+  "source": "work/full_c/Framework.bsc.c#4874",
+  "evidence": [
+   [
+    "调用",
+    "work/disassembly/scenario/main.bsd#107"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/ui_extras.rpy#74"
+   ],
+   [
+    "实测",
+    "tests/extras_boot.rpy#54"
+   ]
+  ],
+  "status": "0.2.17，BGI 1.616.3 原包反查，Ren’Py 8.6.2 运行复核。",
+  "warning": "本作实测限非负等待。"
+ },
+ {
+  "kind": "function",
+  "key": "infotlpmngr._bp",
+  "aliases": [
+   "InfoTlpMngr"
+  ],
+  "arity": 0,
+  "signature": "InfoTlpMngr._bp()",
+  "effect": "全局 0x11e 控制顶部及结果图。6、7、8 为快进、自动和回想，10 起为音乐。2、3/4、5、9 为存档、读档、跳转及快速跳转。720 模式结果图位于 (486,508)，淡入 1 秒、保持 2 秒、淡出 1 秒。",
+  "contrast": "",
+  "source": "work/title_ui/infotlpmngr._bp.bpd.c#124",
+  "evidence": [
+   [
+    "启动",
+    "work/title_ui/scrdrv._bp.bpd.c#818"
+   ],
+   [
+    "图集",
+    "work/title_ui/bitmap._bp.bpd.c#121"
+   ],
+   [
+    "位置时序",
+    "work/title_ui/infotlpmngr._bp.bpd.c#318"
+   ],
+   [
+    "顶部",
+    "work/title_ui/infotlpmngr._bp.bpd.c#428"
+   ],
+   [
+    "移植",
+    "Kodomo_Full/game/ui_extras.rpy#140"
+   ],
+   [
+    "测试",
+    "tests/extras.rpy#185"
+   ]
+  ],
+  "status": "0.2.18，BGI 1.616.3 序章与 Ren’Py 8.6.2 桌面及触屏变体抽查。",
+  "warning": "序章 BGM、自动、快存、快读及历史跳转已做双版抽样。结果框按恢复交互后计时，原版读档重建期间的暗场比 SDK 长。多模式轮播与系统特效关闭仅做 SDK 专测。"
+ },
+ {
+  "key": "logwnd._bp",
+  "kind": "function",
+  "arity": 0,
+  "signature": "logwnd._bp()",
+  "effect": "一页三条，行距 200，正文区 809 × 125。历史文字为白色，回跳聚焦浅黄。最新一条不能回跳，向下则离开。翻页每次三条。回跳时用 15 号确认，选项行以对应选择前一条为目标，再推进进入选项。",
+  "aliases": [
+   "logwnd"
+  ],
+  "source": "work/title_ui/logwnd._bp.bpd.c#71",
+  "evidence": [
+   [
+    "行与滚动",
+    "work/title_ui/logwnd._bp.bpd.c#109"
+   ],
+   [
+    "页键与退出",
+    "work/title_ui/logwnd._bp.bpd.c#833"
+   ],
+   [
+    "询问与回退一格",
+    "work/title_ui/logwnd._bp.bpd.c#898"
+   ],
+   [
+    "选项标记",
+    "work/title_ui/logwnd._bp.bpd.c#1154"
+   ],
+   [
+    "分隔线",
+    "work/title_ui/logwnd._bp.bpd.c#1524"
+   ],
+   [
+    "历史色",
+    "work/title_ui/logwnd._bp.bpd.c#1114"
+   ],
+   [
+    "聚焦色",
+    "work/title_ui/logwnd._bp.bpd.c#1179"
+   ],
+   [
+    "翻动音",
+    "work/title_ui/logwnd._bp.bpd.c#2368"
+   ],
+   [
+    "语音重播",
+    "Kodomo_Full/game/ui_history.rpy#86"
+   ],
+   [
+    "回跳定位",
+    "Kodomo_Full/game/ui_history.rpy#100"
+   ],
+   [
+    "触控拖动",
+    "Kodomo_Full/game/ui_history.rpy#210"
+   ],
+   [
+    "历史页",
+    "Kodomo_Full/game/ui_history.rpy#316"
+   ],
+   [
+    "换播与停止",
+    "tests/history.rpy#140"
+   ],
+   [
+    "触控边界",
+    "tests/history.rpy#265"
+   ],
+   [
+    "序章回跳",
+    "tests/history.rpy#331"
+   ],
+   [
+    "选择快捷键对照",
+    "tests/choice.rpy#339"
+   ]
+  ],
+  "contrast": "",
+  "status": "0.2.18，本作 1.616.3 原版及 SDK 8.6.2 桌面和触屏变体按序章抽样复核。",
+  "warning": "只影响历史行。快捷菜单返回选择仍直接到题面。选择前记录被挤出 150 条上限时，移植版禁用该行回跳。原版以自身索引减一后取非负值。"
+ }
+]

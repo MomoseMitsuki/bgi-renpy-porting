@@ -6,7 +6,7 @@
     "version_source": "project.toml#5",
     "version_note": "文件版本 1.535.1，工具 profile 为 1.535",
     "root": "D:/学王 项目移植",
-    "game": "学王_renpy/game",
+    "game": "build/contracts/gakuou-bgi-1535",
     "adapter": "aot",
     "prefix": "ga",
     "dispatch": [
@@ -172,6 +172,16 @@
     "version_note": "来源为 OpenBGI 收录的 madokino.exe 样本（2020-11-04）。未取得本移植对应的原版 EXE，中文版构建待核实。命令参数与效果来自 Ren'Py 移植版 1.0.0 的静态核对，未实跑。",
     "root": "D:/BaiduNetdiskDownload/新建文件夹/雪境迷途遇仙踪 renpy源码",
     "game": "game",
+    "adapter": "manual"
+  },
+  {
+    "id": "kodomo_16163",
+    "title": "恋之童谣",
+    "engine": "1.616.3",
+    "version_source": "reports/engine.json#3",
+    "version_note": "本作三个 EXE 的版本标识一致，兼容值 1.72，反汇编配置 1.616。含前期片段和中文全篇工程的记录，静态取证、桌面回归与触控变体验证范围见各条目。",
+    "root": "E:/移植项目/恋之童谣/port",
+    "game": "Kodomo_Full/game",
     "adapter": "manual"
   }
 ]
